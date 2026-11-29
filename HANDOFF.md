@@ -256,3 +256,8 @@ GH_TOKEN=$(gh auth token --user talkverselab) gh run list -R talkverselab/talkve
   2. 성조 DB(th_tones.json) 오류(위 목록: ก็·เลิก·ภูมิ·숨은 음절·เหรอ)를 고칠지.
   3. r2_study_b1 6턴 한국어 뜻(태국어는 지문 빼고 고침), 「매칭됐어요」·「두 번째 데이트」·「L2 연애 챗」 표현 유지 여부(12세 심사).
 - **지울 후보**: `~/tts_work/th/bak_20261124_t3`(188MB, t3 재채점 전 백업), PC `D:\tts_test\job\out\th_old_20261119`.
+
+## 2026-11-29 공지 반영 (uk NOTICES 11-29)
+- **임시 파일 정리**: android/.gradle·ios/Pods·.wrangler·packages/talkverse_pitch/.dart_tool·__pycache__·`~/tts_work/th` 의 옛 Grok 기록 4개(grok_write.log·*_ack.md.body.txt·rules_fix.md) 삭제 → 약 15MB. build/·.dart_tool 은 이미 없었음. 남긴 지울 후보: `~/tts_work/th/bak_20261124_t3`(188MB), `data/review` 옛 프롬프트(미추적).
+- **음성 재생성 닫힘**(사용자): 미달 조각은 지금 가장 나은 판을 쓴다 → 위 「다음 할 일 1」(72조각+6조각 재생성)은 **하지 않음**. 단, 지문을 뺀 6조각(`redo_th_20261125.json`)은 대사가 바뀐 줄이라 옛 음성과 글이 다름 — 다시 열면 uk 에 처리 방법 확인.
+- **다시 열면 먼저**: `~/talkverse/VI_STANDARD.md`(L 표기·언어감각 무료 S5·열람 기록·결제 문구) 확인·반영, 화면 글자 R→L(절벽 R1~R5 → L0~L4, 회화 R0~R5 → L0~L5, 내부 키는 그대로). 태국어 출시는 중국어(2027-02-05) 다음.
