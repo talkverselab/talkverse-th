@@ -14,7 +14,7 @@ TH = re.compile(r'[฀-๿]+')
 # 거친 말이지만 사전에 있는 진짜 낱말 — 앱 목록에서는 뺐어도 빈도 셈에는 넣는다(그 밖의 keep=false 는 이름·조각)
 CRUDE = set('มึง กู ไอ้ เหี้ย อี ห่า สัด ตายห่า ตอแหล ส้นตีน ควย กะหรี่ เย็ด ชิบหาย เฮงซวย ระยำ'.split())
 norm = lambda w: w.replace('\u0e4d\u0e32', '\u0e33')   # ํ+า 로 적힌 것을 ำ 한 글자로(같은 낱말)
-NAMES = ['L0A', 'L0B', 'L1', 'L2', 'L3']
+NAMES = ['L0A', 'L0B', 'L1', 'L2A', 'L2B', 'L3']
 
 
 def ends(f, start, targets):
@@ -80,10 +80,10 @@ def main(src, dst):
     split_share = round(sum(base[w] for w in SPLIT) / sum(base.values()) * 100, 1)
     order = sorted(cnt.items(), key=lambda x: -x[1])
     words = [w for w, _ in order]; f = [n for _, n in order]; tot = sum(f)
-    a, b = ends(f, 0, [55, 60]); (l1,) = ends(f, b, [55]); l2, l3 = ends(f, l1, [60, 70])   # 공용 식의 L2·L3. 사용자 2026-12-01(th): 「L3까지만 작성」 — L4 는 만들지 않고 그 뒤는 그 외
-    E = [a, b, l1, l2, l3]
+    a, b = ends(f, 0, [55, 60]); (l1,) = ends(f, b, [55]); l2a, l2, l3 = ends(f, l1, [30, 60, 70])   # 공용 식의 L2(60%)·L3(70%). 사용자 2026-12-01(th): L2 를 둘로(30% 자리) 나누고 L3 끝에서 마침, 그 뒤는 그 외(낱말은 남김)
+    E = [a, b, l1, l2a, l2, l3]
     rank = {w: i + 1 for i, w in enumerate(words)}
-    lv = lambda r: next((i for i, e in enumerate(E) if r <= e), 5)   # 5 = 그 외
+    lv = lambda r: next((i for i, e in enumerate(E) if r <= e), 6)   # 6 = 그 외
     # 뜻·독음: 앱 단어 자료에 있는 것만(새로 쓰지 않음)
     M = {}
     for p in sorted(glob.glob(str(ROOT / 'tools/vocab_pipeline/*meanings*.json')) + glob.glob(str(ROOT / 'tools/vocab_pipeline/obec/meanings*.json'))):
@@ -131,7 +131,9 @@ def main(src, dst):
             s += f[i]; pts.append(round(s / base * 100, 2))
         return pts
     upto = min(len(f), int(l3 * 1.8))
-    out = {'total_words': len(f), 'total_tokens': tot, 'raw_words': len(rows), 'raw_tokens': raw_tot, 'split': {'words': len(SPLIT), 'share': split_share, 'before': raw_types},
+    rest = [[r, words[r - 1], (M.get(words[r - 1], {}).get('rd') or rd_th.rd(words[r - 1])), M.get(words[r - 1], {}).get('ko', ''),
+             1 if r in seen else 0, 1 if words[r - 1] in drop else 0] for r in range(E[-1] + 1, len(words) + 1)]
+    out = {'rest': rest, 'total_words': len(f), 'total_tokens': tot, 'raw_words': len(rows), 'raw_tokens': raw_tot, 'split': {'words': len(SPLIT), 'share': split_share, 'before': raw_types},
            'removed': {k: {'words': v[0], 'share': round(v[1] / raw_tot * 100, 2)} for k, v in rm.items()}, 'ends': E, 'levels': levels,
            'conv': {'dialogues': len(glob.glob(str(ROOT / 'assets/data/dialogues/R*/*/*.json'))), 'turns': len(turns), 'tokens': ntok,
                     'unknown': round(sum(1 for _, t in turns for r in t if not r) / ntok * 100, 1), 'by': by},

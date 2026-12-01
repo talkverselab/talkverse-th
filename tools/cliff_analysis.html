@@ -66,7 +66,7 @@ li{margin:3px 0}
   <div class="chart" id="c0"></div>
   <div><h3>② L0 제외 — 나머지를 100%로</h3><p class="sub">55% 직전에서 L1 을 끊습니다.</p></div>
   <div class="chart" id="c1"></div>
-  <div><h3>③ L0·L1 제외 — 나머지를 100%로</h3><p class="sub">60%·70% 직전에서 L2·L3 을 끊습니다. L3 까지만 만들고 그 뒤는 「그 외」입니다.</p></div>
+  <div><h3>③ L0·L1 제외 — 나머지를 100%로</h3><p class="sub">30%·60%·70% 직전에서 L2A·L2B·L3 을 끊습니다. L3 끝에서 마치고 그 뒤는 「그 외」입니다.</p></div>
   <div class="chart" id="c2"></div>
 </section>
 
@@ -91,7 +91,7 @@ li{margin:3px 0}
   <h2>계산법과 한계</h2>
   <ul>
     <li>빈도표: 태국 드라마 대사를 낱말로 쪼개 센 뒤, 사전에 없는 것과 사람 이름을 뺀 것. <span id="m1"></span></li>
-    <li>끊는 법: ① 전체 누적 55%·60% 직전 순위 = L0A·L0B 끝. ② L0 를 뺀 나머지를 100%로 놓고 55% 직전 = L1 끝. ③ L0·L1 을 뺀 나머지를 100%로 놓고 60%·70% 직전 = L2·L3 끝. L3 까지만 만들고(사용자 결정) 그 뒤는 그 외. 공용 식의 80% 자리(L4)는 만들지 않습니다.</li>
+    <li>끊는 법: ① 전체 누적 55%·60% 직전 순위 = L0A·L0B 끝. ② L0 를 뺀 나머지를 100%로 놓고 55% 직전 = L1 끝. ③ L0·L1 을 뺀 나머지를 100%로 놓고 60%·70% 직전 = L2·L3 끝. L2 는 낱말이 많아 30% 자리에서 L2A·L2B 둘로 나눴습니다(사용자 결정). L3 끝에서 마치고 그 뒤는 그 외입니다. 그 외 낱말도 지우지 않고 목록에 남겼습니다.</li>
     <li>회화: <span id="m2"></span> 한 줄 = 한 턴. 빈도표를 만들 때와 같은 방법으로 낱말을 쪼갰고 구두점과 반복 부호(ๆ)는 뺐습니다. 태국어는 낱말 꼴이 바뀌지 않아 원형으로 되돌리는 단계가 없습니다.</li>
     <li id="m4"></li>
     <li>한계: 태국어는 띄어쓰기가 없어 쪼개기가 틀리면 순위가 달라집니다. 사람 이름은 2,000위 안에서 손으로 가려낸 것만 뺐고, 그 뒤 순위에는 이름이 남아 있을 수 있습니다. 붙은 말을 푸는 규칙은 기계가 정한 것이라 잘못 푼 말이 있을 수 있습니다. 흔한 것 400개만 눈으로 보고 풀면 안 되는 말 81개를 가려 두었습니다. 사람 이름이 들어간 줄은 「통째로 읽히는 줄」에서 빠지므로 그 값은 실제보다 낮게 나옵니다.</li>
@@ -130,28 +130,29 @@ fetch('cliff_th.json').then(r=>r.json()).then(D=>{
   const Lv=D.levels,ends=D.ends,W={};
   Lv.forEach(l=>l.list.forEach(w=>W[w[0]]=[w[1],w[3]]));
   const word=r=>W[r];
-  $('#lead').innerHTML=`같은 방법으로 끊으면 태국어 구간 끝 순위는 <strong>${ends.map(f1).join(' · ')}</strong>위입니다. 두 낱말이 붙은 말은 풀어서 조각 낱말로 세고, 사전에 없는 조각과 사람 이름은 뺀 값입니다(뺀 몫 ${(D.removed.mark.share+D.removed.frag.share+D.removed.name.share).toFixed(1)}%). 지금 앱은 109·149·295·642·2,000위에서 끊고, 이 방법은 ${f1(ends[2])}·${f1(ends[3])}·${f1(ends[4])}위에서 끊습니다. ${f1(ends[4])}위가 마지막 끝이고 그 뒤는 「그 외」입니다.`;
+  $('#lead').innerHTML=`같은 방법으로 끊으면 태국어 구간 끝 순위는 <strong>${ends.map(f1).join(' · ')}</strong>위입니다. 두 낱말이 붙은 말은 풀어서 조각 낱말로 세고, 사전에 없는 조각과 사람 이름은 뺀 값입니다(뺀 몫 ${(D.removed.mark.share+D.removed.frag.share+D.removed.name.share).toFixed(1)}%). 지금 앱은 109·149·295·642·2,000위에서 끊고, 이 방법은 ${ends.slice(2).map(f1).join('·')}위에서 끊습니다. ${f1(ends[ends.length-1])}위가 마지막 끝이고 그 뒤는 「그 외」입니다.`;
   let h='<tr><th>구간</th><th>빈도 순위</th><th>낱말 수</th><th>덮는 몫</th><th>전체 누적</th><th>낱말 100개당</th><th>회화에서 아는 낱말 (누적)</th><th>통째로 읽히는 줄 (누적)</th></tr>';
   Lv.forEach(l=>h+=`<tr><td>${l.level}</td><td>${f1(l.from)}~${f1(l.to)}</td><td>${f1(l.words)}</td><td>${l.share.toFixed(2)}%p</td><td>${l.cum.toFixed(1)}%</td><td>${l.per100.toFixed(2)}%p</td><td>${l.conv_known.toFixed(1)}%</td><td>${l.conv_whole.toFixed(1)}%</td></tr>`);
   const last=Lv[Lv.length-1];h+=`<tr class="out"><td>그 외</td><td>${f1(last.to+1)}~${f1(D.total_words)}</td><td>${f1(D.total_words-last.to)}</td><td>${(100-last.cum).toFixed(2)}%p</td><td>100%</td><td>${((100-last.cum)/(D.total_words-last.to)*100).toFixed(2)}%p</td><td>${(100-D.conv.unknown).toFixed(1)}%</td><td>—</td></tr>`;
   $('#t1').innerHTML=h;
   const cut=(a,b)=>Lv.slice(a,b).map(l=>({rank:l.to,name:l.level}));
-  chart($('#c0'),D.curves.all,0,cut(0,5),word);
-  chart($('#c1'),D.curves.noL0,D.starts[1],cut(2,5),word);
-  chart($('#c2'),D.curves.noL01,D.starts[2],cut(3,5),word);
+  chart($('#c0'),D.curves.all,0,cut(0,9),word);
+  chart($('#c1'),D.curves.noL0,D.starts[1],cut(2,9),word);
+  chart($('#c2'),D.curves.noL01,D.starts[2],cut(3,9),word);
   const C=D.conv;
-  $('#convlead').innerHTML=`회화 ${f1(C.dialogues)}편, ${f1(C.turns)}줄, 낱말 ${f1(C.tokens)}개를 쟀습니다. L0A·L0B 낱말은 거의 다 회화에 나오고, L1 은 ${Lv[2].conv_has.toFixed(0)}%, L2 는 ${Lv[3].conv_has.toFixed(0)}%, L3 은 ${Lv[4].conv_has.toFixed(0)}%입니다. 회화 낱말의 ${C.unknown}%는 빈도표에 없는 말입니다.`;
+  $('#convlead').innerHTML=`회화 ${f1(C.dialogues)}편, ${f1(C.turns)}줄, 낱말 ${f1(C.tokens)}개를 쟀습니다. L0A·L0B 낱말은 거의 다 회화에 나오고, 그 뒤는 ${Lv.slice(2).map(l=>l.level+' '+l.conv_has.toFixed(0)+'%').join(', ')}입니다. 회화 낱말의 ${C.unknown}%는 빈도표에 없는 말입니다.`;
   h='<tr><th>구간</th><th>구간 낱말 수</th><th>회화에 나오는 낱말</th><th>담은 비율</th></tr>';
   Lv.forEach(l=>h+=`<tr><td>${l.level}</td><td>${f1(l.words)}</td><td>${f1(l.conv_has_n)}</td><td>${l.conv_has.toFixed(1)}%</td></tr>`);$('#t2').innerHTML=h;
   const by=(k,el)=>{let h='<tr><th>회화 단계</th><th>줄</th>'+Lv.map(l=>`<th>${l.level}까지</th>`).join('')+'</tr>';
     Object.keys(C.by).forEach(g=>h+=`<tr><td>${g}</td><td>${f1(C.by[g].turns)}</td>`+C.by[g][k].map(v=>`<td>${v.toFixed(1)}%</td>`).join('')+'</tr>');$(el).innerHTML=h};
   by('known','#t3');by('whole','#t4');
   const host=$('#lists');
-  Lv.forEach(l=>{const d=document.createElement('details');const nog=l.list.filter(w=>!w[3]).length;
+  const mk=l=>{const d=document.createElement('details');const nog=l.list.filter(w=>!w[3]).length;
     d.innerHTML=`<summary>${l.level}<span>${f1(l.from)}~${f1(l.to)}위 · ${f1(l.words)}개 · 회화에 ${l.conv_has.toFixed(0)}%${nog?` · 뜻 없음 ${f1(nog)}개`:''}</span></summary>`;
     d.addEventListener('toggle',()=>{if(d.open&&!d.querySelector('.words')){const g=document.createElement('div');g.className='words';
       g.innerHTML=l.list.map(w=>`<div class="w"><i>${w[0]}</i><b class="${w[4]?'in':''}${w[5]?' frag':''}">${w[1]}</b><span>${w[2]}${w[3]?` · <em>${w[3]}</em>`:''}</span></div>`).join('');d.appendChild(g)}});
-    host.appendChild(d)});
+    host.appendChild(d)};Lv.forEach(mk);
+  Lv.push({level:'그 외',from:ends[ends.length-1]+1,to:D.total_words,words:D.rest.length,conv_has:D.rest.filter(w=>w[4]).length/D.rest.length*100,list:D.rest});mk(Lv.pop());
   $('#m1').textContent=`낱말 ${f1(D.total_tokens)}개, 서로 다른 낱말 ${f1(D.total_words)}개.`;
   const R=D.removed;$('#m4').textContent=`뺀 것: 사전에 없는 조각·낱글자 ${f1(R.frag.words)}개(대사의 ${R.frag.share}%), 사람 이름 ${f1(R.name.words)}개(${R.name.share}%), 반복 부호 같은 기호 ${f1(R.mark.words)}개(${R.mark.share}%). 원래 표는 서로 다른 낱말 ${f1(D.raw_words)}개였습니다. 같은 낱말을 다르게 적은 것은 하나로 합쳤습니다. 태국어는 낱말 꼴이 바뀌지 않아 원형으로 묶을 어형은 없습니다.`;
   $('#m2').textContent=`앱에 들어 있는 회화 ${f1(C.dialogues)}편 전부.`;
