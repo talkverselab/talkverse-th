@@ -1,0 +1,158 @@
+<title>태국어 절벽구간 분석</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Thai:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 배치: 한 단 보고서 — 요약 문장 → 합친 안 표 → 그래프 셋 → 회화 → 낱말 목록(접힘) → 계산법 */
+:root{
+  --bg:#f7f8fa; --surface:#ffffff; --ink:#191c22; --muted:#5f6672; --line:#dfe3ea; --grid:#eceff4;
+  --series:#257de0; --cut:#7b8494; --band:#eef4fd; --mark:#0f9d6b;
+  --sans:"Noto Sans KR","Noto Sans Thai",system-ui,sans-serif; --thai:"Noto Sans Thai","Noto Sans KR",sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14161a;--surface:#1c1f25;--ink:#eceef2;--muted:#9aa2b0;--line:#30353f;--grid:#262a32;--series:#338ced;--cut:#8b94a5;--band:#1d2a3d;--mark:#3fc493;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14161a;--surface:#1c1f25;--ink:#eceef2;--muted:#9aa2b0;--line:#30353f;--grid:#262a32;--series:#338ced;--cut:#8b94a5;--band:#1d2a3d;--mark:#3fc493;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65}
+main{max-width:920px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:30px}
+h1{font-size:26px;line-height:1.3;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:18px;margin:0 0 10px;font-weight:700}
+h3{font-size:14px;margin:0 0 2px;font-weight:700}
+p{margin:0;max-width:66ch}
+.sub{color:var(--muted);font-size:13px}
+section{display:flex;flex-direction:column;gap:10px;min-width:0}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13.5px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:500;color:var(--muted);font-size:12px;vertical-align:bottom;white-space:normal;min-width:64px}
+th:first-child,td:first-child{text-align:left;font-weight:700}
+tr:last-child td{border-bottom:0}
+tr.out td{color:var(--muted);font-weight:400}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;position:relative}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;line-height:1.45;padding:6px 9px;border-radius:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tip b{font-family:var(--thai);font-weight:600}
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+summary{cursor:pointer;padding:10px 14px;font-weight:700;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+summary span{font-weight:400;color:var(--muted);font-size:13px}
+summary:focus-visible{outline:2px solid var(--series);outline-offset:2px}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 18px;padding:4px 14px 14px;font-size:13px}
+.w{display:grid;grid-template-columns:42px minmax(0,auto) minmax(0,1fr);gap:8px;padding:3px 0;border-bottom:1px solid var(--grid);align-items:baseline}
+.w i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.w b{font-family:var(--thai);font-weight:600}
+.w b.in::after{content:"●";color:var(--mark);font-size:8px;margin-left:4px;vertical-align:middle}
+.w b.frag{color:var(--muted);font-weight:400}
+.w span{color:var(--muted);overflow-wrap:anywhere}
+.w em{font-style:normal;color:var(--ink)}
+.legend{font-size:12.5px;color:var(--muted)}
+.legend b{color:var(--mark)}
+ul{margin:0;padding-left:20px;max-width:68ch}
+li{margin:3px 0}
+</style>
+<main>
+<header>
+  <p class="sub">2026-12-01 · 분석만 — 앱의 구간·단원·기록은 바꾸지 않았습니다</p>
+  <h1>태국어 절벽구간 분석</h1>
+  <p id="lead" style="margin-top:10px"></p>
+</header>
+
+<section>
+  <h2>합친 안</h2>
+  <div class="scroll"><table id="t1"></table></div>
+  <p class="sub">덮는 몫 = 그 구간 낱말이 드라마 대사 전체에서 차지하는 비율. 100개당 = 낱말 100개를 더 외울 때 늘어나는 비율(경사도). 회화 두 칸은 그 구간까지 다 안다고 볼 때의 누적 값입니다.</p>
+</section>
+
+<section>
+  <h2>누적 그래프</h2>
+  <p class="sub">세로선이 끊는 자리입니다. 그래프에 손가락이나 마우스를 올리면 그 순위의 낱말과 누적 비율이 나옵니다.</p>
+  <div><h3>① L0 포함 — 전체 누적</h3><p class="sub">55%·60% 직전에서 L0A·L0B 를 끊습니다.</p></div>
+  <div class="chart" id="c0"></div>
+  <div><h3>② L0 제외 — 나머지를 100%로</h3><p class="sub">55% 직전에서 L1 을 끊습니다.</p></div>
+  <div class="chart" id="c1"></div>
+  <div><h3>③ L0·L1 제외 — 나머지를 100%로</h3><p class="sub">60%·70%·80% 직전에서 L2·L3·L4 를 끊습니다.</p></div>
+  <div class="chart" id="c2"></div>
+</section>
+
+<section>
+  <h2>지금 회화가 구간 낱말을 담은 정도</h2>
+  <p id="convlead"></p>
+  <div class="scroll"><table id="t2"></table></div>
+  <h3 style="margin-top:8px">회화 단계별 — 그 구간까지 알 때 읽히는 낱말 비율</h3>
+  <div class="scroll"><table id="t3"></table></div>
+  <h3 style="margin-top:8px">회화 단계별 — 모르는 낱말 없이 통째로 읽히는 줄 비율</h3>
+  <div class="scroll"><table id="t4"></table></div>
+  <p class="sub">회화 단계 이름은 지금 앱의 내부 이름(R0~R4)입니다. 화면에는 왕초보·L1~L4 로 나옵니다.</p>
+</section>
+
+<section>
+  <h2>구간별 낱말</h2>
+  <p class="legend">순위 · 낱말 · 독음 · 뜻. <b>●</b> = 지금 회화에 나오는 낱말. 흐린 글자 = 앱 목록에서 뺀 조각·이름·거친 말. 뜻이 빈 낱말은 앱 단어 자료에 아직 뜻이 없는 것입니다.</p>
+  <div id="lists" style="display:flex;flex-direction:column;gap:8px"></div>
+</section>
+
+<section>
+  <h2>계산법과 한계</h2>
+  <ul>
+    <li>빈도표: 태국 드라마 대사를 낱말로 쪼개 센 것. <span id="m1"></span></li>
+    <li>끊는 법: ① 전체 누적 55%·60% 직전 순위 = L0A·L0B 끝. ② L0 를 뺀 나머지를 100%로 놓고 55% 직전 = L1 끝. ③ L0·L1 을 뺀 나머지를 100%로 놓고 60%·70%·80% 직전 = L2·L3·L4 끝. 그 뒤는 L4 밖.</li>
+    <li>회화: <span id="m2"></span> 한 줄 = 한 턴. 빈도표를 만들 때와 같은 방법으로 낱말을 쪼갰고 구두점과 반복 부호(ๆ)는 뺐습니다. 태국어는 낱말 꼴이 바뀌지 않아 원형으로 되돌리는 단계가 없습니다.</li>
+    <li>한계: 태국어는 띄어쓰기가 없어 쪼개기가 틀리면 순위가 달라집니다. 빈도표에는 이름·조각이 섞여 있고(흐린 글자), 끝 순위는 이것을 빼지 않은 표로 계산했습니다. 사람 이름이 들어간 줄은 「통째로 읽히는 줄」에서 빠지므로 그 값은 실제보다 낮게 나옵니다.</li>
+    <li id="m3"></li>
+  </ul>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s), f1=n=>n.toLocaleString('ko-KR'), E=(t,h)=>{const e=document.createElement(t);e.innerHTML=h;return e};
+const NS='http://www.w3.org/2000/svg';
+function chart(host,pts,start,cuts,word){
+  // pts[i] = 순위 start+i+1 의 누적 %, cuts=[{rank,name}]
+  const W=880,H=300,L=44,R=14,T=26,B=30,n=pts.length,x=r=>L+(r-start)/n*(W-L-R),y=v=>T+(100-v)/100*(H-T-B);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="누적 비율 그래프">`;
+  for(const v of [0,20,40,60,80,100]) s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)" stroke-width="1"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${v}%</text>`;
+  const step=n>3000?1000:n>1500?500:n>400?200:50;
+  for(let r=Math.ceil((start+1)/step)*step;r<=start+n;r+=step) s+=`<text x="${x(r)}" y="${H-10}" text-anchor="middle" font-size="11" fill="var(--muted)">${f1(r)}</text>`;
+  s+=`<text x="${W-R}" y="${H-10}" text-anchor="end" font-size="11" fill="var(--muted)" dy="-14">빈도 순위</text>`;
+  let lastX=-99;
+  cuts.forEach((c,i)=>{const cx=x(c.rank);s+=`<line x1="${cx}" x2="${cx}" y1="${T-4}" y2="${H-B}" stroke="var(--cut)" stroke-width="1" stroke-dasharray="3 3"/>`;
+    const ty=(cx-lastX<70)?10+((i%2)*0):10; const dy=(cx-lastX<70)?12:0; lastX=cx;
+    s+=`<text x="${cx+3}" y="${ty+dy+4}" font-size="11" font-weight="700" fill="var(--ink)">${c.name} ${f1(c.rank)}</text>`;});
+  let d='';for(let i=0;i<n;i+=1){d+=(i?'L':'M')+x(start+i+1).toFixed(1)+' '+y(pts[i]).toFixed(1);}
+  s+=`<path d="${d}" fill="none" stroke="var(--series)" stroke-width="2" stroke-linejoin="round"/>`;
+  s+=`<g class="hv" visibility="hidden"><line y1="${T}" y2="${H-B}" stroke="var(--muted)" stroke-width="1"/><circle r="4.5" fill="var(--series)" stroke="var(--surface)" stroke-width="2"/></g></svg>`;
+  host.innerHTML=s+'<div class="tip" hidden></div>';
+  const svg=host.querySelector('svg'),hv=host.querySelector('.hv'),tip=host.querySelector('.tip');
+  const move=ev=>{const b=svg.getBoundingClientRect(),px=(ev.clientX-b.left)/b.width*W;let i=Math.round((px-L)/(W-L-R)*n)-1;i=Math.max(0,Math.min(n-1,i));
+    const r=start+i+1,cx=x(r),cy=y(pts[i]);hv.setAttribute('visibility','visible');hv.firstChild.setAttribute('x1',cx);hv.firstChild.setAttribute('x2',cx);hv.lastChild.setAttribute('cx',cx);hv.lastChild.setAttribute('cy',cy);
+    const w=word(r);tip.hidden=false;tip.innerHTML=`${f1(r)}위${w?` <b>${w[0]}</b>${w[1]?' '+w[1]:''}`:''}<br>누적 ${pts[i].toFixed(1)}%`;
+    const hb=host.getBoundingClientRect(),tx=cx/W*b.width+(b.left-hb.left);tip.style.top=Math.max(4,cy/H*b.height-34)+'px';
+    if(tx>hb.width*0.6){tip.style.left='auto';tip.style.right=(hb.width-tx+10)+'px'}else{tip.style.right='auto';tip.style.left=(tx+10)+'px'}};
+  svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);svg.addEventListener('pointerleave',()=>{hv.setAttribute('visibility','hidden');tip.hidden=true});
+}
+fetch('cliff_th.json').then(r=>r.json()).then(D=>{
+  const Lv=D.levels,ends=D.ends,W={};
+  Lv.forEach(l=>l.list.forEach(w=>W[w[0]]=[w[1],w[3]]));
+  const word=r=>W[r];
+  $('#lead').innerHTML=`같은 방법으로 끊으면 태국어 구간 끝 순위는 <strong>${ends.map(f1).join(' · ')}</strong>위입니다. L0A·L0B 는 지금 앱의 앞 두 구간(1~109, 110~149)과 같습니다. 그다음부터가 달라집니다. 지금 앱은 295·642·2,000위에서 끊고, 이 방법은 ${f1(ends[2])}·${f1(ends[3])}·${f1(ends[4])}·${f1(ends[5])}위에서 끊습니다.`;
+  let h='<tr><th>구간</th><th>빈도 순위</th><th>낱말 수</th><th>덮는 몫</th><th>전체 누적</th><th>낱말 100개당</th><th>회화에서 아는 낱말 (누적)</th><th>통째로 읽히는 줄 (누적)</th></tr>';
+  Lv.forEach(l=>h+=`<tr><td>${l.level}</td><td>${f1(l.from)}~${f1(l.to)}</td><td>${f1(l.words)}</td><td>${l.share.toFixed(2)}%p</td><td>${l.cum.toFixed(1)}%</td><td>${l.per100.toFixed(2)}%p</td><td>${l.conv_known.toFixed(1)}%</td><td>${l.conv_whole.toFixed(1)}%</td></tr>`);
+  const last=Lv[5];h+=`<tr class="out"><td>L4 밖</td><td>${f1(last.to+1)}~${f1(D.total_words)}</td><td>${f1(D.total_words-last.to)}</td><td>${(100-last.cum).toFixed(2)}%p</td><td>100%</td><td>${((100-last.cum)/(D.total_words-last.to)*100).toFixed(2)}%p</td><td>${(100-D.conv.unknown).toFixed(1)}%</td><td>—</td></tr>`;
+  $('#t1').innerHTML=h;
+  const cut=(a,b)=>Lv.slice(a,b).map(l=>({rank:l.to,name:l.level}));
+  chart($('#c0'),D.curves.all,0,cut(0,6),word);
+  chart($('#c1'),D.curves.noL0,D.starts[1],cut(2,6),word);
+  chart($('#c2'),D.curves.noL01,D.starts[2],cut(3,6),word);
+  const C=D.conv;
+  $('#convlead').innerHTML=`회화 ${f1(C.dialogues)}편, ${f1(C.turns)}줄, 낱말 ${f1(C.tokens)}개를 쟀습니다. L0A·L0B 낱말은 거의 다 회화에 나오고, L1 은 ${Lv[2].conv_has.toFixed(0)}%, L2 는 ${Lv[3].conv_has.toFixed(0)}%, L3·L4 는 ${Lv[4].conv_has.toFixed(0)}%·${Lv[5].conv_has.toFixed(0)}%입니다. 회화 낱말의 ${C.unknown}%는 빈도표에 없는 말입니다.`;
+  h='<tr><th>구간</th><th>구간 낱말 수</th><th>회화에 나오는 낱말</th><th>담은 비율</th></tr>';
+  Lv.forEach(l=>h+=`<tr><td>${l.level}</td><td>${f1(l.words)}</td><td>${f1(l.conv_has_n)}</td><td>${l.conv_has.toFixed(1)}%</td></tr>`);$('#t2').innerHTML=h;
+  const by=(k,el)=>{let h='<tr><th>회화 단계</th><th>줄</th>'+Lv.map(l=>`<th>${l.level}까지</th>`).join('')+'</tr>';
+    Object.keys(C.by).forEach(g=>h+=`<tr><td>${g}</td><td>${f1(C.by[g].turns)}</td>`+C.by[g][k].map(v=>`<td>${v.toFixed(1)}%</td>`).join('')+'</tr>');$(el).innerHTML=h};
+  by('known','#t3');by('whole','#t4');
+  const host=$('#lists');
+  Lv.forEach(l=>{const d=document.createElement('details');const nog=l.list.filter(w=>!w[3]).length;
+    d.innerHTML=`<summary>${l.level}<span>${f1(l.from)}~${f1(l.to)}위 · ${f1(l.words)}개 · 회화에 ${l.conv_has.toFixed(0)}%${nog?` · 뜻 없음 ${f1(nog)}개`:''}</span></summary>`;
+    d.addEventListener('toggle',()=>{if(d.open&&!d.querySelector('.words')){const g=document.createElement('div');g.className='words';
+      g.innerHTML=l.list.map(w=>`<div class="w"><i>${w[0]}</i><b class="${w[4]?'in':''}${w[5]?' frag':''}">${w[1]}</b><span>${w[2]}${w[3]?` · <em>${w[3]}</em>`:''}</span></div>`).join('');d.appendChild(g)}});
+    host.appendChild(d)});
+  $('#m1').textContent=`낱말 ${f1(D.total_tokens)}개, 서로 다른 낱말 ${f1(D.total_words)}개.`;
+  $('#m2').textContent=`앱에 들어 있는 회화 ${f1(C.dialogues)}편 전부.`;
+  $('#m3').textContent=`L2 뒤쪽부터는 뜻이 없는 낱말이 많습니다(L2 ${f1(Lv[3].list.filter(w=>!w[3]).length)}개, L3 ${f1(Lv[4].list.filter(w=>!w[3]).length)}개, L4 ${f1(Lv[5].list.filter(w=>!w[3]).length)}개). 지금 앱 단어 자료가 2,000위까지만 뜻을 달았기 때문입니다.`;
+}).catch(e=>{$('#lead').textContent='자료를 읽지 못했습니다: '+e});
+</script>

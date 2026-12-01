@@ -267,3 +267,8 @@ GH_TOKEN=$(gh auth token --user talkverselab) gh run list -R talkverselab/talkve
 - **왕초보 회화(R0)**: 새 규칙은 「L0A·L0B 에는 회화 없음」인데 태국어는 R0 회화가 있다 → 번호 없이 「왕초보」로 표시. 편을 옮기지 않음(사용자 확정 전). uk 에 물음.
 - 옛 스토리 「L1 스토리·L2 연애 챗·L3 여행 회화」는 다른 체계라 그대로 둠 — 새 L1~L3 와 글자가 겹침(uk 에 알림).
 - **아직 안 한 것**: VI_STANDARD §4 열람 기록(모듈·`tool/usage_catalog.json`·「내 정보」 열람률·결제 문구 한 줄 — 기록 없이 문구만 넣지 않음) · §1 회화와 구간 어긋남 재기. §5 음성 재생성 닫힘, §6 AI 회화 작성은 숨김이라 해당 없음.
+
+## 2026-12-01 절벽구간 분석 아티팩트 (사용자 지시, uk 전달 — 분석만, 앱 구간·단원·기록 키는 안 바꿈)
+- 아티팩트 https://claude.ai/artifact/HgGwdhrTvUdkKmchrZnwbx (비공개 — 사용자가 공유해야 남이 봄). 끝 순위 **109·149·762·2,307·2,953·3,966**(L0A·L0B·L1·L2·L3·L4), 전체 누적 54.9/60.0/82.0/92.8/94.6/96.4%. L0A·L0B 는 지금 앱 R1·R2 와 같고, 그 뒤가 다름(앱 295·642·2,000).
+- 회화 250편(2,459줄): 구간 낱말을 담은 비율 L0A 94·L0B 98·L1 73·L2 35·L3 20·L4 14%. 그 구간까지 알 때 통째로 읽히는 줄 2.8/4.8/26.1/57.0/62.9/72.3%.
+- 다시 만들기: `~/venvs/th/bin/python tools/cliff_analysis.py corpus/analysis_th_tiers.csv <out.json>` → `tools/cliff_analysis.html` 과 함께 `cliff_th.json` 이름으로 게시. 763위 뒤는 뜻 없는 낱말이 많음(단어 자료가 2,000위까지).
