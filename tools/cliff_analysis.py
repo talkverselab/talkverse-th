@@ -4,12 +4,16 @@
 끝 순위는 ~/talkverse/vi/tools/freq/cliff_levels.py(공용 계산)와 같은 식. 회화는 빈도표를 만들 때와 같은 낱말 쪼개기로 맞춘다."""
 import csv, glob, json, re, sys
 from pathlib import Path
+from pythainlp.corpus import thai_words
 from pythainlp.tokenize import word_tokenize
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import rd_th  # noqa: E402
 TH = re.compile(r'[฀-๿]+')
+# 거친 말이지만 사전에 있는 진짜 낱말 — 앱 목록에서는 뺐어도 빈도 셈에는 넣는다(그 밖의 keep=false 는 이름·조각)
+CRUDE = set('มึง กู ไอ้ เหี้ย อี ห่า สัด ตายห่า ตอแหล ส้นตีน ควย กะหรี่ เย็ด ชิบหาย เฮงซวย ระยำ'.split())
+norm = lambda w: w.replace('\u0e4d\u0e32', '\u0e33')   # ํ+า 로 적힌 것을 ำ 한 글자로(같은 낱말)
 NAMES = ['L0A', 'L0B', 'L1', 'L2', 'L3', 'L4']
 
 
@@ -24,12 +28,25 @@ def ends(f, start, targets):
 
 def toks(s):
     s = re.sub(r'\{[^}]*\}', ' ', s)
-    return [w for w in (x.strip() for x in word_tokenize(s, engine='newmm')) if TH.fullmatch(w) and w != 'ๆ']
+    return [norm(w) for w in (x.strip() for x in word_tokenize(s, engine='newmm')) if TH.fullmatch(w) and not set(w) <= set('ๆฯ')]
 
 
 def main(src, dst):
     rows = list(csv.DictReader(open(src, encoding='utf-8-sig')))
-    words = [r['word'] for r in rows]; f = [int(r['freq']) for r in rows]; tot = sum(f)
+    gloss = json.load(open(ROOT / 'tools/vocab_pipeline/cliff_meanings.json', encoding='utf-8'))
+    vocab_th = {e['th'] for e in json.load(open(ROOT / 'assets/data/vocab/th_vocab.json', encoding='utf-8'))['entries']}
+    D = set(thai_words()) | vocab_th | {w for w, g in gloss.items() if g.get('keep')}
+    raw_tot, cnt, rm = sum(int(r['freq']) for r in rows), {}, {'mark': [0, 0], 'frag': [0, 0], 'name': [0, 0]}
+    for r in rows:
+        w, n = norm(r['word']), int(r['freq'])
+        why = ('mark' if set(w) <= set('ๆฯ') else 'frag' if len(w) == 1 or w not in D
+               else 'name' if (w in gloss and not gloss[w].get('keep') and w not in CRUDE) else '')
+        if why:
+            rm[why][0] += 1; rm[why][1] += n
+        else:
+            cnt[w] = cnt.get(w, 0) + n
+    order = sorted(cnt.items(), key=lambda x: -x[1])
+    words = [w for w, _ in order]; f = [n for _, n in order]; tot = sum(f)
     a, b = ends(f, 0, [55, 60]); (l1,) = ends(f, b, [55]); l2, l3, l4 = ends(f, l1, [60, 70, 80])
     E = [a, b, l1, l2, l3, l4]
     rank = {w: i + 1 for i, w in enumerate(words)}
@@ -43,7 +60,6 @@ def main(src, dst):
     for e in json.load(open(ROOT / 'assets/data/vocab/th_vocab.json', encoding='utf-8'))['entries']:
         if e.get('ko'):
             M[e['th']] = {'ko': e['ko'], 'rd': e.get('reading', '')}
-    gloss = json.load(open(ROOT / 'tools/vocab_pipeline/cliff_meanings.json', encoding='utf-8'))
     drop = {w for w, g in gloss.items() if not g.get('keep')}
     # 회화
     turns = []   # (회화 단계, [낱말 순위 or 0])
@@ -82,7 +98,8 @@ def main(src, dst):
             s += f[i]; pts.append(round(s / base * 100, 2))
         return pts
     upto = min(len(f), int(l4 * 1.25))
-    out = {'total_words': len(f), 'total_tokens': tot, 'ends': E, 'levels': levels,
+    out = {'total_words': len(f), 'total_tokens': tot, 'raw_words': len(rows), 'raw_tokens': raw_tot,
+           'removed': {k: {'words': v[0], 'share': round(v[1] / raw_tot * 100, 2)} for k, v in rm.items()}, 'ends': E, 'levels': levels,
            'conv': {'dialogues': len(glob.glob(str(ROOT / 'assets/data/dialogues/R*/*/*.json'))), 'turns': len(turns), 'tokens': ntok,
                     'unknown': round(sum(1 for _, t in turns for r in t if not r) / ntok * 100, 1), 'by': by},
            'curves': {'all': curve(0, upto), 'noL0': curve(b, upto), 'noL01': curve(l1, upto)}, 'starts': [0, b, l1]}
@@ -90,6 +107,7 @@ def main(src, dst):
     for x in levels:
         print(x['level'], f"{x['from']}~{x['to']}", x['words'], x['share'], x['cum'], x['per100'], '| 회화 아는 낱말', x['conv_known'], '통째 줄', x['conv_whole'], '담은 낱말', x['conv_has'],
               '뜻 없음', sum(1 for r in x['list'] if not r[3]))
+    print('뺀 것', out['removed'], '남은 낱말', len(f))
     print(out['conv']['dialogues'], '편', len(turns), '턴', ntok, '낱말', '표 밖', out['conv']['unknown'], by)
 
 
