@@ -14,7 +14,7 @@ TH = re.compile(r'[฀-๿]+')
 # 거친 말이지만 사전에 있는 진짜 낱말 — 앱 목록에서는 뺐어도 빈도 셈에는 넣는다(그 밖의 keep=false 는 이름·조각)
 CRUDE = set('มึง กู ไอ้ เหี้ย อี ห่า สัด ตายห่า ตอแหล ส้นตีน ควย กะหรี่ เย็ด ชิบหาย เฮงซวย ระยำ'.split())
 norm = lambda w: w.replace('\u0e4d\u0e32', '\u0e33')   # ํ+า 로 적힌 것을 ำ 한 글자로(같은 낱말)
-NAMES = ['L0A', 'L0B', 'L1', 'L2', 'L3', 'L4']
+NAMES = ['L0A', 'L0B', 'L1', 'L2', 'L3']
 
 
 def ends(f, start, targets):
@@ -24,6 +24,26 @@ def ends(f, start, targets):
         while ti < len(targets) and s / base * 100 >= targets[ti]:
             out.append(i); ti += 1
     return out
+
+
+# 풀면 안 되는 말 — 뜻이 조각의 합이 아니거나(หัวใจ 심장) 조각이 낱말이 아닌 것(วินาที 초). 흔한 것 400개를 눈으로 보고 고름(그 뒤 순위는 안 봄).
+KEEP_WHOLE = set("""ดิฉัน อาการ วินาที วิดีโอ คะแนน ชาติ เหล่า ชัดเจน อันดับ ล่าสุด ทันที แน่นอน ต้องการ หัวหน้า หัวใจ หน้าที่ แต่งงาน รับผิดชอบ ตื่นเต้น
+ผู้ใหญ่ นางเอก เด็ดขาด น้ำมัน จำเป็น ตัวอย่าง ข้อความ ไข่มุก ยังไง ตั้งแต่ ตั้งใจ เสียใจ ดีใจ ตกใจ แน่ใจ ไว้ใจ พอใจ ใจดี ใจเย็น สนใจ เข้าใจ เชื่อใจ ทำใจ
+สบายใจ คิดถึง ตัวเอง น่ารัก พอดี เท่านั้น ดังนั้น ทั้งหมด ติดต่อ ติดตาม ตรวจสอบ ช่วยเหลือ ยอมรับ เริ่มต้น ถูกต้อง จริงจัง ทำร้าย เดินทาง วางแผน นำเสนอ
+ส่วนตัว ส่วนใหญ่ ออกแบบ ได้รับ เกิดขึ้น แยกย้าย ขอร้อง เป็นห่วง หายใจ ลูกน้อง เจ้านาย เจ้าของ ผลงาน วงการ หน้าตา สายตา คู่แข่ง อย่างไร ที่รัก""".split())
+SPLIT = {}
+
+
+def split(w, T):
+    n = len(w); best = [None] * (n + 1); best[0] = []
+    for i in range(n):
+        if best[i] is None:
+            continue
+        for j in range(i + 2, n + 1):
+            p = w[i:j]
+            if p != w and p in T and (best[j] is None or len(best[i]) + 1 < len(best[j])):
+                best[j] = best[i] + [p]
+    return best[n]
 
 
 def toks(s):
@@ -45,12 +65,25 @@ def main(src, dst):
             rm[why][0] += 1; rm[why][1] += n
         else:
             cnt[w] = cnt.get(w, 0) + n
+    # 붙은 말 풀기(사용자 2026-12-01 「풀어서 세는 쪽」): 두 낱말이 붙은 말을 따로 세지 않고 조각 낱말에 더한다.
+    # 조건 = 모든 조각이 2글자 이상이고 표에 있으며 붙은 말보다 흔할 것. KEEP_WHOLE(뜻이 조각의 합이 아닌 말)은 풀지 않는다.
+    global SPLIT
+    SPLIT, base, raw_types = {}, dict(cnt), len(cnt)
+    for w, k in base.items():
+        parts = None if w in KEEP_WHOLE else split(w, base)
+        if parts and all(base[p] >= k for p in parts):
+            SPLIT[w] = parts
+    cnt = {}
+    for w, k in base.items():
+        for p in SPLIT.get(w, [w]):
+            cnt[p] = cnt.get(p, 0) + k
+    split_share = round(sum(base[w] for w in SPLIT) / sum(base.values()) * 100, 1)
     order = sorted(cnt.items(), key=lambda x: -x[1])
     words = [w for w, _ in order]; f = [n for _, n in order]; tot = sum(f)
-    a, b = ends(f, 0, [55, 60]); (l1,) = ends(f, b, [55]); l2, l3, l4 = ends(f, l1, [60, 70, 80])
-    E = [a, b, l1, l2, l3, l4]
+    a, b = ends(f, 0, [55, 60]); (l1,) = ends(f, b, [55]); l2, l3 = ends(f, l1, [60, 70])   # 공용 식의 L2·L3. 사용자 2026-12-01(th): 「L3까지만 작성」 — L4 는 만들지 않고 그 뒤는 그 외
+    E = [a, b, l1, l2, l3]
     rank = {w: i + 1 for i, w in enumerate(words)}
-    lv = lambda r: next((i for i, e in enumerate(E) if r <= e), 6)   # 6 = L4 밖
+    lv = lambda r: next((i for i, e in enumerate(E) if r <= e), 5)   # 5 = 그 외
     # 뜻·독음: 앱 단어 자료에 있는 것만(새로 쓰지 않음)
     M = {}
     for p in sorted(glob.glob(str(ROOT / 'tools/vocab_pipeline/*meanings*.json')) + glob.glob(str(ROOT / 'tools/vocab_pipeline/obec/meanings*.json'))):
@@ -66,7 +99,7 @@ def main(src, dst):
     for p in sorted(glob.glob(str(ROOT / 'assets/data/dialogues/R*/*/*.json'))):
         d = json.load(open(p, encoding='utf-8'))
         for t in d.get('turns', []):
-            tk = toks(t.get('th', ''))
+            tk = [p for w in toks(t.get('th', '')) for p in SPLIT.get(w, [w])]
             if tk:
                 turns.append((d.get('region', ''), [rank.get(w, 0) for w in tk]))
     seen = {r for _, t in turns for r in t if r}
@@ -97,8 +130,8 @@ def main(src, dst):
         for i in range(start, upto):
             s += f[i]; pts.append(round(s / base * 100, 2))
         return pts
-    upto = min(len(f), int(l4 * 1.25))
-    out = {'total_words': len(f), 'total_tokens': tot, 'raw_words': len(rows), 'raw_tokens': raw_tot,
+    upto = min(len(f), int(l3 * 1.8))
+    out = {'total_words': len(f), 'total_tokens': tot, 'raw_words': len(rows), 'raw_tokens': raw_tot, 'split': {'words': len(SPLIT), 'share': split_share, 'before': raw_types},
            'removed': {k: {'words': v[0], 'share': round(v[1] / raw_tot * 100, 2)} for k, v in rm.items()}, 'ends': E, 'levels': levels,
            'conv': {'dialogues': len(glob.glob(str(ROOT / 'assets/data/dialogues/R*/*/*.json'))), 'turns': len(turns), 'tokens': ntok,
                     'unknown': round(sum(1 for _, t in turns for r in t if not r) / ntok * 100, 1), 'by': by},
@@ -107,6 +140,11 @@ def main(src, dst):
     for x in levels:
         print(x['level'], f"{x['from']}~{x['to']}", x['words'], x['share'], x['cum'], x['per100'], '| 회화 아는 낱말', x['conv_known'], '통째 줄', x['conv_whole'], '담은 낱말', x['conv_has'],
               '뜻 없음', sum(1 for r in x['list'] if not r[3]))
+    if '--splits' in sys.argv:
+        for w in sorted(SPLIT, key=lambda x: -base[x])[:400]:
+            print(w + '=' + '+'.join(SPLIT[w]), end='  ')
+        print()
+    print('푼 말', out['split'])
     print('뺀 것', out['removed'], '남은 낱말', len(f))
     print(out['conv']['dialogues'], '편', len(turns), '턴', ntok, '낱말', '표 밖', out['conv']['unknown'], by)
 
