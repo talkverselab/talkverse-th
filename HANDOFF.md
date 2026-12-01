@@ -261,3 +261,9 @@ GH_TOKEN=$(gh auth token --user talkverselab) gh run list -R talkverselab/talkve
 - **임시 파일 정리**: android/.gradle·ios/Pods·.wrangler·packages/talkverse_pitch/.dart_tool·__pycache__·`~/tts_work/th` 의 옛 Grok 기록 4개(grok_write.log·*_ack.md.body.txt·rules_fix.md) 삭제 → 약 15MB. build/·.dart_tool 은 이미 없었음. 남긴 지울 후보: `~/tts_work/th/bak_20261124_t3`(188MB), `data/review` 옛 프롬프트(미추적).
 - **음성 재생성 닫힘**(사용자): 미달 조각은 지금 가장 나은 판을 쓴다 → 위 「다음 할 일 1」(72조각+6조각 재생성)은 **하지 않음**. 단, 지문을 뺀 6조각(`redo_th_20261125.json`)은 대사가 바뀐 줄이라 옛 음성과 글이 다름 — 다시 열면 uk 에 처리 방법 확인.
 - **다시 열면 먼저**: `~/talkverse/VI_STANDARD.md`(L 표기·언어감각 무료 S5·열람 기록·결제 문구) 확인·반영, 화면 글자 R→L(절벽 R1~R5 → L0~L4, 회화 R0~R5 → L0~L5, 내부 키는 그대로). 태국어 출시는 중국어(2027-02-05) 다음.
+
+## 2026-12-01 단계 이름 L0A·L0B·L1~L3 (사용자 지시, uk 전달) · VI_STANDARD 반영
+- **한 것(화면 글자만)**: 절벽 R1~R5 → L0A·L0B·L1·L2·L3(`kCliffNames`, `CliffService.labelOf`) · 회화 R1~R4 → L1~L4(`DialogueService.levelLabel`) · 언어감각 L1~L10 → S1~S10(`SenseCourse.label`) · 무료 언어감각 S5(묶음 커리큘럼 rev 4, stages·prep 은 서버 rev 3 과 같음) · 결제 화면 문구. 내부 키·경로·id 그대로. 시험 `test/level_label_test.dart`.
+- **왕초보 회화(R0)**: 새 규칙은 「L0A·L0B 에는 회화 없음」인데 태국어는 R0 회화가 있다 → 번호 없이 「왕초보」로 표시. 편을 옮기지 않음(사용자 확정 전). uk 에 물음.
+- 옛 스토리 「L1 스토리·L2 연애 챗·L3 여행 회화」는 다른 체계라 그대로 둠 — 새 L1~L3 와 글자가 겹침(uk 에 알림).
+- **아직 안 한 것**: VI_STANDARD §4 열람 기록(모듈·`tool/usage_catalog.json`·「내 정보」 열람률·결제 문구 한 줄 — 기록 없이 문구만 넣지 않음) · §1 회화와 구간 어긋남 재기. §5 음성 재생성 닫힘, §6 AI 회화 작성은 숨김이라 해당 없음.

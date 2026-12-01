@@ -1,6 +1,6 @@
 {
  "lang": "th",
- "rev": 2,
+ "rev": 4,
  "stages": [
   {
    "n": 1,
@@ -331,5 +331,5 @@
  ],
  "prep": [],
  "freeSteps": 2,
- "freeSenseLevels": 1
+ "freeSenseLevels": 5
 }

@@ -105,8 +105,8 @@ class _VocabHubScreenState extends State<VocabHubScreen> {
                 _HubCard(
                   emoji: '⭐',
                   title: tr('중요 단어'),
-                  sub: trf('절벽구간 R1~R5 + 표준 단어 · 최대 {0}단어', [important]),
-                  desc: tr('회화 빈도 절벽구간 R1 → R5 → 교육부 표준 단어 순서로.'),
+                  sub: trf('절벽구간 L0A~L3 + 표준 단어 · 최대 {0}단어', [important]),
+                  desc: tr('회화 빈도 절벽구간 L0A → L3 → 교육부 표준 단어 순서로.'),
                   color: AppColors.thongDeep,
                   onTap: () => Navigator.push(
                     context,

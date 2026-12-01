@@ -6,14 +6,14 @@ import 'package:thai_universe/data/entitlement.dart';
 import 'package:thai_universe/data/purchase.dart';
 import 'package:thai_universe/services/curriculum_service.dart';
 
-/// 이용권 잠금 경계(PAYWALL_SPEC, 11-23) — 1단계 열림 · 2단계 잠김 · 문법 3스텝·언어감각 2급부터 잠김 · 이용권 있으면 열림.
+/// 이용권 잠금 경계(PAYWALL_SPEC, 11-23) — 1단계 열림 · 2단계 잠김 · 문법 3스텝·언어감각 S6부터 잠김 · 이용권 있으면 열림.
 void main() {
   testWidgets('잠금 경계와 이용권', (t) async {
     SharedPreferences.setMockInitialValues({
       'th_curriculum_plan': json.encode({
         'rev': 99,
         'freeSteps': 2,
-        'freeSenseLevels': 1,
+        'freeSenseLevels': 5,
         'stages': [
           {'n': 1, 'dialogueIds': ['r0_friends_a1'], 'free': true},
           {'n': 2, 'dialogueIds': ['r0_friends_a2'], 'free': false},
@@ -27,7 +27,7 @@ void main() {
     expect([svc.stageFree('1'), svc.stageFree('2'), svc.stageFree('3')], [true, false, false]);
     expect([Entitlement.dialogueFree('R0'), Entitlement.dialogueFree('R1'), Entitlement.dialogueFree('R2')], [true, true, false]);
     expect([Entitlement.stepFree(2), Entitlement.stepFree(3)], [true, false]);
-    expect([Entitlement.senseLevelFree(1), Entitlement.senseLevelFree(2)], [true, false]);
+    expect([Entitlement.senseLevelFree(5), Entitlement.senseLevelFree(6)], [true, false]);
 
     Purchase.owned.value = const {};
     expect(Entitlement.premium, isFalse);

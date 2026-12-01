@@ -339,7 +339,7 @@ CurPlan? parsePlan(String raw) {
             daily: _daily(s['daily']),
             free: s['free'] is bool ? s['free'] as bool : null),
     ]..sort((a, b) => a.n.compareTo(b.n));
-    return ((j['rev'] as num?)?.toInt() ?? 0, st, (j['freeSteps'] as num?)?.toInt() ?? 2, (j['freeSenseLevels'] as num?)?.toInt() ?? 1);
+    return ((j['rev'] as num?)?.toInt() ?? 0, st, (j['freeSteps'] as num?)?.toInt() ?? 2, (j['freeSenseLevels'] as num?)?.toInt() ?? 5);
   } catch (_) {
     return null;
   }
@@ -380,7 +380,7 @@ class CurriculumService {
   }
 
   /// 문법 스텝·언어감각 급의 무료 한도(서버, 없으면 2·1 — PAYWALL_SPEC §2).
-  int freeSteps = 2, freeSenseLevels = 1;
+  int freeSteps = 2, freeSenseLevels = 5;
 
   /// 이용권 없이 열리는 단계인가(데이터의 free, 데이터가 없으면 1단계만).
   bool stageFree(String? level) => stage(level)?.free ?? level == '1';

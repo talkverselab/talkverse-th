@@ -205,7 +205,7 @@ class _UnitBlock extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                     decoration: BoxDecoration(color: region.color, borderRadius: BorderRadius.circular(3)),
-                    child: Text(first.region == 'C' ? tr('회화') : first.region,
+                    child: Text(CliffService.labelOf(first.region),
                         style: TextStyle(color: AppColors.onFill(region.color), fontSize: 10, fontWeight: FontWeight.w800)),
                   ),
               ],

@@ -21,9 +21,9 @@ void main() {
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.reset);
       await t.pumpWidget(const MaterialApp(home: SenseCourseScreen()));
-      await settle(t, find.text('L1  문장 끝 말맛'));
+      await settle(t, find.text('S1  문장 끝 말맛'));
       expect(t.takeException(), isNull);
-      expect(find.text('L1  문장 끝 말맛'), findsOneWidget);
+      expect(find.text('S1  문장 끝 말맛'), findsOneWidget);
       for (var i = 1; i <= 10; i++) {
         expect(find.byKey(ValueKey('sense-L$i-talk')), findsOneWidget);
         expect(find.byKey(ValueKey('sense-L$i-ref')), findsOneWidget);

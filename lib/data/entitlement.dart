@@ -8,7 +8,7 @@ import 'purchase.dart';
 
 /// 이용권 — Talkverse 계정 이용권(lang 'th') OR 스토어 구매(언어 `lang_th_*` · 종합 `all_*`, 구독은 기한 안). 일본어앱 방식(2026-11-09 가격표).
 /// 범위 = `~/talkverse/PAYWALL_SPEC.md`(11/23 사용자 「1 2 모두 진행」, 범위는 uk 의 정함):
-/// 무료 = 커리큘럼 1단계·회화 R0·R1·글자/발음/단어 기본·문법 1~2스텝·언어감각 1급. 유료 = 그 밖. 단계 free·freeSteps·freeSenseLevels 는 서버 커리큘럼 판(rev 2~).
+/// 무료 = 커리큘럼 1단계·회화 R0·R1·글자/발음/단어 기본·문법 1~2스텝·언어감각 S1~S5. 유료 = 그 밖. 단계 free·freeSteps·freeSenseLevels 는 서버 커리큘럼 판(rev 2~).
 class Entitlement {
   Entitlement._();
 
@@ -32,7 +32,7 @@ class Entitlement {
   /// 문법 스텝 n(1부터) — freeSteps(기본 2)까지 무료.
   static bool stepFree(int n) => n <= CurriculumService.instance.freeSteps;
 
-  /// 언어감각 급 순번(1부터) — freeSenseLevels(기본 1)까지 무료.
+  /// 언어감각 급 순번(1부터) — freeSenseLevels(기본 5)까지 무료.
   static bool senseLevelFree(int n) => n <= CurriculumService.instance.freeSenseLevels;
 
   /// 잠겨 있으면 결제 화면을 띄우고, 닫힌 뒤 열렸는지(true = 지나가도 됨)를 돌려준다.

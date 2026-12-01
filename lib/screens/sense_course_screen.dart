@@ -44,7 +44,10 @@ class SenseCourse {
           if (((lv['lessons'] as List?) ?? const []).isNotEmpty) lv.cast<String, dynamic>(),
       ];
 
-  /// 회차 [index] 가 속한 급의 순번(1부터, 보이는 급 기준) — 언어감각 2급부터 이용권(PAYWALL_SPEC, 서버 freeSenseLevels).
+  /// 화면 이름 S1~S10(S = Session, 커리큘럼 L 과 구별). 내부 id·영상 주소는 `L1` 꼴 그대로.
+  static String label(Object? id) => '$id'.replaceFirst(RegExp(r'^L(?=\d)'), 'S');
+
+  /// 회차 [index] 가 속한 급의 순번(1부터, 보이는 급 기준) — freeSenseLevels(기본 S1~S5) 다음 급부터 이용권(PAYWALL_SPEC).
   static int levelNo(Map<String, dynamic> d, int index) {
     final f = flat(d);
     return index < f.length ? levels(d).indexWhere((l) => l['id'] == f[index].$1['id']) + 1 : 1;
@@ -125,7 +128,7 @@ class _SenseCourseScreenState extends State<SenseCourseScreen> {
       final locked = !Entitlement.senseLevelFree(lvNo) && !Entitlement.premium;
       children.add(Padding(
         padding: const EdgeInsets.fromLTRB(2, 18, 2, 8),
-        child: Text('${lv['id']}  ${lv['title']}',
+        child: Text('${SenseCourse.label(lv['id'])}  ${lv['title']}',
             style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.khram)),
       ));
       var n = 1;
@@ -252,7 +255,7 @@ class _SenseLessonScreenState extends State<SenseLessonScreen> {
     return Scaffold(
       backgroundColor: AppColors.cream,
       appBar: AppBar(
-        title: Text('${lv['id']} · ${isRef ? tr('참고') : trf('{0}회', [n])}  ${ls['title']}', overflow: TextOverflow.ellipsis),
+        title: Text('${SenseCourse.label(lv['id'])} · ${isRef ? tr('참고') : trf('{0}회', [n])}  ${ls['title']}', overflow: TextOverflow.ellipsis),
         actions: const [KoReadingToggleAction()],
       ),
       body: ListView(

@@ -522,7 +522,7 @@ class _MenuGrid extends StatelessWidget {
           _MenuItem(label: tr('맞춤 회화 만들기'), sub: tr('주제·상황·레벨 → 나만의 1편 · 첫 편 무료'), emblem: '✨', color: AppColors.badges[7], builder: (_) => const CustomScriptScreen()),
       ]),
       (tr('단어'), [
-        _MenuItem(label: tr('절벽 단어'), sub: tr('R1~R5 · 20어 단원'), emblem: 'คำ', color: AppColors.badges[8], builder: (_) => const WordFreqScreen()),
+        _MenuItem(label: tr('절벽 단어'), sub: tr('L0A~L3 · 20어 단원'), emblem: 'คำ', color: AppColors.badges[8], builder: (_) => const WordFreqScreen()),
         _MenuItem(label: tr('단어장'), sub: tr('주제별 · 중요 단어'), emblem: 'ศัพท์', color: AppColors.badges[5], builder: (_) => const VocabHubScreen()),
       ]),
       (tr('복습'), [

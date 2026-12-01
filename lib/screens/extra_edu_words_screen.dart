@@ -157,7 +157,7 @@ class _ExtraEduWordsScreenState extends State<ExtraEduWordsScreen> {
                         return Padding(
                           padding: const EdgeInsets.fromLTRB(2, 2, 2, 10),
                           child: Text(
-                            tr('태국 교육부가 초등 1~3학년에 제시한 기초 단어 중, 우리 단어장에 없는 단어만 모았어요. 영화·드라마 회화에는 거의 나오지 않아(절벽 R1~R4 안에 드는 것은 거친 말 몇 개뿐) 본 과정에서는 일부러 가르치지 않습니다. 알아 두고 싶을 때 참고하세요.'),
+                            tr('태국 교육부가 초등 1~3학년에 제시한 기초 단어 중, 우리 단어장에 없는 단어만 모았어요. 영화·드라마 회화에는 거의 나오지 않아(절벽 L0A~L2 안에 드는 것은 거친 말 몇 개뿐) 본 과정에서는 일부러 가르치지 않습니다. 알아 두고 싶을 때 참고하세요.'),
                             style: TextStyle(
                                 fontSize: 12.5,
                                 height: 1.45,

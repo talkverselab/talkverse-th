@@ -7,6 +7,7 @@ import 'script_sync.dart';
 import 'content_sync.dart';
 import 'learner_prefs.dart';
 import '../core/embed_env.dart';
+import '../core/l10n.dart';
 import '../core/prefs.dart';
 
 /// 새 회화(R0~R4, 주제별 JSON) 로더 — 2026-11-03 (일본어앱 이식).
@@ -184,6 +185,9 @@ class DialogueService {
     'study': '🎓',
   };
   static const levels = ['R0', 'R1', 'R2', 'R3', 'R4'];
+  /// 화면 이름(2026-12-01): 회화 단계는 L1~L4. R0 은 L 번호가 없어 「왕초보」로 쓴다. 내부 키 R0~R4 는 그대로.
+  static String levelLabel(String region) => region == 'R0' ? tr(levelKo['R0']!) : region.replaceFirst('R', 'L');
+
   static const levelKo = {'R0': '왕초보', 'R1': '초보', 'R2': '중급', 'R3': '고급', 'R4': '최상급'};
   static const _prefLevel = 'dialogue_level';
   static const _prefLast = 'dialogue_last';

@@ -110,7 +110,7 @@ class TodayCut extends StatelessWidget {
       const SizedBox(height: 4),
       Text('${d.emoji} ${d.title}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.khram)),
       const SizedBox(height: 2),
-      Text('${d.region} · ${tr(DialogueService.islandKo[d.island] ?? d.island)} · ${trf('{0}턴', [d.turns.length])}', style: const TextStyle(fontSize: 11, color: AppColors.thongDeep)),
+      Text('${DialogueService.levelLabel(d.region)} · ${tr(DialogueService.islandKo[d.island] ?? d.island)} · ${trf('{0}턴', [d.turns.length])}', style: const TextStyle(fontSize: 11, color: AppColors.thongDeep)),
       const SizedBox(height: 6),
       Text(d.sceneShown, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, color: AppColors.khramLight, height: 1.4)),
       const SizedBox(height: 10),
@@ -190,7 +190,7 @@ class DialogueListScreen extends StatelessWidget {
         backgroundColor: AppColors.cream,
         foregroundColor: AppColors.khram,
         elevation: 0,
-        title: Text('${DialogueService.islandEmoji[island] ?? ''} ${tr(DialogueService.islandKo[island] ?? island)} · $region',
+        title: Text('${DialogueService.islandEmoji[island] ?? ''} ${tr(DialogueService.islandKo[island] ?? island)} · ${DialogueService.levelLabel(region)}',
             style: const TextStyle(color: AppColors.khram, fontWeight: FontWeight.w800, fontSize: 15)),
       ),
       body: ListView.separated(
@@ -260,7 +260,7 @@ class _DialogueScreenState extends State<DialogueScreen> {
         title: Column(mainAxisSize: MainAxisSize.min, children: [
           Text('${d.emoji} ${d.title}', style: const TextStyle(color: AppColors.khram, fontWeight: FontWeight.w800, fontSize: 15)),
           const SizedBox(height: 2),
-          Text('${d.region} · ${tr(DialogueService.islandKo[d.island] ?? d.island)} · ${trf('{0}턴', [d.turns.length])}',
+          Text('${DialogueService.levelLabel(d.region)} · ${tr(DialogueService.islandKo[d.island] ?? d.island)} · ${trf('{0}턴', [d.turns.length])}',
               style: const TextStyle(color: AppColors.thongDeep, fontSize: 10, letterSpacing: 1)),
         ]),
         actions: [

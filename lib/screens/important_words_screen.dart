@@ -46,9 +46,9 @@ class ImportantWordsScreen extends StatelessWidget {
     for (var i = 1; i <= 5; i++)
       ImportantStage(
         id: 'R$i',
-        badge: 'R$i',
-        label: trf('절벽 R{0}', [i]),
-        range: CliffService.rangeLabel('R$i').substring(5),
+        badge: CliffService.labelOf('R$i'),
+        label: trf('절벽 {0}', [CliffService.labelOf('R$i')]),
+        range: CliffService.rangeLabel('R$i').split(' · ').last,
         desc: trf('회화 대사의 누적 {0}까지 덮는 구간', [_pct['R$i']!]),
         stars: _stars['R$i']!,
         entries: () => _region('R$i'),
@@ -117,7 +117,7 @@ class ImportantWordsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 2),
             Text(
-              trf('절벽구간 R1~R5 + 표준 단어 · {0}단어', [total]),
+              trf('절벽구간 L0A~L3 + 표준 단어 · {0}단어', [total]),
               style: const TextStyle(fontSize: 10, letterSpacing: 2),
             ),
           ],
@@ -155,7 +155,7 @@ class ImportantWordsScreen extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(vertical: 6),
                 child: Text(
-                  tr('회화 빈도 절벽구간 R1부터 차례로 익히고, ') +
+                  tr('회화 빈도 절벽구간 L0A부터 차례로 익히고, ') +
                   tr('표준 단어까지가 이 앱의 최대 범위입니다.'),
                   style: TextStyle(
                     fontSize: 12.5,
