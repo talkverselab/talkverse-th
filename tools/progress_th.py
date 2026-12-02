@@ -23,7 +23,7 @@ FEAT = '''<h3>구간별 특징</h3><div class="scroll"><table><thead><tr><th>구
 <tr><td>L3</td><td class="tx">장면의 낱말</td><td class="tx">일터·가게·관공서에서 쓰는 말, 생김새와 상태, 이유를 대는 말.</td><td class="tx">เจ้าหน้าที่ · เหตุผล · ยิ้ม · อ้วน · ปฏิเสธ · รายงาน · สถานการณ์</td></tr>
 <tr><td>L4</td><td class="tx">주제의 낱말</td><td class="tx">먹고 마시는 것, 병원, 감정의 결을 가르는 말처럼 주제가 정해져야 나오는 낱말.</td><td class="tx">เบียร์ · อิจฉา · กอด · ยืนยัน · คนไข้ · พอใจ · พัฒนา</td></tr>
 </tbody></table></div>'''
-NEW = {'L1': 40, 'L2': 30, 'L3': 40}   # 새로 쓸 회화 목표 편 수(uk 공지 12-02, 기준일 뿐)
+TOTAL = {'L1': 30, 'L2': 30, 'L3': 40}   # 옛 + 새 합쳐 100편쯤(사용자 2026-12-02, th 창 「옛과 새거를 합쳐서 100개정도」) — 새로 쓸 편 수 = 이 수 − 남긴 옛 회화
 
 
 def main(src, dst):
@@ -50,6 +50,7 @@ def main(src, dst):
         eps.append({'id': d['id'], 'title': d.get('title', d['id']), 'old': d.get('region', ''), 'lv': lvl, 'dom': MERGE.get(dom, dom), 'n': n, 'turns': len(d.get('turns', [])),
                     'share': [sum(x == k for x in b) / n * 100 for k in LV + ['밖']], 'types': set(types)})
     D = collections.Counter(x['lv'] for x in eps)
+    NEW = {l: max(TOTAL[l] - D[l], 0) for l in TOTAL}
     seen = {l: set().union(*[x['types'] for x in eps if x['lv'] == l] or [set()]) for l in LV}
     l0p = ROOT / 'data/review/l0/th_l0_draft.json'; l0n = 0     # L0 「자주 쓰는 문장」 초안(검수 전)
     if l0p.exists():
@@ -142,7 +143,7 @@ summary{{cursor:pointer;padding:10px 14px;display:flex;gap:8px;align-items:cente
 <p class="mut">{now} 기준입니다. 확정한 절벽구간(L0 1~{end["L0"]}위 · L1 ~{end["L1"]}위 · L2 ~{end["L2"]}위 · L3 ~{end["L3"]:,}위 · L4 ~{end["L4"]:,}위)으로 지금 있는 회화 {len(eps)}편과 낱말이 어디까지 됐는지 정리했습니다. 분류만 한 것이고 앱과 회화 파일은 바꾸지 않았습니다.</p></header>
 <section><h2>레벨의 뜻과 회화 목표</h2>
 <div class="tw"><table><thead><tr><th>레벨</th><th style="text-align:left">뜻</th><th style="text-align:left">형식</th><th>지금 있는 것</th><th style="text-align:left">새로 쓰는 회화 / 목표</th></tr></thead><tbody>{dr}</tbody></table></div>
-<p class="mut" style="margin-top:10px">옛 회화 {len(eps)}편은 장면을 먼저 정하고 쓴 것입니다. 그 가운데 {kept}편만 낱말 기준에 들어 L1~L3에 남고, 나머지 {D["L4"]}편은 L4로 넘겨 주제 다섯으로 나눴습니다. 남길 기준은 그 레벨까지의 낱말이 90% 이상이고, 레벨 밖 낱말이 4종류 이하이며, 그 레벨 구간 낱말을 L2는 3종류 이상, L3는 4종류 이상 쓰는 것입니다. 형식(채팅인지, 줄 수)은 보지 않았습니다. L4 {D["L4"]}편은 {" · ".join(f"{nm} {sum(x['lv'] == 'L4' and x['dom'] == k for x in eps)}" for k, nm in DK.items())}편입니다. L1~L3의 나머지는 절벽구간 낱말에 맞춰 새로 씁니다. 새로 쓸 편 수는 L1 {NEW["L1"]} · L2 {NEW["L2"]} · L3 {NEW["L3"]}편, 모두 {sum(NEW.values())}편이고 아직 한 편도 쓰지 않았습니다. 이 수는 기준일 뿐이라 조금 적거나 많아도 됩니다. 다 쓰면 L1 {D["L1"] + NEW["L1"]} · L2 {D["L2"] + NEW["L2"]} · L3 {D["L3"] + NEW["L3"]} · L4 {D["L4"]}편, 모두 {len(eps) + sum(NEW.values())}편이 됩니다.</p></section>
+<p class="mut" style="margin-top:10px">옛 회화 {len(eps)}편은 장면을 먼저 정하고 쓴 것입니다. 그 가운데 {kept}편만 낱말 기준에 들어 L1~L3에 남고, 나머지 {D["L4"]}편은 L4로 넘겨 주제 다섯으로 나눴습니다. 남길 기준은 그 레벨까지의 낱말이 90% 이상이고, 레벨 밖 낱말이 4종류 이하이며, 그 레벨 구간 낱말을 L2는 3종류 이상, L3는 4종류 이상 쓰는 것입니다. 형식(채팅인지, 줄 수)은 보지 않았습니다. L4 {D["L4"]}편은 {" · ".join(f"{nm} {sum(x['lv'] == 'L4' and x['dom'] == k for x in eps)}" for k, nm in DK.items())}편입니다. L1~L3의 나머지는 절벽구간 낱말에 맞춰 새로 씁니다. L1~L3은 옛 회화와 새 회화를 합쳐 100편쯤(L1 {TOTAL["L1"]} · L2 {TOTAL["L2"]} · L3 {TOTAL["L3"]})으로 잡았습니다. 그래서 새로 쓸 편 수는 L1 {NEW["L1"]} · L2 {NEW["L2"]} · L3 {NEW["L3"]}편, 모두 {sum(NEW.values())}편이고 아직 한 편도 쓰지 않았습니다. 이 수는 기준일 뿐이라 조금 적거나 많아도 됩니다. 다 쓰면 L1 {D["L1"] + NEW["L1"]} · L2 {D["L2"] + NEW["L2"]} · L3 {D["L3"] + NEW["L3"]} · L4 {D["L4"]}편, 모두 {len(eps) + sum(NEW.values())}편이 됩니다.</p></section>
 <section><h2>레벨별 낱말 목표</h2>
 <div class="tw"><table><thead><tr><th>레벨</th><th>회화 편 수(지금)</th><th>회화 편 수(예정)</th><th>학습 낱말</th><th>제외</th><th>목표({PCT}%)</th><th style="text-align:left">그 레벨까지 배우면서 만나는 낱말 / 목표</th><th>더 넣을 낱말</th><th style="text-align:left">전체 회화 어디에든 나오는 낱말</th></tr></thead><tbody>{wr}</tbody></table></div>
 <p class="mut" style="margin-top:10px">「그 레벨까지 배우면서 만나는 낱말」은 그 레벨까지의 회화를 모두 공부한 사람이 그 레벨 낱말 가운데 한 번이라도 본 수입니다. L0는 「자주 쓰는 문장」(남자판·여자판)으로 잰 값입니다. L4는 주제별로 골라 배우는 단계라 낱말 목표가 없습니다. 「제외」는 거친 말이라 가르치지 않는 낱말입니다. 두 낱말이 붙은 말은 풀어서 셌습니다.</p></section>
