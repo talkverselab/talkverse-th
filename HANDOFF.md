@@ -337,3 +337,5 @@ GH_TOKEN=$(gh auth token --user talkverselab) gh run list -R talkverselab/talkve
 - 「내 정보」(계정 화면) 이용권 카드 아래 열람률 카드(로그인했고 서버가 답할 때만), 기준 %는 서버 `rule.none_from`. 결제 화면에 「환불 심사 때 이용 기록이 스토어에 제공될 수 있습니다.」 한 줄. 영·일·중 사전에 5줄.
 - 화면 목록 `python3 tools/usage_catalog_th.py <빌드>` → `tool/usage_catalog.json`(297화면: 무료 146 · 유료 151 — 회화 250, 언어감각 20, 문법 16, L0 11). 잠금 기준 = `Entitlement`(회화 R0·R1 무료, 언어감각 앞 5급, 문법 앞 2과). 올리기는 uk.
 - 안 넣은 것: 스토리(연애 챗·여행 회화 `EpisodeScreen`)·내 코스 스크립트·단어 화면 — 잠금이 없는 화면이라 목록에 없음. 기기에서 기록이 서버에 쌓이는지는 아직 확인 안 함.
+
+- 참고(12/02 문법 세션 전달): 음성학·조음 자료 `~/talkverse/grammar-anim/phon/`(안내 `phon/data/README.md`) — 22개 언어 음소 목록(검수 전), 성조·후두 노트, 입 단면 조음도 SVG(앱에는 CC0 세트 `src/commons/sagittal_cc0/` 우선). 읽기만, 쓸 것은 복사. 태국어 항목은 쓰기 전에 검수.
