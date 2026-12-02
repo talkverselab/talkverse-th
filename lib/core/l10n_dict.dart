@@ -4,6 +4,11 @@
 // ignore_for_file: lines_longer_than_80_chars
 
 const Map<String, String> kDictEn = {
+  '환불 심사 때 이용 기록이 스토어에 제공될 수 있습니다.': 'Your usage records may be provided to the store when a refund is reviewed.',
+  '열람률': 'Pages viewed',
+  '유료 화면 {0}개 중 {1}개 열람 · {2}%': '{1} of {0} paid pages viewed · {2}%',
+  '유료 화면의 {0}% 이상을 열람하면 환불되지 않습니다': 'No refund once {0}% or more of paid pages have been viewed',
+  '환불 규정 보기': 'Refund policy',
   '토크버스 커리큘럼 2단계 이상': 'Talkverse Curriculum Stage 2 and up',
   '이 단계는 이용권으로 열려요. 1단계는 무료예요.': 'This stage needs a pass. Stage 1 is free.',
   '회화 2단계 이상(L2~) 전 편': 'Every dialogue from level 2 (L2+)',
@@ -882,6 +887,11 @@ const Map<String, String> kDictEn = {
 };
 
 const Map<String, String> kDictJa = {
+  '환불 심사 때 이용 기록이 스토어에 제공될 수 있습니다.': '返金審査の際、利用記録がストアに提供されることがあります。',
+  '열람률': '閲覧率',
+  '유료 화면 {0}개 중 {1}개 열람 · {2}%': '有料画面{0}件中{1}件を閲覧 · {2}%',
+  '유료 화면의 {0}% 이상을 열람하면 환불되지 않습니다': '有料画面の{0}%以上を閲覧すると返金されません',
+  '환불 규정 보기': '返金規定を見る',
   '토크버스 커리큘럼 2단계 이상': 'トークバース・カリキュラム ステージ2以上',
   '이 단계는 이용권으로 열려요. 1단계는 무료예요.': 'このステージは利用券で開きます。ステージ1は無料です。',
   '회화 2단계 이상(L2~) 전 편': '会話レベル2以上(L2~)の全回',
@@ -1446,6 +1456,11 @@ const Map<String, String> kDictJa = {
 };
 
 const Map<String, String> kDictZh = {
+  '환불 심사 때 이용 기록이 스토어에 제공될 수 있습니다.': '退款审核时，使用记录可能会提供给应用商店。',
+  '열람률': '浏览率',
+  '유료 화면 {0}개 중 {1}개 열람 · {2}%': '付费页面 {0} 个中已浏览 {1} 个 · {2}%',
+  '유료 화면의 {0}% 이상을 열람하면 환불되지 않습니다': '浏览付费页面达到 {0}% 以上后不予退款',
+  '환불 규정 보기': '查看退款规定',
   '토크버스 커리큘럼 2단계 이상': 'Talkverse 课程第2阶段及以上',
   '이 단계는 이용권으로 열려요. 1단계는 무료예요.': '此阶段需要会员。第1阶段免费。',
   '회화 2단계 이상(L2~) 전 편': '第2级(L2~)以上全部会话',

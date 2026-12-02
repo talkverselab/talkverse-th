@@ -266,7 +266,7 @@ GH_TOKEN=$(gh auth token --user talkverselab) gh run list -R talkverselab/talkve
 - **한 것(화면 글자만)**: 절벽 R1~R5 → L0A·L0B·L1·L2·L3(`kCliffNames`, `CliffService.labelOf`) · 회화 R1~R4 → L1~L4(`DialogueService.levelLabel`) · 언어감각 L1~L10 → S1~S10(`SenseCourse.label`) · 무료 언어감각 S5(묶음 커리큘럼 rev 4, stages·prep 은 서버 rev 3 과 같음) · 결제 화면 문구. 내부 키·경로·id 그대로. 시험 `test/level_label_test.dart`.
 - **왕초보 회화(R0)**: 새 규칙은 「L0A·L0B 에는 회화 없음」인데 태국어는 R0 회화가 있다 → 번호 없이 「왕초보」로 표시. 편을 옮기지 않음(사용자 확정 전). uk 에 물음.
 - 옛 스토리 「L1 스토리·L2 연애 챗·L3 여행 회화」는 다른 체계라 그대로 둠 — 새 L1~L3 와 글자가 겹침(uk 에 알림).
-- **아직 안 한 것**: VI_STANDARD §4 열람 기록(모듈·`tool/usage_catalog.json`·「내 정보」 열람률·결제 문구 한 줄 — 기록 없이 문구만 넣지 않음) · §1 회화와 구간 어긋남 재기. §5 음성 재생성 닫힘, §6 AI 회화 작성은 숨김이라 해당 없음.
+- **(12/02 밤 끝냄 — 맨 아래 항목)** VI_STANDARD §4 열람 기록(모듈·`tool/usage_catalog.json`·「내 정보」 열람률·결제 문구 한 줄 — 기록 없이 문구만 넣지 않음) · §1 회화와 구간 어긋남 재기. §5 음성 재생성 닫힘, §6 AI 회화 작성은 숨김이라 해당 없음.
 
 ## 2026-12-01 절벽구간 분석 아티팩트 (사용자 지시 — 분석만, 앱 구간·단원·기록 키는 안 바꿈)
 - 아티팩트 https://claude.ai/artifact/HgGwdhrTvUdkKmchrZnwbx (비공개 — 사용자가 공유해야 남이 봄). **끝 순위 82·106·419·661·1,139·1,423**(L0A·L0B·L1·L2A·L2B·L3 — 사용자 「L2를 두개로 나누고 1423으로 끝내자 나머지 단어는 지우지는 말고」「그래 이게 맞지」), 전체 누적 54.9/59.9/81.9/87.3/92.8/94.6%. 그 외 1,424~5,428위(4,005개)는 목록에 남김. L2A·L2B 이름은 내가 붙인 것(사용자 확정 아님). 지금 앱은 109·149·295·642·2,000.
@@ -331,3 +331,9 @@ GH_TOKEN=$(gh auth token --user talkverselab) gh run list -R talkverselab/talkve
 - `tools/tts/l0_ep.py` → `data/tts/sense_ep/l0.json` + `data/tts/plan/l0.json`(편 id `l0`, 턴 = 문장 번호, 전부 학습자 말: m = am · f = af, 감정 neutral, 408조각).
 - 실행: `cd tools/tts && TTS_ONLY=l0 TTS_QA_TIMEOUT=10800 ~/venvs/th/bin/python run_all.py ~/tts_work/th 1`(로그 `~/tts_work/th/run_l0.log`). run_all 의 `--night` 멈춤은 뺌(시간창 폐지), 받아쓰기 제한 시간은 `TTS_QA_TIMEOUT`.
 - 끝나면 uk 에 「GPU 끝」+ 건수. 짐프리·문법이 「비워 주세요」 하면 `touch ~/tts_work/th/PAUSE`(편이 하나라 묶음 경계가 없음 — 급하면 PC 작업 끝난 뒤 멈춤).
+
+## 2026-12-02 밤 화면 열람 기록 (VI_STANDARD §4)
+- `lib/usage_log.dart`(공용 모듈 v2 그대로 복사) + `lib/services/usage.dart`(시작 때 `Usage.init()`, 뒤로 갈 때 flush, 열람률 요약). 기록 지점: 회화 편 화면(편 id) · 언어감각 회차(`sense/<회 id>`) · 문법 과(`grammar/<과 id>`, 어조사 과 `grammar/sfp`) · L0 하루(`l0/day<n>`, 1부터).
+- 「내 정보」(계정 화면) 이용권 카드 아래 열람률 카드(로그인했고 서버가 답할 때만), 기준 %는 서버 `rule.none_from`. 결제 화면에 「환불 심사 때 이용 기록이 스토어에 제공될 수 있습니다.」 한 줄. 영·일·중 사전에 5줄.
+- 화면 목록 `python3 tools/usage_catalog_th.py <빌드>` → `tool/usage_catalog.json`(297화면: 무료 146 · 유료 151 — 회화 250, 언어감각 20, 문법 16, L0 11). 잠금 기준 = `Entitlement`(회화 R0·R1 무료, 언어감각 앞 5급, 문법 앞 2과). 올리기는 uk.
+- 안 넣은 것: 스토리(연애 챗·여행 회화 `EpisodeScreen`)·내 코스 스크립트·단어 화면 — 잠금이 없는 화면이라 목록에 없음. 기기에서 기록이 서버에 쌓이는지는 아직 확인 안 함.

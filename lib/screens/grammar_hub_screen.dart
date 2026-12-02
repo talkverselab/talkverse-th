@@ -12,6 +12,7 @@ import '../services/dev_notes.dart';
 import '../widgets/thai_decor.dart';
 import 'grammar_lesson_screen.dart';
 import 'grammar_topic_screen.dart';
+import '../services/usage.dart';
 
 /// 문법 메뉴 — 초급 문법 코스 16과 목록. 기초 교재들이 공통으로 가르치는 순서.
 /// 1~15과는 `lessons.json`, 마지막 「어말조사」는 기존 화면(`sfp.json`).
@@ -79,6 +80,7 @@ class _GrammarHubScreenState extends State<GrammarHubScreen> {
                     onTap: () async {
                       // 문법 3스텝부터 이용권(PAYWALL_SPEC, 서버 freeSteps)
                       if (!await Entitlement.gate(context, Entitlement.stepFree(i + 1)) || !context.mounted) return;
+                      Usage.grammar(_lessons[i].id);
                       await Navigator.push(context, MaterialPageRoute(builder: (_) => GrammarTopicScreen(lesson: _lessons[i], index: i)));
                       DevNotes.instance.clearContext('grammar');
                       if (mounted) setState(() {});
@@ -96,6 +98,7 @@ class _GrammarHubScreenState extends State<GrammarHubScreen> {
                   locked: !Entitlement.stepFree(_lessons.length + 1) && !Entitlement.premium,
                   onTap: () async {
                     if (!await Entitlement.gate(context, Entitlement.stepFree(_lessons.length + 1)) || !context.mounted) return;
+                    Usage.grammar('sfp');
                     await Navigator.push(context, MaterialPageRoute(builder: (_) => const GrammarLessonScreen()));
                     if (mounted) setState(() {});
                   },

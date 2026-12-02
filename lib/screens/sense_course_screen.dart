@@ -15,6 +15,7 @@ import '../services/dialogue_audio.dart';
 import '../services/tts_service.dart';
 import '../widgets/episode_play_pane.dart' show thStyle, kCutShadow;
 import 'loanword_screen.dart';
+import '../services/usage.dart';
 
 /// 언어감각 익히기 — 정규과정(일본어앱 96~112 와 같은 꼴, 태국어판 2026-11-19). L1~L10, 급마다 외울 대화 1회 + 참고.
 /// 외울 대화는 Grok 이 쓴 것(회화 원칙 2026-11-18), 참고는 문법 15과(lessons.json)에서 골랐다.
@@ -211,7 +212,10 @@ class _SenseLessonScreenState extends State<SenseLessonScreen> {
   void initState() {
     super.initState();
     SenseCourse.load().then((d) {
-      if (mounted) setState(() => _all = SenseCourse.flat(d));
+      final all = SenseCourse.flat(d);
+      final id = widget.index < all.length ? all[widget.index].$2['id'] : null;
+      if (id is String && id.isNotEmpty) Usage.sense(id);
+      if (mounted) setState(() => _all = all);
     });
   }
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../core/l10n.dart';
 import '../core/platform.dart';
@@ -6,6 +7,7 @@ import '../core/theme.dart';
 import '../data/entitlement.dart';
 import '../data/purchase.dart';
 import '../services/auth_service.dart';
+import '../services/usage.dart';
 import 'login_screen.dart';
 
 /// 계정 — Talkverse ID 로그인(LoginScreen: Google · Naver · Kakao · Apple + 심사용 이메일) · 내 정보 · 평생 이용권(구매·복원) · 로그아웃 · 탈퇴.
@@ -20,6 +22,7 @@ class AccountScreen extends StatefulWidget {
 class _AccountScreenState extends State<AccountScreen> {
   final _auth = AuthService.instance;
   bool _busy = false;
+  final Future<({int viewed, int total, int cut})?> _usage = Usage.summary();
 
   Future<void> _run(Future<void> Function() f, {String? fail}) async {
     setState(() => _busy = true);
@@ -79,6 +82,33 @@ class _AccountScreenState extends State<AccountScreen> {
               Expanded(child: OutlinedButton(onPressed: _busy ? null : () => Purchase.restore(), child: Text(tr('이전 구매 복원')))),
             ]),
           ]),
+        ),
+        // 열람률(환불 규정 3항) — 로그인했고 서버가 답할 때만 보인다.
+        FutureBuilder(
+          future: _usage,
+          builder: (_, s) {
+            final u = s.data;
+            if (u == null) return const SizedBox.shrink();
+            return Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: _card([
+                Text(tr('열람률'), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.kluayMai)),
+                const SizedBox(height: 6),
+                Text(trf('유료 화면 {0}개 중 {1}개 열람 · {2}%', [u.total, u.viewed, (u.viewed * 100 / u.total).round()]),
+                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.khram)),
+                const SizedBox(height: 4),
+                Text(trf('유료 화면의 {0}% 이상을 열람하면 환불되지 않습니다', [u.cut]), style: const TextStyle(fontSize: 12, color: AppColors.khramLight)),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton(
+                    style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(0, 32)),
+                    onPressed: () => launchUrl(Uri.parse(Usage.refundUrl), mode: LaunchMode.externalApplication),
+                    child: Text(tr('환불 규정 보기')),
+                  ),
+                ),
+              ]),
+            );
+          },
         ),
       ];
 

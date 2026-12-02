@@ -12,6 +12,7 @@ import '../services/dialogue_audio.dart';
 import '../services/ko_reading.dart';
 import '../services/learner_prefs.dart';
 import '../services/tts_service.dart';
+import '../services/usage.dart';
 
 /// L0 자주 쓰는 문장 — 태국 사람이 정말 많이 쓰는 문장을 하루 20개씩(사용자 지시 2026-12-02, 모든 언어앱 공통).
 /// 2일차부터는 앞 날 문장을 먼저 복습해야 그날 문장이 열린다. 점수는 없고 달성률(아는 문장 / 전체)과 칭찬만 보인다.
@@ -250,6 +251,12 @@ class L0DayScreen extends StatefulWidget {
 }
 
 class _L0DayScreenState extends State<L0DayScreen> {
+  @override
+  void initState() {
+    super.initState();
+    Usage.l0Day(widget.day + 1);
+  }
+
   @override
   Widget build(BuildContext context) {
     final p = widget.progress;

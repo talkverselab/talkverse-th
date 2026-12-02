@@ -20,6 +20,7 @@ import 'services/ko_reading.dart';
 import 'services/learner_prefs.dart';
 import 'services/update_service.dart';
 import 'widgets/dev_note_overlay.dart';
+import 'services/usage.dart';
 
 export 'core/embed_env.dart' show embedded;
 
@@ -50,6 +51,7 @@ Future<void> embedInit({bool standalone = false}) async {
   CliffService.instance.ensureLoaded(); // 절벽구간 배지 — 기다리지 않음
   await DevNotes.instance.load();
   await AuthService.instance.init(); // 실패해도 앱은 뜬다(오프라인)
+  Usage.init(); // 화면 열람 기록(기다리지 않음)
   Purchase.ownStream = standalone; // 통합 앱이면 결제 스트림은 공용 결제가 넘겨준다
   Entitlement.configure(); // 스토어 상품(기다리지 않음) — 가격표 ~/talkverse/PRICING.md
   if (standalone) UpdateService.instance.loadCurrent(); // 앱 버전 표시(단독 앱만)

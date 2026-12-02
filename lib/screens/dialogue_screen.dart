@@ -14,6 +14,7 @@ import '../services/learner_prefs.dart';
 import '../widgets/episode_play_pane.dart';
 import '../widgets/thai_font_action.dart';
 import 'dialogue_card_screen.dart';
+import '../services/usage.dart';
 
 /// 새 회화(R0~R4) 주제 목록 → 편 목록 → 편 화면 — Grok UXUI 시안 02 「만화책 읽기형」(일본어앱 이식 2026-11-03).
 /// 아이패드: 편 화면 = 왼쪽 대화 스크립트 + 오른쪽 큰 장면 컷(말풍선) + 하단 재생 컨트롤.
@@ -238,6 +239,7 @@ class _DialogueScreenState extends State<DialogueScreen> {
   void initState() {
     super.initState();
     DialogueService.instance.setLastOpened(d.id);
+    Usage.dialogue(d.id);
   }
 
   @override
