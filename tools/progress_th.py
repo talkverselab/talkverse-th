@@ -164,8 +164,8 @@ summary{{cursor:pointer;padding:10px 14px;display:flex;gap:8px;align-items:cente
              ('태국어 성조 리뷰', 'https://claude.ai/artifact/C13T3bJ9ZJ1ZRYNgSeFJcu', 'L0 문장 · 독음이 달라진 줄 · 성조연습 낱말 · 회화 전체의 독음과 성조'),
              ('태국어 성조 빨리 읽기', 'https://claude.ai/artifact/4eQjtNSdCgbkBz1VxGF3Mj', '성조를 가장 빨리 판단하는 법')]
     lk = ''.join(f'<li><a href="{u}" style="color:var(--c3)">{e(t)}</a> — {e(d)}<br><span class="mut">{u}</span></li>' for t, u, d in LINKS)
-    review = (f'<section><h2>리뷰 진행률</h2><div class="tw"><table><thead><tr><th>레벨</th><th>새로 쓸 편</th><th>초안 받음</th><th>고쳐 씀</th><th>리뷰에 올림</th><th style="text-align:left">리뷰 끝 / 새로 쓸 편</th><th>앱에 넣음</th></tr></thead><tbody>{rv}</tbody></table></div>'
-              f'<p class="mut" style="margin-top:10px">초안은 Grok 이 쓰고 Claude 가 고쳐 씁니다. 리뷰 페이지에는 아직 안 본 편만 10편씩 올리고, 메모가 없는 편은 이상 없음으로 봅니다. 「리뷰 끝」은 리뷰 메모를 반영한 편 수입니다. 앱에는 리뷰가 끝난 편만 넣습니다.</p>'
+    review = (f'<section><h2>새 회화 리뷰 진행</h2><div class="tw"><table><thead><tr><th>레벨</th><th>새로 쓸 편</th><th>초안 받음</th><th>고쳐 씀</th><th>리뷰에 올림</th><th style="text-align:left">리뷰 끝 / 새로 쓸 편</th><th>앱에 넣음</th></tr></thead><tbody>{rv}</tbody></table></div>'
+              f'<p class="mut" style="margin-top:10px">초안은 Grok 이 쓰고 Claude 가 고쳐 씁니다. 리뷰 페이지에는 아직 안 본 편만 10편씩 올리고, 메모가 없는 편은 이상 없음으로 봅니다. 「리뷰 끝」은 리뷰 메모를 반영한 편 수입니다. 앱에는 리뷰가 끝난 편만 넣습니다. L0 「자주 쓰는 문장」 {l0n}개는 리뷰 없이 바로 앱에 넣었고, 독음과 성조는 성조 리뷰 페이지에서 볼 수 있습니다.</p>'
               f'<h3 style="font-size:14px;margin:14px 0 4px">리뷰 페이지</h3><ul style="margin:0;padding-left:20px;font-size:14px">{lk}</ul></section>')
     page = page.replace('<section><h2>레벨별 낱말 목표</h2>', review + '<section><h2>레벨별 낱말 목표</h2>')
     # 한 페이지로(uk 공지 12-02 「아티팩트는 언어마다 한 개」): 절벽구간 페이지(tools/cliff_analysis.html)의 표·그래프·목록을 뒤에 붙인다. 자료는 cliff_th.json(같이 올림).

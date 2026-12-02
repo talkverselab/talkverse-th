@@ -322,3 +322,7 @@ GH_TOKEN=$(gh auth token --user talkverselab) gh run list -R talkverselab/talkve
 - **Grok 초안 → Claude 가 고침.** 고친 판 `data/review/newconv/edit/<묶음>.md`(있으면 parse·리뷰가 그것을 씀), 초안 원문 `_grok.md`. 지금 고친 것: l1_rand·l1_sns 10편(말투를 「A = ผม·ครับ, B = 친근한 평어」로, 앞뒤 안 맞는 줄·반전 정리, 한국어 뜻 말투 통일). **남은 41편(l1_text·l1_exch·L2·L3)은 아직 초안 그대로 — 리뷰에 올리기 전에 고칠 것.** uk 에 전 언어 공지 요청함.
 - 리뷰 페이지(4b35ea6f…)에 고친 10편으로 다시 올림.
 - **진행률 페이지 새 주소 https://claude.ai/artifact/4sPjbkGGCYUoriHMHgFKV6** (slug 1f549d76-b9b9-4bf0-a4c7-08e18b5ce085) — 세션 계정이 바뀌어 옛 주소(SLuKV9…, lab 계정)는 이 세션에서 못 고침. 「리뷰 진행률」 표(새로 쓸 편·초안 받음·고쳐 씀·리뷰에 올림·리뷰 끝·앱에 넣음)와 리뷰 페이지 링크 추가. 리뷰 끝난 편은 `data/review/newconv/reviewed.json`(편 id 목록)에 적으면 표에 반영. 올릴 때: th_progress.html 을 `<!DOCTYPE html>…<head>…</head><body>` 로 감싸 index.html + cliff_th.json.
+
+## 2026-12-02 저녁 uk 공지 2건 반영
+- **학습자 이름 Alex(남)·Stella(여), 나라 언급 없음**(사용자 전 언어 확정): 앱 이름 보기 글 「예: 민준, Mina」 → 「예: Alex, Stella」(dialog + 사전 3곳) · 새 회화 프롬프트(`newconv_th.py`: 「외국인 남자 알렉스」, 나라·모국어를 대사에 넣지 말 것) · 고친 10편에서 한국·김 선생님 뺌. **L0 문장·`data/tts/l0_th.json` 은 이름·나라 언급이 없어 해당 없음.** 옛 회화 대사는 그대로(공지대로). **남은 41편 초안에는 เกาหลี 가 남아 있을 수 있음 — 고쳐 쓸 때 뺄 것.**
+- 진행률 구역 이름 「새 회화 리뷰 진행」, L0 한 줄 추가. 리뷰 페이지: 편마다 판정 단추(통과·고침·뺌) — db `verdicts/nc-<편>-0` {v: ok|fix|drop}, 메모는 `notes/…`.

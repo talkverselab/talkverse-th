@@ -17,7 +17,7 @@ for b in ORDER:
         rows = [{'id': f'nc-{eid}-0', 'th': '편 전체', 'rd': f"반전: {e['twist']}", 'ko': '이 편 전체에 대한 메모는 여기에'}]
         rows += [{'id': f'nc-{eid}-{k}', 'th': f"{t['sp']}  {t['th']}", 'rd': '', 'ko': t['ko']} for k, t in enumerate(e['lines'], 1)]
         groups.append({'title': f"{KIND[b]} — {e['title']}", 'rows': rows, 'eid': eid})
-json.dump([{'key': 'nc', 'title': f'새 회화 {len(groups)}편', 'note': 'Grok 이 초안을 쓰고 Claude 가 고친 새 회화입니다. A 가 한국 남자 학습자입니다. 어색한 줄이나 빼야 할 편에 메모를 남겨 주세요. 메모가 없는 편은 이상 없음으로 봅니다.', 'groups': groups}],
+json.dump([{'key': 'nc', 'title': f'새 회화 {len(groups)}편', 'note': 'Grok 이 초안을 쓰고 Claude 가 고친 새 회화입니다. A 가 학습자 알렉스(남)입니다. 편마다 맨 위에서 판정(통과·고침·뺌)을 고를 수 있습니다. 어색한 줄이나 빼야 할 편에 메모를 남겨 주세요. 메모가 없는 편은 이상 없음으로 봅니다.', 'groups': groups}],
           open(sys.argv[1], 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(shown + [g['eid'] for g in groups], open(sp, 'w'), indent=0)
 print([g['eid'] for g in groups])

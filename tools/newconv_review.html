@@ -43,7 +43,8 @@ textarea{flex:1;min-width:200px;font:inherit;font-size:14px;padding:6px 8px;bord
 </main>
 <script>
 const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-let SECS=[],cur=0,only=false,db=null,canWrite=false,notes=new Map(),open=new Set();
+let SECS=[],cur=0,only=false,db=null,canWrite=false,notes=new Map(),verd=new Map(),open=new Set();
+const VN={ok:'통과',fix:'고침',drop:'뺌'};
 const st=$('#st');
 function count(g){return g.rows.reduce((a,r)=>a+(notes.has(r.id)?1:0),0)}
 function rowEl(r){
@@ -54,12 +55,16 @@ function rowEl(r){
   const b=el('button','btn',notes.has(r.id)?'메모 고치기':'메모');b.type='button';
   d.append(a,b);
   if(notes.has(r.id))d.append(el('div','saved','메모: '+notes.get(r.id)));
+  if(/-0$/.test(r.id)){const v=el('div','memo');v.setAttribute('role','group');v.setAttribute('aria-label','판정');
+    for(const k of ['ok','fix','drop']){const x=el('button','btn',VN[k]);x.type='button';x.setAttribute('aria-pressed',verd.get(r.id)===k);if(verd.get(r.id)===k)x.style.cssText='border-color:var(--fg);font-weight:700';
+      x.addEventListener('click',async()=>{if(!db||!canWrite){st.textContent='판정을 저장할 수 없습니다.';return}try{const ref=db.collection('verdicts').doc(r.id);if(verd.get(r.id)===k)await ref.delete();else await ref.set({v:k,at:new Date().toISOString()})}catch(e){st.textContent='저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요.'}});v.append(x)}
+    d.append(v)}
   b.addEventListener('click',()=>{
-    if(d.querySelector('.memo'))return;
+    if(d.querySelector('textarea'))return;
     const m=el('div','memo'),ta=el('textarea');ta.id='m-'+r.id;ta.value=notes.get(r.id)||'';ta.placeholder='무엇이 틀렸는지 적어 주세요';ta.setAttribute('aria-label','메모');
     const ok=el('button','btn','저장'),del=el('button','btn','지우기'),no=el('button','btn','닫기');
     m.append(ta,ok,del,no);d.append(m);ta.focus();
-    no.onclick=()=>m.remove();
+    m.classList.add('ed');no.onclick=()=>m.remove();
     ok.onclick=()=>save(r,ta.value.trim(),m);del.onclick=()=>save(r,'',m);
   });
   return d;
@@ -78,7 +83,7 @@ function render(){
   for(const g of s.groups){
     const n=count(g);if(only&&!n)continue;
     const d=el('details','g'),sm=el('summary',null,g.title);const key=s.key+'|'+g.title;
-    sm.append(el('span',null,g.rows.length+'줄'));if(n)sm.append(el('span','n','메모 '+n));
+    sm.append(el('span',null,g.rows.length+'줄'));if(n)sm.append(el('span','n','메모 '+n));{const vv=verd.get(g.rows[0].id);if(vv)sm.append(el('span','n',VN[vv]||''))}
     d.append(sm);
     const fill=()=>{if(d.dataset.f)return;d.dataset.f=1;for(const r of g.rows){if(only&&!notes.has(r.id))continue;d.append(rowEl(r))}};
     d.addEventListener('toggle',()=>{if(d.open){open.add(key);fill()}else open.delete(key)});
@@ -101,9 +106,10 @@ fetch('review_th.json').then(r=>r.json()).then(d=>{
     db=window.claude&&await window.claude.use('db');
     if(!db){clearTimeout(timer);st.textContent='이 화면에서는 메모를 저장할 수 없습니다(로그인한 상태로 claude.ai 에서 열어 주세요). 줄은 볼 수 있습니다.';return}
     const user=await window.claude.use('user');const w=user&&user.can?await user.can('data.write'):null;canWrite=w!==false;
+    db.collection('verdicts').onSnapshot(q=>{verd=new Map(q.docs.map(x=>[x.id,String((x.data()||{}).v||'')]));if(!document.querySelector('textarea'))render()},()=>{});
     db.collection('notes').onSnapshot(q=>{clearTimeout(timer);notes=new Map(q.docs.map(x=>[x.id,String((x.data()||{}).text||'')]));
       st.textContent=canWrite?'메모가 저장됩니다. 지금 메모 '+notes.size+'개.':'읽기 전용입니다. 메모는 볼 수만 있습니다.';
-      if(!document.querySelector('.memo'))render();else $('#cnt').textContent='메모 '+notes.size+'개';
+      if(!document.querySelector('textarea'))render();else $('#cnt').textContent='메모 '+notes.size+'개';
     },e=>{clearTimeout(timer);st.textContent='메모 저장소 연결이 끊겼습니다('+(e&&e.code||'오류')+'). 페이지를 다시 열어 주세요.'});
   }catch(e){clearTimeout(timer);st.textContent='메모 저장소를 쓸 수 없습니다. 줄은 볼 수 있습니다.'}
 })();
