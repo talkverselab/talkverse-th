@@ -326,3 +326,8 @@ GH_TOKEN=$(gh auth token --user talkverselab) gh run list -R talkverselab/talkve
 ## 2026-12-02 저녁 uk 공지 2건 반영
 - **학습자 이름 Alex(남)·Stella(여), 나라 언급 없음**(사용자 전 언어 확정): 앱 이름 보기 글 「예: 민준, Mina」 → 「예: Alex, Stella」(dialog + 사전 3곳) · 새 회화 프롬프트(`newconv_th.py`: 「외국인 남자 알렉스」, 나라·모국어를 대사에 넣지 말 것) · 고친 10편에서 한국·김 선생님 뺌. **L0 문장·`data/tts/l0_th.json` 은 이름·나라 언급이 없어 해당 없음.** 옛 회화 대사는 그대로(공지대로). 고친 41편에서도 나라 언급을 뺌(확인함).
 - 진행률 구역 이름 「새 회화 리뷰 진행」, L0 한 줄 추가. 리뷰 페이지: 편마다 판정 단추(통과·고침·뺌) — db `verdicts/nc-<편>-0` {v: ok|fix|drop}, 메모는 `notes/…`.
+
+## 2026-12-02 밤 L0 음성 (uk 「태국어 L0 지금 시작」)
+- `tools/tts/l0_ep.py` → `data/tts/sense_ep/l0.json` + `data/tts/plan/l0.json`(편 id `l0`, 턴 = 문장 번호, 전부 학습자 말: m = am · f = af, 감정 neutral, 408조각).
+- 실행: `cd tools/tts && TTS_ONLY=l0 TTS_QA_TIMEOUT=10800 ~/venvs/th/bin/python run_all.py ~/tts_work/th 1`(로그 `~/tts_work/th/run_l0.log`). run_all 의 `--night` 멈춤은 뺌(시간창 폐지), 받아쓰기 제한 시간은 `TTS_QA_TIMEOUT`.
+- 끝나면 uk 에 「GPU 끝」+ 건수. 짐프리·문법이 「비워 주세요」 하면 `touch ~/tts_work/th/PAUSE`(편이 하나라 묶음 경계가 없음 — 급하면 PC 작업 끝난 뒤 멈춤).
