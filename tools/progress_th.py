@@ -61,9 +61,9 @@ def main(src, dst):
     dr = ''
     for l in LV:
         g = GOAL[l]
-        have = (f'문장 {l0n}개<span class="sub">초안 · 검수 전</span>' if l0n else '문장 0개 — 아직 없음') if l == 'L0' else f'{D[l]}편<span class="sub">옛 {D[l]} · 새 0</span>'
+        have = (f'문장 {l0n}개<span class="sub">앱에 넣음 · 검수 전</span>' if l0n else '문장 0개 — 아직 없음') if l == 'L0' else f'{D[l]}편<span class="sub">옛 {D[l]} · 새 0</span>'
         new = meter(0, NEW[l], col[l]) if l in NEW else '—'
-        note = ('초안만 있습니다. 검수·음성·앱 반영은 아직입니다' if l == 'L0' else '옛 회화 가운데 낱말 기준에 드는 편' if l != 'L4' else ' · '.join(f'{nm} {sum(x["lv"] == "L4" and x["dom"] == k for x in eps)}' for k, nm in DK.items()))
+        note = ('앱에 넣었습니다(검수 없이 바로 게시). 음성은 만들기 전이라 기기 음성으로 읽습니다' if l == 'L0' else '옛 회화 가운데 낱말 기준에 드는 편' if l != 'L4' else ' · '.join(f'{nm} {sum(x["lv"] == "L4" and x["dom"] == k for x in eps)}' for k, nm in DK.items()))
         dr += f'<tr><th>{dot(l)}{l}</th><td class="tx">{g[0]}</td><td class="tx">{g[1]}</td><td>{have}</td><td class="m">{new}</td><td class="tx">{note}</td></tr>'
     wr = ''
     for l in LV:
@@ -134,7 +134,7 @@ summary{{cursor:pointer;padding:10px 14px;display:flex;gap:8px;align-items:cente
 <p class="mut" style="margin-top:10px">옛 회화 {len(eps)}편은 장면을 먼저 정하고 쓴 것입니다. 그 가운데 {kept}편만 낱말 기준에 들어 L1~L3에 남고, 나머지 {D["L4"]}편은 L4로 넘겨 주제 다섯으로 나눴습니다. 남길 기준은 그 레벨까지의 낱말이 90% 이상이고, 레벨 밖 낱말이 4종류 이하이며, 그 레벨 구간 낱말을 L2는 3종류 이상, L3는 4종류 이상 쓰는 것입니다. 형식(채팅인지, 줄 수)은 보지 않았습니다. L1~L3의 나머지는 절벽구간 낱말에 맞춰 새로 써야 하고, 새 회화 쓰기는 아직 시작하지 않았습니다.</p></section>
 <section><h2>레벨별 낱말 목표</h2>
 <div class="tw"><table><thead><tr><th>레벨</th><th>빈도 순위</th><th>학습 낱말</th><th>제외</th><th>목표({PCT}%)</th><th style="text-align:left">그 레벨까지 배우면서 만나는 낱말 / 목표</th><th>더 넣을 낱말</th><th style="text-align:left">전체 회화 어디에든 나오는 낱말</th></tr></thead><tbody>{wr}</tbody></table></div>
-<p class="mut" style="margin-top:10px">「그 레벨까지 배우면서 만나는 낱말」은 그 레벨까지의 회화를 모두 공부한 사람이 그 레벨 낱말 가운데 한 번이라도 본 수입니다. L0는 「자주 쓰는 문장」 초안으로 잰 값입니다. 여자 말끝 두 낱말(ค่ะ·คะ)은 여자판을 만들면 채워집니다. L4는 주제별로 골라 배우는 단계라 낱말 목표가 없습니다. 「제외」는 거친 말이라 가르치지 않는 낱말입니다. 두 낱말이 붙은 말은 풀어서 셌습니다.</p></section>
+<p class="mut" style="margin-top:10px">「그 레벨까지 배우면서 만나는 낱말」은 그 레벨까지의 회화를 모두 공부한 사람이 그 레벨 낱말 가운데 한 번이라도 본 수입니다. L0는 「자주 쓰는 문장」(남자판·여자판)으로 잰 값입니다. L4는 주제별로 골라 배우는 단계라 낱말 목표가 없습니다. 「제외」는 거친 말이라 가르치지 않는 낱말입니다. 두 낱말이 붙은 말은 풀어서 셌습니다.</p></section>
 </main>'''
     # 한 페이지로(uk 공지 12-02 「아티팩트는 언어마다 한 개」): 절벽구간 페이지(tools/cliff_analysis.html)의 표·그래프·목록을 뒤에 붙인다. 자료는 cliff_th.json(같이 올림).
     c = open(ROOT / 'tools/cliff_analysis.html', encoding='utf-8').read()

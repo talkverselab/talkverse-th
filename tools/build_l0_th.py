@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""L0 「자주 쓰는 문장」 초안 → data/review/l0/th_l0_draft.json (앱에는 아직 안 넣음 — 검수·음성·앱 반영은 사용자가 풀 때).
+"""L0 「자주 쓰는 문장」 → assets/data/sentences/th_l0_sentences.json(앱) · data/review/l0/th_l0_draft.json(낱말 커버 값) · data/tts/l0_th.json(음성 목록).
+사용자 2026-12-02 「L0는 리뷰없이 바로 게시, 음성도 바로 반영」 — 검수 없이 Claude 가 한 번 훑고 넣은 판.
   ~/venvs/th/bin/python tools/build_l0_th.py corpus/analysis_th_tiers.csv
 Claude 초안(2026-12-02, uk 전달 사용자 지시 「L0를 지금 바로 생성」). 원칙: 화자가 정말 많이 쓰는 문장, 길이에 얽매이지 않음, L0 낱말이 겹쳐 나와도 됨.
 말끝·1인칭은 남자판 한 벌(ครับ·ผม) — 여자판(ค่ะ/คะ·ฉัน)은 도구로 만든다. 20문장 = 하루치. 재는 값 = L0 학습 낱말 중 문장에 나온 낱말 / 전체(목표 95%)."""
@@ -104,7 +105,7 @@ SRC = """
 พวกเขามากันแล้ว|그 사람들 왔어.
 หนูอยากไปด้วย|저도 가고 싶어요. (어린 사람이 자기를 가리키는 말)
 แกจะเอายังไง|너 어쩔 건데?
-ฉันก็เหมือนกัน|나도 마찬가지야.
+ผมก็เหมือนกัน|저도 마찬가지예요.
 ผมเองครับ|저예요.
 ใครก็ได้|누구든 괜찮아.
 คนนี้ใคร|이 사람 누구야?
@@ -218,6 +219,19 @@ SRC = """
 """.strip().split('\n')
 
 
+# 자동 독음이 틀리거나 붙여 쓴 것(눈으로 훑어 고침)
+RD_FIX = {'แล้วจะให้ทำยังไง': '래우 짜 하이 탐 양응아이', 'มันเป็นแบบนี้แหละ': '만 뻰 뱁니 래', 'ดูแลตัวเองด้วยนะ': '두래 뚜아엥 두어이 나', 'เดี๋ยวมานะ': '디아우 마 나',
+          'เดี๋ยวไปหา': '디아우 빠이 하', 'มีคนมาหา': '미 콘 마 하', 'บอกให้เขามาหาผมหน่อยครับ': '벅 하이 카오 마 하 폼 너이 크랍', 'กลับมาหาแม่ด้วยนะ': '끌랍 마 하 매 두어이 나',
+          'กลับบ้านแล้ว': '끌랍 반 래우', 'แม่บอกให้กลับบ้าน': '매 벅 하이 끌랍 반'}
+
+
+def female(th, rd, ko):
+    """여자판: 말끝 ครับ → ค่ะ(묻는 말은 คะ), 1인칭 ผม → ฉัน. 바뀌지 않으면 None."""
+    q = ko.rstrip().endswith('?')
+    t = th.replace('ครับ', 'คะ' if q else 'ค่ะ').replace('ผม', 'ฉัน')
+    return None if t == th else (t, rd.replace('크랍', '카').replace('폼', '찬'))
+
+
 def main(src):
     A = ca.main(src, None)
     words, E, drop = A['words'], A['ends'], A['drop']
@@ -227,13 +241,22 @@ def main(src):
         th, ko = line.split('|')
         tk = [p for w in ca.toks(th) for p in ca.SPLIT.get(w, [w])]
         seen |= set(tk)
-        rows.append({'id': f's{i + 1:03d}', 'th': th, 'rd': rd_th.rd(th), 'ko': ko})
+        r = {'id': f's{i + 1:03d}', 'n': i + 1, 'th': th, 'rd': RD_FIX.get(th) or rd_th.rd(th), 'ko': ko}
+        fv = female(th, r['rd'], ko)
+        if fv:
+            r['thF'], r['rdF'] = fv; seen |= {p for w in ca.toks(fv[0]) for p in ca.SPLIT.get(w, [w])}
+        rows.append(r)
     for d in range(0, len(rows), 20):
         sets.append({'id': f'l0_{d // 20 + 1}', 'title': f'자주 쓰는 문장 {d // 20 + 1}', 'sentences': rows[d:d + 20]})
     hit = [w for w in l0 if w in seen]; miss = [w for w in l0 if w not in seen]
-    out = {'_meta': 'L0 자주 쓰는 문장 — 초안(검수 전). 남자판(ครับ·ผม) 한 벌. tools/build_l0_th.py',
+    out = {'_meta': 'L0 자주 쓰는 문장 — 검수 전(사용자 지시로 바로 게시). th = 남자판, thF = 여자판(다를 때만). tools/build_l0_th.py',
            'cover': {'l0_words': len(l0), 'seen': len(hit), 'missing': miss}, 'sets': sets}
     json.dump(out, open(ROOT / 'data/review/l0/th_l0_draft.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    (ROOT / 'assets/data/sentences').mkdir(exist_ok=True)
+    json.dump({'_meta': out['_meta'], 'sets': sets}, open(ROOT / 'assets/data/sentences/th_l0_sentences.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    # 음성 목록: 회화 음성과 같은 자리(편 id 'l0', 턴 = 문장 번호, 목소리 m·f) — 앱은 DialogueAudio.play('l0', n)
+    json.dump({'ep': 'l0', 'lines': [{'turn': r['n'], 'm': r['th'], 'f': r.get('thF', r['th']), 'rd': r['rd'], 'ko': r['ko']} for r in rows]},
+              open(ROOT / 'data/tts/l0_th.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print(len(rows), '문장', len(sets), '묶음 · L0 낱말', len(hit), '/', len(l0), f'{len(hit) / len(l0) * 100:.0f}% · 빠진 낱말', miss)
     print([r['rd'] for r in rows[:6]], [r['rd'] for r in rows[-3:]])
 

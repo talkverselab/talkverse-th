@@ -80,6 +80,7 @@ flutter:
     - assets/curriculum_th.json   # 토크버스 커리큘럼 단계 기본값(서버 rev 가 높으면 받아 바꿈, CURRICULUM_SPEC §12)
     - assets/data/alphabet/
     - assets/data/tones/
+    - assets/data/sentences/   # L0 자주 쓰는 문장(tools/build_l0_th.py)
     - assets/data/tone_drill.json   # 성조연습 자료(tools/build_tone_drill.py)
     - assets/data/dialogues/
     # 하위 폴더는 따로 적어야 번들에 들어간다(2026-11-19 확인 — 빠져 있었음)
