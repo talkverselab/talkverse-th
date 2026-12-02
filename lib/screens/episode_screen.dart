@@ -36,10 +36,13 @@ class EpisodeCatalog {
   bool _loaded = false;
 
   static Map<String, String> get levelLabels => {
-    'L1': tr('L1 스토리 — 방콕 첫걸음'),
-    'L2': tr('L2 연애 챗 — 썸부터 고백까지'),
-    'L3': tr('L3 여행 회화 — 상황별 실전'),
+    'L1': tr('스토리 — 방콕 첫걸음'),
+    'L2': tr('연애 챗 — 썸부터 고백까지'),
+    'L3': tr('여행 회화 — 상황별 실전'),
   };
+
+  /// 옛 스토리 묶음의 짧은 이름 — 화면에 내부 키(L1~L3)를 그대로 보이지 않는다(새 레벨 L1~L4 와 헷갈림, 2026-12-02).
+  static String shortName(String level) => switch (level) { 'L1' => tr('스토리'), 'L2' => tr('연애 챗'), 'L3' => tr('여행 회화'), _ => level };
 
   List<EpisodeMeta> forLevel(String level) => _byLevel[level] ?? const [];
   List<EpisodeMeta> get all =>

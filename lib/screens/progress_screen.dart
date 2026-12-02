@@ -1,3 +1,4 @@
+import 'episode_screen.dart' show EpisodeCatalog;
 import 'package:flutter/material.dart';
 
 import '../core/theme.dart';
@@ -200,7 +201,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                 ),
                 const SizedBox(height: 10),
                 ..._levels.map((s) => _CategoryBar(
-                      label: trf('{0} 스토리 ({1}/{2})', [s.level, s.learned, s.total]),
+                      label: '${EpisodeCatalog.shortName(s.level)} (${s.learned}/${s.total})',
                       percent: s.pct,
                       color: switch (s.level) {
                         'L1' => AppColors.kluayMai,

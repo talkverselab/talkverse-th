@@ -7,13 +7,12 @@ import 'script_sync.dart';
 import 'content_sync.dart';
 import 'learner_prefs.dart';
 import '../core/embed_env.dart';
-import '../core/l10n.dart';
 import '../core/prefs.dart';
 
 /// 새 회화(R0~R4, 주제별 JSON) 로더 — 2026-11-03 (일본어앱 이식).
 ///
 /// 파일: `assets/data/dialogues/R<레벨>/<주제>/<편id>.json` (구조는 `docs/DIALOGUE_WORKFLOW_TH.md`).
-/// 레벨: R0 왕초보 · R1 초보(기본) · R2 중급 · R3 고급 · R4 최상급 — 절벽 구간 기준.
+/// 레벨: R0 쉬운 초보 · R1 초보(기본) · R2 중급 · R3 고급 · R4 최상급 — 절벽 구간 기준.
 /// 사용자 레벨 모드(`dialogue_level`): 기본 R1, "너무 힘들면" R0. R2 이상은 주제 목록에서 그대로 열 수 있다.
 /// 문장 내용어 한 개: 표면형·기본형(태국어는 어형 변화가 없어 보통 표면형과 같음)·한글 독음. `tools/add_lemmas.py` 가 채운다.
 class Lemma {
@@ -185,10 +184,10 @@ class DialogueService {
     'study': '🎓',
   };
   static const levels = ['R0', 'R1', 'R2', 'R3', 'R4'];
-  /// 화면 이름(2026-12-01): 회화 단계는 L1~L4. R0 은 L 번호가 없어 「왕초보」로 쓴다. 내부 키 R0~R4 는 그대로.
-  static String levelLabel(String region) => region == 'R0' ? tr(levelKo['R0']!) : region.replaceFirst('R', 'L');
+  /// 화면 이름(2026-12-01): 회화 단계는 L1~L4. R0·R1 은 둘 다 L1 로 보인다(「왕초보」 표기는 사용자 2026-12-02 폐기). 내부 키 R0~R4 는 그대로.
+  static String levelLabel(String region) => region == 'R0' ? 'L1' : region.replaceFirst('R', 'L');
 
-  static const levelKo = {'R0': '왕초보', 'R1': '초보', 'R2': '중급', 'R3': '고급', 'R4': '최상급'};
+  static const levelKo = {'R0': '쉬운 초보', 'R1': '초보', 'R2': '중급', 'R3': '고급', 'R4': '최상급'};
   static const _prefLevel = 'dialogue_level';
   static const _prefLast = 'dialogue_last';
   static const _prefDone = 'dialogue_done';
@@ -215,7 +214,7 @@ class DialogueService {
   bool _loaded = false;
   String _level = 'R1';
 
-  /// 사용자 레벨 모드(R0 왕초보 / R1 초보). 기본 R1.
+  /// 사용자 레벨 모드(R0 쉬운 초보 / R1 초보). 기본 R1.
   String get level => _level;
   Future<void> setLevel(String lv) async {
     _level = lv;

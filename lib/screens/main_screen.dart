@@ -387,8 +387,8 @@ class _TodayMissionState extends State<_TodayMission> {
     final meta = _meta;
     if (meta == null) return const SizedBox(height: 120);
     return TodayMissionCard(
-      level: meta.level == 'L1' ? 'BEGINNER 1' : meta.level,
-      lessonTitle: '${meta.level} · ${meta.title}',
+      level: EpisodeCatalog.shortName(meta.level),
+      lessonTitle: '${EpisodeCatalog.shortName(meta.level)} · ${meta.title}',
       lessonSubtitle: trf('{0} & 태국 친구 스토리 {1}', [LearnerPrefs.name.value.isEmpty ? tr('나') : LearnerPrefs.name.value, meta.emoji]),
       cta: tr('학습 시작하기'),
       progress: _learned,

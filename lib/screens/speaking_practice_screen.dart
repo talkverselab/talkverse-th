@@ -766,7 +766,7 @@ class _PracticeScreenState extends State<_PracticeScreen>
               ),
               const SizedBox(height: 2),
               Text(
-                trf('{0} · {1}단계 · 문장당 {2}초', [meta.level, widget.stage, _seconds]),
+                trf('{0} · {1}단계 · 문장당 {2}초', [EpisodeCatalog.shortName(meta.level), widget.stage, _seconds]),
                 style: const TextStyle(
                     color: AppColors.khramLight,
                     fontSize: 10,
@@ -1341,7 +1341,7 @@ class _ResultScreenState extends State<_ResultScreen> {
             ),
             const SizedBox(height: 2),
             Text(
-              trf('{0} · {1}단계 · 기준 {2}%', [meta.level, widget.stage, (widget.threshold * 100).round()]),
+              trf('{0} · {1}단계 · 기준 {2}%', [EpisodeCatalog.shortName(meta.level), widget.stage, (widget.threshold * 100).round()]),
               style: const TextStyle(
                   color: AppColors.khramLight, fontSize: 10, letterSpacing: 2),
             ),

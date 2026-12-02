@@ -55,7 +55,7 @@ class _DialogueHomeScreenState extends State<DialogueHomeScreen> {
                 showSelectedIcon: false,
                 style: SegmentedButton.styleFrom(visualDensity: VisualDensity.compact, textStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800)),
                 segments: [
-                  ButtonSegment(value: 'R0', label: Text(tr('왕초보'))),
+                  ButtonSegment(value: 'R0', label: Text(tr('쉬운 초보'))),
                   ButtonSegment(value: 'R1', label: Text(tr('초보'))),
                 ],
                 selected: {level == 'R0' ? 'R0' : 'R1'},
