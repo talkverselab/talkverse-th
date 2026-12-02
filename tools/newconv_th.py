@@ -3,6 +3,7 @@
   ~/venvs/th/bin/python tools/newconv_th.py plan  corpus/analysis_th_tiers.csv     → data/review/newconv/<묶음>_prompt.md (5편씩)
   ~/venvs/th/bin/python tools/newconv_th.py parse corpus/analysis_th_tiers.csv <묶음>  → <묶음>_grok.md 를 읽어 parsed_<묶음>.json, 편마다 낱말 범위
 쓰는 법(uk 공지 12-02): 프롬프트는 짧게 — 누가 어디서 주고받는 글 · 줄 수 · 반전/심쿵 · 넣을 낱말 한 줄. 편당 넣을 낱말 L1 6 · L2 8 · L3 12.
+사용자 2026-12-02(th 창): 「레벨별 낱말폭을 벗어나는건 괜찮아 자연스러움이 더 중요해」 — 낱말 비율은 재기만 하고 거르는 기준으로 쓰지 않는다.
 편 수 = 옛 회화와 합쳐 L1 30 · L2 30 · L3 40 이 되게(새 19 · 17 · 15). 남자 학습자판(ผม·ครับ)으로 받고 여자판은 도구로."""
 import glob, json, re, sys
 from pathlib import Path
@@ -54,7 +55,7 @@ def plan(src):
         kind = '채팅 대화' if l != 'L3' else '회화'
         txt = (f"태국어 학습 앱에 넣을 {kind} {n}편을 써 주세요.\n{who}입니다. 방콕 표준 말투, 편마다 {lines}(A·B 번갈아, A가 한국 남자), 한 줄은 짧게, 쉬운 낱말로. A는 자기를 ผม 이라 하고 필요한 곳에 ครับ 을 씁니다.\n"
                f"회화 공부가 재밌도록 편마다 반전이나 심쿵 포인트를 넣고, {n}편의 상황이 서로 다르게 연출해 주세요. 일상에서 실제로 있을 법한 상황으로, 12세 이용가입니다.\n"
-               f"되도록 이 낱말들을 써 주세요(어울리지 않는 낱말은 빼도 됩니다. 이 밖의 어려운 낱말은 적게): {', '.join(ws)}\n\n형식:\n## 제목(한국어)\n반전: 한 줄\nA: 태국어 | 한국어\nB: 태국어 | 한국어\n")
+               f"태국 사람이 실제로 쓰는 자연스러운 말이 가장 중요합니다. 아래 낱말은 자연스럽게 들어갈 때만 쓰고, 어색해지면 빼 주세요. 이 밖의 낱말을 써도 됩니다: {', '.join(ws)}\n\n형식:\n## 제목(한국어)\n반전: 한 줄\nA: 태국어 | 한국어\nB: 태국어 | 한국어\n")
         (OUT / f'{name}_prompt.md').write_text(txt, encoding='utf-8')
         json.dump(ws, open(OUT / f'{name}_words.json', 'w', encoding='utf-8'), ensure_ascii=False)
         print(name, l, n, '편', len(ws), '낱말')
