@@ -317,3 +317,8 @@ GH_TOKEN=$(gh auth token --user talkverselab) gh run list -R talkverselab/talkve
 - 12-02 Grok 쓰기 끝: 11묶음 **51편 전부 받음**(L1 19 · L2 17 · L3 15, 한도 안 걸림). 답 `data/review/newconv/<묶음>_grok.md`, 잰 값 `parsed_<묶음>.json`. **Grok 크롬(PC 9259)과 터널 끔.** 앞 3묶음(l1_rand·l1_sns·l1_text)은 옛 문구(낱말 넣기 위주)로 받아 말투가 섞임(ครับ + ยู·เว้ย·ว่ะ) — 다시 받을지는 사용자 리뷰 뒤.
 - 리뷰 아티팩트 「태국어 새 회화 리뷰」 https://claude.ai/artifact/AHfZs37G3MUJJje5KjeUTX (slug 4b35ea6f-efc0-466d-8775-d68d03c7d7f6): 10편씩 안 본 편만 — `python3 tools/newconv_review.py <out>/review_th.json` 이 다음 10편을 내고 `data/review/newconv/shown.json` 에 올린 편을 적음(지금 l1_rand 1~5 · l1_sns 1~5). 페이지 `tools/newconv_review.html`(index.html 로). 메모 = 아티팩트 db `notes/nc-<편>-<줄>`(0 = 편 전체).
 - 다음: 사용자 메모 읽기(db_list) → 고치거나 빼기 → 다음 10편 → 리뷰 끝난 편을 앱 편 파일로(편 id·독음·여자판·성조) → 음성 → 그림은 리뷰 뒤.
+
+## 2026-12-02 회화 쓰는 법 바뀜 (사용자, 이 창 「초안은 그록이 하고 그걸 고치는건 니가 해」·「uk에도 알려서 전 언어가 알게 해」)
+- **Grok 초안 → Claude 가 고침.** 고친 판 `data/review/newconv/edit/<묶음>.md`(있으면 parse·리뷰가 그것을 씀), 초안 원문 `_grok.md`. 지금 고친 것: l1_rand·l1_sns 10편(말투를 「A = ผม·ครับ, B = 친근한 평어」로, 앞뒤 안 맞는 줄·반전 정리, 한국어 뜻 말투 통일). **남은 41편(l1_text·l1_exch·L2·L3)은 아직 초안 그대로 — 리뷰에 올리기 전에 고칠 것.** uk 에 전 언어 공지 요청함.
+- 리뷰 페이지(4b35ea6f…)에 고친 10편으로 다시 올림.
+- **진행률 페이지 새 주소 https://claude.ai/artifact/4sPjbkGGCYUoriHMHgFKV6** (slug 1f549d76-b9b9-4bf0-a4c7-08e18b5ce085) — 세션 계정이 바뀌어 옛 주소(SLuKV9…, lab 계정)는 이 세션에서 못 고침. 「리뷰 진행률」 표(새로 쓸 편·초안 받음·고쳐 씀·리뷰에 올림·리뷰 끝·앱에 넣음)와 리뷰 페이지 링크 추가. 리뷰 끝난 편은 `data/review/newconv/reviewed.json`(편 id 목록)에 적으면 표에 반영. 올릴 때: th_progress.html 을 `<!DOCTYPE html>…<head>…</head><body>` 로 감싸 index.html + cliff_th.json.

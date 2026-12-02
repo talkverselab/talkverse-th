@@ -65,7 +65,8 @@ def plan(src):
 def parse(src, name):
     words, end, rank, drop, tk, M = state(src)
     l = next(b[1] for b in B if b[0] == name); cap = end[l]; want = set(json.load(open(OUT / f'{name}_words.json', encoding='utf-8')))
-    L = [x.strip() for x in (OUT / f'{name}_grok.md').read_text(encoding='utf-8').split('\n')]
+    ed = OUT / f'edit/{name}.md'      # Claude 가 고친 판이 있으면 그것(사용자 2026-12-02 「초안은 그록이 하고 그걸 고치는건 니가 해」)
+    L = [x.strip() for x in (ed if ed.exists() else OUT / f'{name}_grok.md').read_text(encoding='utf-8').split('\n')]
     eps = []
     for i, x in enumerate(L):
         if not re.match(r'^\**반전\**\s*[:：]', x): continue

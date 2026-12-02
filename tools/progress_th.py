@@ -148,6 +148,26 @@ summary{{cursor:pointer;padding:10px 14px;display:flex;gap:8px;align-items:cente
 <div class="tw"><table><thead><tr><th>레벨</th><th>회화 편 수(지금)</th><th>회화 편 수(예정)</th><th>학습 낱말</th><th>제외</th><th>목표({PCT}%)</th><th style="text-align:left">그 레벨까지 배우면서 만나는 낱말 / 목표</th><th>더 넣을 낱말</th><th style="text-align:left">전체 회화 어디에든 나오는 낱말</th></tr></thead><tbody>{wr}</tbody></table></div>
 <p class="mut" style="margin-top:10px">「그 레벨까지 배우면서 만나는 낱말」은 그 레벨까지의 회화를 모두 공부한 사람이 그 레벨 낱말 가운데 한 번이라도 본 수입니다. L0는 「자주 쓰는 문장」(남자판·여자판)으로 잰 값입니다. L4는 주제별로 골라 배우는 단계라 낱말 목표가 없습니다. 「제외」는 거친 말이라 가르치지 않는 낱말입니다. 두 낱말이 붙은 말은 풀어서 셌습니다.</p></section>
 </main>'''
+    # 리뷰 진행률(사용자 2026-12-02 「진행률 아티팩트에 리뷰진행률도 올려 아티팩트 링크도」)
+    NC = ROOT / 'data/review/newconv'
+    BL = {'L1': ['l1_rand', 'l1_sns', 'l1_text', 'l1_exch'], 'L2': ['l2_love1', 'l2_love2', 'l2_love3', 'l2_friend'], 'L3': ['l3_scene1', 'l3_scene2', 'l3_scene3']}
+    ld = lambda f, d: json.load(open(NC / f, encoding='utf-8')) if (NC / f).exists() else d
+    shown, done = set(ld('shown.json', [])), set(ld('reviewed.json', []))
+    rv = ''; tot = [0] * 5
+    for l in ('L1', 'L2', 'L3'):
+        got = {b: len(ld(f'parsed_{b}.json', [])) for b in BL[l]}
+        v = [NEW[l], sum(got.values()), sum(n for b, n in got.items() if (NC / f'edit/{b}.md').exists()), sum(1 for x in shown if x.rsplit('-', 1)[0] in BL[l]), sum(1 for x in done if x.rsplit('-', 1)[0] in BL[l])]
+        tot = [a + b for a, b in zip(tot, v)]
+        rv += f'<tr><th>{dot(l)}{l}</th><td>{v[0]}편</td><td>{v[1]}편</td><td>{v[2]}편</td><td>{v[3]}편</td><td class="m">{meter(v[4], v[0], col[l])}</td><td>0편</td></tr>'
+    rv += f'<tr><th>합계</th><td>{tot[0]}편</td><td>{tot[1]}편</td><td>{tot[2]}편</td><td>{tot[3]}편</td><td class="m"><span class="mv">{tot[4]}/{tot[0]}</span></td><td>0편</td></tr>'
+    LINKS = [('태국어 새 회화 리뷰', 'https://claude.ai/artifact/AHfZs37G3MUJJje5KjeUTX', '새로 쓴 회화를 10편씩 보고 메모를 남기는 곳'),
+             ('태국어 성조 리뷰', 'https://claude.ai/artifact/C13T3bJ9ZJ1ZRYNgSeFJcu', 'L0 문장 · 독음이 달라진 줄 · 성조연습 낱말 · 회화 전체의 독음과 성조'),
+             ('태국어 성조 빨리 읽기', 'https://claude.ai/artifact/4eQjtNSdCgbkBz1VxGF3Mj', '성조를 가장 빨리 판단하는 법')]
+    lk = ''.join(f'<li><a href="{u}" style="color:var(--c3)">{e(t)}</a> — {e(d)}<br><span class="mut">{u}</span></li>' for t, u, d in LINKS)
+    review = (f'<section><h2>리뷰 진행률</h2><div class="tw"><table><thead><tr><th>레벨</th><th>새로 쓸 편</th><th>초안 받음</th><th>고쳐 씀</th><th>리뷰에 올림</th><th style="text-align:left">리뷰 끝 / 새로 쓸 편</th><th>앱에 넣음</th></tr></thead><tbody>{rv}</tbody></table></div>'
+              f'<p class="mut" style="margin-top:10px">초안은 Grok 이 쓰고 Claude 가 고쳐 씁니다. 리뷰 페이지에는 아직 안 본 편만 10편씩 올리고, 메모가 없는 편은 이상 없음으로 봅니다. 「리뷰 끝」은 리뷰 메모를 반영한 편 수입니다. 앱에는 리뷰가 끝난 편만 넣습니다.</p>'
+              f'<h3 style="font-size:14px;margin:14px 0 4px">리뷰 페이지</h3><ul style="margin:0;padding-left:20px;font-size:14px">{lk}</ul></section>')
+    page = page.replace('<section><h2>레벨별 낱말 목표</h2>', review + '<section><h2>레벨별 낱말 목표</h2>')
     # 한 페이지로(uk 공지 12-02 「아티팩트는 언어마다 한 개」): 절벽구간 페이지(tools/cliff_analysis.html)의 표·그래프·목록을 뒤에 붙인다. 자료는 cliff_th.json(같이 올림).
     c = open(ROOT / 'tools/cliff_analysis.html', encoding='utf-8').read()
     body = c[c.index('<main>') + 6:c.index('</main>')]; script = c[c.index('<script>'):]
