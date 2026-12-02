@@ -306,3 +306,9 @@ GH_TOKEN=$(gh auth token --user talkverselab) gh run list -R talkverselab/talkve
 - 12-02 사용자 「성조 코딩을 더 단순화 해서 … 가장 빠른 성조판단방법을 아티팩트로」: 페이지 원본 `tools/tone_pipeline/tone_fast.html`(표 한 장 = 부호 × 저자음/중·고자음, 회화 20,071음절에서 센 몫 순서 열 줄). 숫자는 성조 자료가 붙은 회화 2,185줄 기준.
 - 12-02 사용자 「성조만들어」(성조 없던 회화 11%): 이미 있는 독음에 맞는 낱말 읽기를 찾아 맞추고(`fit`), 그래도 글자까지 안 맞는 426줄은 계산한 읽기를 그대로 넣음 → 회화 2,459/2,460줄 · L0 204/204 · 음성 본문 3,303/3,303 에 성조. 안 맞는 줄 목록 `tools/tone_pipeline/tone_loose.json`(닮은 정도 0.9↑ 303 · 0.8~0.9 105 · 0.8↓ 18 — 낮은 것은 대개 옛 독음이 틀린 쪽: ขาด 「카 더」). 그 줄들은 화면 독음이 옛 것과 조금 다르게 나옴(성조 켰을 때). 검수 안 받음.
 - 12-02 사용자 「리뷰페이지 아티팩트로」: 「태국어 성조 리뷰」 https://claude.ai/artifact/C13T3bJ9ZJ1ZRYNgSeFJcu (slug 591608d7-7ef6-4718-8229-e579ac3da4e6, 새 계정 소유·비공개). 탭 = L0 문장 204 · 독음이 달라진 줄 426 · 성조연습 낱말 300 · 회화 전체 2,460. 메모는 아티팩트 db `notes/<줄 id>`(text·th·rd·sec·at) — 읽기는 db_list/db_query. 자료 `python3 tools/tone_pipeline/review_data.py <out>/review_th.json`, 페이지 `tools/tone_pipeline/review.html`(index.html 로 올림). 메모 없는 줄 = 이상 없음. 성조표기 전체 빌드 = Zealot 98(https://apps.talkverse.uk/ys3pY/845).
+
+## 2026-12-02 새 회화 Grok 쓰기 (사용자, 이 창 「새 회화 51편 쓰기는 Grok 풀렸어」)
+- 11묶음 51편(L1 19 · L2 17 · L3 15): `tools/newconv_th.py plan <빈도표>` → `data/review/newconv/<묶음>_prompt.md`·`_words.json`(넣을 낱말 = 그 레벨에서 아직 못 만난 낱말, 자주 나오는 순) → `tools/grok/batch_newconv.sh <묶음...>`(있는 답은 건너뜀, 한도·실패면 멈춤) → `newconv_th.py parse <빈도표> <묶음>` 이 편마다 줄 수·화자 순서·레벨 낱말 비율·넣은 낱말을 잼.
+- Grok = PC 9259(로그인 확인 12-02, 쿠키 복사 안 함), 터널 pid 는 scratchpad `tunnel_9259.pid` — **끝나면 그 pid 만 끄고 PC 크롬도 끈다.** gk.py: Grok 화면이 바뀌어 답 상자 선택자가 안 맞음 → 요청 마지막 줄 뒤 글을 답으로 읽게 고침.
+- 시험 1묶음(l1_rand_grok_try1.md): 5편 × 8줄, 넣은 낱말 26/30, L1 낱말 비율 74~87%(남길 기준 90%에 못 미침), A 가 ฉัน·ยู 를 씀 → 프롬프트에 「A 는 ผม·ครับ」「어울리지 않는 낱말은 빼도 됨·이 밖의 어려운 낱말은 적게」를 넣고 다시 보냄.
+- **남은 것**: 답 읽고 거르기(앞뒤 안 맞는 편) → 리뷰 아티팩트(10편씩, 안 본 편만) → 사용자 리뷰 뒤에 앱 편 파일·여자판·음성·그림. Gemini 검수는 th 에 창이 없음(9226 은 vi 전용).

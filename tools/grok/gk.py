@@ -29,7 +29,13 @@ try:
     MDJS="document.querySelectorAll('.response-content-markdown').length"
     base_imgs=set(c.ev(IMGJS) or []); base_md=c.ev(MDJS) or 0
     LASTJS="(()=>{const x=[...document.querySelectorAll('.response-content-markdown')];return x.length?x[x.length-1].innerText:''})()"
-    base_last=c.ev(LASTJS) or ''  # 방이 길면 목록이 가상화돼 상자 개수가 안 늘어난다 → 마지막 답 내용으로 판단(2026-11-09)
+    _last=open(src,encoding='utf-8').read().strip().split('\n')[-1].strip()
+    def _tail(body):
+        i=body.rfind(_last)
+        if i<0: return ''
+        t=body[i+len(_last):]
+        return re.sub(r'^\s*(Show more|Show less)?\s*(Grok)?\s*','',re.sub(r'\s*(빠른|전문가|자동|Fast|Expert|Auto)?\s*$','',t)).strip()
+    base_last=c.ev(LASTJS) or _tail(c.ev('document.body.innerText') or '')  # 방이 길면 목록이 가상화돼 상자 개수가 안 늘어난다 → 마지막 답 내용으로 판단(2026-11-09)
     if att:
         doc=c.call('DOM.getDocument',depth=1)
         q=c.call('DOM.querySelector',nodeId=doc['root']['nodeId'],selector='input[type=file]')
@@ -54,6 +60,7 @@ try:
         busy=('작업 중' in body) or ('생성 중' in body) or c.ev("!![...document.querySelectorAll('button')].find(e=>(e.getAttribute('aria-label')||'')==='응답 중지')")
         imgs=[u for u in dict.fromkeys(c.ev(IMGJS) or []) if u not in base_imgs]
         ans=c.ev("(()=>{const x=[...document.querySelectorAll('.response-content-markdown')];return x.length?x[x.length-1].innerText:''})()")
+        if not ans: ans=_tail(body)   # 2026-12-02 Grok 화면이 바뀌어 답 상자를 못 찾음 → 내 요청의 마지막 줄 뒤 글을 답으로 읽는다
         done = not busy and (imgs if imgdir else ((c.ev(MDJS) or 0)>base_md or ans!=base_last) and len(ans)>150)
         cur=(ans,len(imgs))
         if done and cur == globals().get('_prev'):
