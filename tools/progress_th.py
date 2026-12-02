@@ -87,7 +87,7 @@ def main(src, dst):
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Thai:wght@400;600&display=swap">
 <style>
-/* 배치: 한 단 보고서 — 요약 → 레벨 뜻·회화 → 낱말 목표 → 편별 커버율(접힘) */
+/* 배치: 한 단 보고서 — 요약 → 레벨 뜻·회화 → 낱말 목표 → 절벽구간 표 → 그래프 → 낱말 목록 */
 :root{{--bg:#f7f8fa;--surface:#fff;--ink:#191c22;--mut:#5f6672;--line:#dfe3ea;--c0:#b7d3f5;--c1:#7fb1ec;--c2:#4a8fe0;--c3:#1f66bf;--c4:#123f7a;--cx:#b9bec8;--sans:"Noto Sans KR","Noto Sans Thai",system-ui,sans-serif}}
 @media (prefers-color-scheme:dark){{:root:not([data-theme="light"]){{--bg:#14161a;--surface:#1c1f25;--ink:#eceef2;--mut:#9aa2b0;--line:#30353f;--c0:#1d3f6b;--c1:#2a5c9c;--c2:#3b7fd1;--c3:#6aa6ee;--c4:#a9cdf8;--cx:#555c69;color-scheme:dark}}}}
 :root[data-theme="dark"]{{--bg:#14161a;--surface:#1c1f25;--ink:#eceef2;--mut:#9aa2b0;--line:#30353f;--c0:#1d3f6b;--c1:#2a5c9c;--c2:#3b7fd1;--c3:#6aa6ee;--c4:#a9cdf8;--cx:#555c69;color-scheme:dark}}
@@ -126,9 +126,6 @@ summary{{cursor:pointer;padding:10px 14px;display:flex;gap:8px;align-items:cente
 <section><h2>레벨별 낱말 목표</h2>
 <div class="tw"><table><thead><tr><th>레벨</th><th>빈도 순위</th><th>학습 낱말</th><th>제외</th><th>목표({PCT}%)</th><th style="text-align:left">그 레벨까지 배우면서 만나는 낱말 / 목표</th><th>더 넣을 낱말</th><th style="text-align:left">전체 회화 어디에든 나오는 낱말</th></tr></thead><tbody>{wr}</tbody></table></div>
 <p class="mut" style="margin-top:10px">「그 레벨까지 배우면서 만나는 낱말」은 그 레벨까지의 회화를 모두 공부한 사람이 그 레벨 낱말 가운데 한 번이라도 본 수입니다. L0는 「자주 쓰는 문장」이 아직 없어서 0입니다. 학습 범위는 L3 끝까지이고, L4는 주제별로 골라 배우는 단계라 낱말 목표가 없습니다. 「제외」는 거친 말이라 가르치지 않는 낱말입니다. 두 낱말이 붙은 말은 풀어서 셌습니다.</p></section>
-<section><h2>회화별 절벽구간 낱말 커버율</h2>
-<p class="mut">편마다 대사 낱말이 어느 구간에 속하는지 나눈 것입니다. 숫자는 %입니다. 「밖」은 {end["L3"]:,}위 밖 낱말과 이름입니다. 밖이 적은 편부터 놓았습니다.</p>{legend}
-<div style="margin-top:10px">{secs}</div></section>
 </main>'''
     # 한 페이지로(uk 공지 12-02 「아티팩트는 언어마다 한 개」): 절벽구간 페이지(tools/cliff_analysis.html)의 표·그래프·목록을 뒤에 붙인다. 자료는 cliff_th.json(같이 올림).
     c = open(ROOT / 'tools/cliff_analysis.html', encoding='utf-8').read()
@@ -139,6 +136,12 @@ summary{{cursor:pointer;padding:10px 14px;display:flex;gap:8px;align-items:cente
     page = page.replace('</main>', f'<div class="cl">{s4}{sec[1]}{sec[3]}</div></main>') + script
     page = page.replace('<title>태국어 진행률</title>', '<title>태국어 절벽구간과 진행률</title>').replace('<h1>태국어 진행률</h1>', '<h1>태국어 절벽구간과 진행률</h1>')
     open(dst, 'w', encoding='utf-8').write(page)
+    # 편 분류 자료는 페이지에서만 빼고 파일로 남긴다(사용자 12-02 「회화별 커버율은 삭제」)
+    import csv
+    with open(ROOT / 'data/review/cliff_classify_th.csv', 'w', encoding='utf-8-sig', newline='') as fh:
+        w = csv.writer(fh); w.writerow(['id', 'title', 'old', 'level', 'theme', 'turns', 'words', 'L0%', 'L1%', 'L2%', 'L3%', 'out%'])
+        for x in sorted(eps, key=lambda z: (z['lv'], z['id'])):
+            w.writerow([x['id'], x['title'], x['old'], x['lv'], x['dom'], x['turns'], x['n']] + [f'{v:.1f}' for v in x['share']])
     print({l: D[l] for l in LV[1:] + ['L4']}, {k: sum(x['lv'] == 'L4' and x['dom'] == k for x in eps) for k in DK})
     print({l: (WS[l]['learn'], WS[l]['ex'], WS[l]['upto'], WS[l]['any']) for l in LV})
     print('옛 단계별', {r: dict(collections.Counter(x['lv'] for x in eps if x['old'] == r)) for r in ['R0', 'R1', 'R2', 'R3', 'R4']})
