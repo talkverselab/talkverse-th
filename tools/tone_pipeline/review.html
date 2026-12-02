@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>태국어 성조 리뷰</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Thai:wght@400;600&display=swap">
+<style>
+/* 배치: 머리(무엇을 보는지·메모 수) → 탭 네 개 → 묶음(접힘) → 줄마다 메모 */
+:root{--bg:#f6f8f7;--card:#fff;--fg:#17211e;--mut:#5d6b66;--line:#dbe3df;--soft:#eef2f0;--acc:#2f6fb5;--warn:#c2410c;--warnbg:#fff3e8;
+--kr:"Noto Sans KR",system-ui,sans-serif;--th:"Noto Sans Thai","Noto Sans KR",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121816;--card:#1b2320;--fg:#e9efec;--mut:#9aa9a3;--line:#2c3733;--soft:#222b28;--acc:#6aa5e6;--warn:#f09a4a;--warnbg:#33261a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121816;--card:#1b2320;--fg:#e9efec;--mut:#9aa9a3;--line:#2c3733;--soft:#222b28;--acc:#6aa5e6;--warn:#f09a4a;--warnbg:#33261a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--kr);font-size:15px;line-height:1.6}
+main{max-width:820px;margin:0 auto;padding:24px 16px 80px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:24px;margin:0 0 6px}p{margin:0}.mut{color:var(--mut);font-size:13.5px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line)}
+.tab,.btn{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:7px 12px;cursor:pointer}
+.tab[aria-selected=true]{border-color:var(--fg);font-weight:700}
+.tab:focus-visible,.btn:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sp{flex:1}.cnt{font-size:13px;color:var(--mut)}
+#st{font-size:13px;padding:8px 12px;border-radius:8px;background:var(--soft)}
+details.g{background:var(--card);border:1px solid var(--line);border-radius:10px}
+details.g+details.g{margin-top:8px}
+summary{cursor:pointer;padding:10px 14px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-weight:700}
+summary span{font-weight:400;color:var(--mut);font-size:13px}summary .n{color:var(--warn);font-weight:700}
+.row{border-top:1px solid var(--line);padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:start}
+.row.has{background:var(--warnbg)}
+.t{font-family:var(--th);font-size:19px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.r{font-size:14px;overflow-wrap:anywhere}.k,.o{font-size:13px;color:var(--mut);overflow-wrap:anywhere}.o::before{content:"예전 ";}
+.v2{margin-top:4px;padding-top:4px;border-top:1px dashed var(--line)}
+.memo{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+textarea{flex:1;min-width:200px;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);min-height:38px;resize:vertical}
+.saved{grid-column:1/-1;font-size:13.5px;color:var(--warn);font-weight:500;overflow-wrap:anywhere}
+</style></head>
+<body><main>
+<header>
+  <h1>태국어 성조 리뷰</h1>
+  <p class="mut">앱에 들어간 태국어 독음과 성조 기호를 확인하는 페이지입니다. 성조는 기계가 계산한 것입니다. 틀린 줄이 보이면 「메모」를 눌러 적어 주세요. 메모가 없는 줄은 이상 없음으로 봅니다. 기호: ˋ 저성 · ˆ 하성 · ˊ 고성 · ˇ 상성 · 표시 없음 평성.</p>
+</header>
+<div id="st" role="status">메모 저장소에 연결하는 중입니다…</div>
+<div class="bar" role="tablist" id="tabs"><span class="sp"></span><span class="cnt" id="cnt"></span><button class="btn" id="only" aria-pressed="false">메모 있는 줄만</button></div>
+<p class="mut" id="note"></p>
+<div id="list"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let SECS=[],cur=0,only=false,db=null,canWrite=false,notes=new Map(),open=new Set();
+const st=$('#st');
+function count(g){return g.rows.reduce((a,r)=>a+(notes.has(r.id)?1:0),0)}
+function rowEl(r){
+  const d=el('div','row'+(notes.has(r.id)?' has':''));d.dataset.id=r.id;
+  const a=el('div');a.append(el('div','t',r.th),el('div','r',r.rd));
+  if(r.old)a.append(el('div','o',r.old));if(r.ko)a.append(el('div','k',r.ko));
+  if(r.th2){const v=el('div','v2');v.append(el('div','t',r.th2),el('div','r',r.rd2));a.append(v)}
+  const b=el('button','btn',notes.has(r.id)?'메모 고치기':'메모');b.type='button';
+  d.append(a,b);
+  if(notes.has(r.id))d.append(el('div','saved','메모: '+notes.get(r.id)));
+  b.addEventListener('click',()=>{
+    if(d.querySelector('.memo'))return;
+    const m=el('div','memo'),ta=el('textarea');ta.id='m-'+r.id;ta.value=notes.get(r.id)||'';ta.placeholder='무엇이 틀렸는지 적어 주세요';ta.setAttribute('aria-label','메모');
+    const ok=el('button','btn','저장'),del=el('button','btn','지우기'),no=el('button','btn','닫기');
+    m.append(ta,ok,del,no);d.append(m);ta.focus();
+    no.onclick=()=>m.remove();
+    ok.onclick=()=>save(r,ta.value.trim(),m);del.onclick=()=>save(r,'',m);
+  });
+  return d;
+}
+async function save(r,text,m){
+  if(!db||!canWrite){st.textContent='메모를 저장할 수 없습니다. 이 페이지의 주인 계정으로 열었는지 확인해 주세요.';return}
+  try{
+    const ref=db.collection('notes').doc(r.id);
+    if(text)await ref.set({text,th:r.th,rd:r.rd,sec:SECS[cur].key,at:new Date().toISOString()});else await ref.delete();
+    m.remove();
+  }catch(e){st.textContent='저장하지 못했습니다('+(e&&e.code||'오류')+'). 잠시 뒤 다시 눌러 주세요.'}
+}
+function render(){
+  const s=SECS[cur];if(!s)return;
+  $('#note').textContent=s.note;const L=$('#list');L.textContent='';
+  for(const g of s.groups){
+    const n=count(g);if(only&&!n)continue;
+    const d=el('details','g'),sm=el('summary',null,g.title);const key=s.key+'|'+g.title;
+    sm.append(el('span',null,g.rows.length+'줄'));if(n)sm.append(el('span','n','메모 '+n));
+    d.append(sm);
+    const fill=()=>{if(d.dataset.f)return;d.dataset.f=1;for(const r of g.rows){if(only&&!notes.has(r.id))continue;d.append(rowEl(r))}};
+    d.addEventListener('toggle',()=>{if(d.open){open.add(key);fill()}else open.delete(key)});
+    if(open.has(key)||only||s.groups.length<=3&&g.rows.length<=40){d.open=true;fill()}
+    L.append(d);
+  }
+  if(!L.children.length)L.append(el('p','mut',only?'이 탭에는 메모가 없습니다.':'줄이 없습니다.'));
+  $('#cnt').textContent='메모 '+notes.size+'개';
+  document.querySelectorAll('.tab').forEach((t,i)=>{t.setAttribute('aria-selected',i===cur);const c=SECS[i].groups.reduce((a,g)=>a+count(g),0);t.textContent=SECS[i].title+(c?' ('+c+')':'')});
+}
+$('#only').addEventListener('click',e=>{only=!only;e.currentTarget.setAttribute('aria-pressed',only);e.currentTarget.textContent=only?'전체 보기':'메모 있는 줄만';render()});
+fetch('review_th.json').then(r=>r.json()).then(d=>{
+  SECS=d;const bar=$('#tabs'),first=bar.firstChild;
+  d.forEach((s,i)=>{const b=el('button','tab',s.title);b.type='button';b.setAttribute('role','tab');b.addEventListener('click',()=>{cur=i;render()});bar.insertBefore(b,first)});
+  render();
+}).catch(()=>{$('#list').textContent='자료를 읽지 못했습니다.'});
+(async()=>{
+  const timer=setTimeout(()=>{st.textContent='메모 저장소에 아직 닿지 못했습니다. 줄은 볼 수 있고, 메모는 연결된 뒤에 저장됩니다.'},10000);
+  try{
+    db=window.claude&&await window.claude.use('db');
+    if(!db){clearTimeout(timer);st.textContent='이 화면에서는 메모를 저장할 수 없습니다(로그인한 상태로 claude.ai 에서 열어 주세요). 줄은 볼 수 있습니다.';return}
+    const user=await window.claude.use('user');const w=user&&user.can?await user.can('data.write'):null;canWrite=w!==false;
+    db.collection('notes').onSnapshot(q=>{clearTimeout(timer);notes=new Map(q.docs.map(x=>[x.id,String((x.data()||{}).text||'')]));
+      st.textContent=canWrite?'메모가 저장됩니다. 지금 메모 '+notes.size+'개.':'읽기 전용입니다. 메모는 볼 수만 있습니다.';
+      if(!document.querySelector('.memo'))render();else $('#cnt').textContent='메모 '+notes.size+'개';
+    },e=>{clearTimeout(timer);st.textContent='메모 저장소 연결이 끊겼습니다('+(e&&e.code||'오류')+'). 페이지를 다시 열어 주세요.'});
+  }catch(e){clearTimeout(timer);st.textContent='메모 저장소를 쓸 수 없습니다. 줄은 볼 수 있습니다.'}
+})();
+</script>
+</body></html>
