@@ -130,7 +130,7 @@ def main(src, dst):
         for i in range(start, upto):
             s += f[i]; pts.append(round(s / base * 100, 2))
         return pts
-    upto = min(len(f), int(l3 * 1.8))
+    upto = min(len(f), 3000)   # 그래프 가로축 = 3,000 낱말까지(전 언어 같은 모양)
     rest = [[r, words[r - 1], (M.get(words[r - 1], {}).get('rd') or rd_th.rd(words[r - 1])), M.get(words[r - 1], {}).get('ko', ''),
              1 if r in seen else 0, 1 if words[r - 1] in drop else 0] for r in range(E[-1] + 1, len(words) + 1)]
     out = {'rest': rest, 'total_words': len(f), 'total_tokens': tot, 'raw_words': len(rows), 'raw_tokens': raw_tot, 'split': {'words': len(SPLIT), 'share': split_share, 'before': raw_types},
