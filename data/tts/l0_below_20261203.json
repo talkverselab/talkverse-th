@@ -1,0 +1,254 @@
+[
+{
+"turn": 1,
+"voice": "f",
+"text": "ค่ะ",
+"sim": 0.0,
+"why": "rate 1.1"
+},
+{
+"turn": 106,
+"voice": "f",
+"text": "ก็ใช่ไง",
+"sim": 0.53,
+"why": "edge rate 5.1"
+},
+{
+"turn": 106,
+"voice": "m",
+"text": "ก็ใช่ไง",
+"sim": 0.53,
+"why": "edge rate 5.4"
+},
+{
+"turn": 110,
+"voice": "f",
+"text": "เหมือนกันเลย",
+"sim": 0.0,
+"why": "lang vi"
+},
+{
+"turn": 110,
+"voice": "m",
+"text": "เหมือนกันเลย",
+"sim": 0.0,
+"why": "lang vi"
+},
+{
+"turn": 112,
+"voice": "f",
+"text": "จริงๆ นะ",
+"sim": 0.71,
+"why": "edge rate 6.0"
+},
+{
+"turn": 112,
+"voice": "m",
+"text": "จริงๆ นะ",
+"sim": 0.71,
+"why": "edge rate 7.9"
+},
+{
+"turn": 120,
+"voice": "f",
+"text": "เปล่า ไม่มีอะไร",
+"sim": 0.8,
+"why": "edge rate 7.6"
+},
+{
+"turn": 127,
+"voice": "f",
+"text": "ถึงไหนแล้ว",
+"sim": 0.67,
+"why": "edge rate 7.1"
+},
+{
+"turn": 127,
+"voice": "m",
+"text": "ถึงไหนแล้ว",
+"sim": 0.67,
+"why": "edge"
+},
+{
+"turn": 137,
+"voice": "f",
+"text": "แล้วไง",
+"sim": 0.57,
+"why": "edge"
+},
+{
+"turn": 137,
+"voice": "m",
+"text": "แล้วไง",
+"sim": 0.57,
+"why": "edge rate 18.2"
+},
+{
+"turn": 162,
+"voice": "f",
+"text": "เอาเลย",
+"sim": 0.5,
+"why": "rate 4.6"
+},
+{
+"turn": 162,
+"voice": "m",
+"text": "เอาเลย",
+"sim": 0.86,
+"why": "rate 4.7"
+},
+{
+"turn": 166,
+"voice": "f",
+"text": "นี่ไง",
+"sim": 0.5,
+"why": "edge rate 6.0"
+},
+{
+"turn": 169,
+"voice": "f",
+"text": "อะไรวะ",
+"sim": 0.83,
+"why": "edge rate 8.0"
+},
+{
+"turn": 169,
+"voice": "m",
+"text": "อะไรวะ",
+"sim": 0.67,
+"why": "edge clip 19"
+},
+{
+"turn": 16,
+"voice": "f",
+"text": "จริงเหรอ",
+"sim": 0.71,
+"why": "edge rate 8.7"
+},
+{
+"turn": 16,
+"voice": "m",
+"text": "จริงเหรอ",
+"sim": 0.67,
+"why": "edge"
+},
+{
+"turn": 170,
+"voice": "f",
+"text": "ทำไมวะ",
+"sim": 0.83,
+"why": "edge rate 7.5"
+},
+{
+"turn": 171,
+"voice": "f",
+"text": "เฮ้ย ไปไหน",
+"sim": 0.75,
+"why": "edge"
+},
+{
+"turn": 171,
+"voice": "m",
+"text": "เฮ้ย ไปไหน",
+"sim": 0.8,
+"why": "edge rate 5.2"
+},
+{
+"turn": 172,
+"voice": "f",
+"text": "เฮ้ย จริงเหรอ",
+"sim": 0.74,
+"why": "edge rate 6.2"
+},
+{
+"turn": 172,
+"voice": "m",
+"text": "เฮ้ย จริงเหรอ",
+"sim": 0.8,
+"why": "edge rate 6.7"
+},
+{
+"turn": 176,
+"voice": "f",
+"text": "อะไรกันเนี่ย",
+"sim": 0.82,
+"why": "edge rate 7.8"
+},
+{
+"turn": 177,
+"voice": "f",
+"text": "ไปไหนกันอะ",
+"sim": 0.89,
+"why": "edge"
+},
+{
+"turn": 188,
+"voice": "m",
+"text": "พูดจริงเหรอ",
+"sim": 0.8,
+"why": "edge rate 14.7"
+},
+{
+"turn": 28,
+"voice": "f",
+"text": "ใครอะ",
+"sim": 0.33,
+"why": "edge rate 7.0"
+},
+{
+"turn": 28,
+"voice": "m",
+"text": "ใครอะ",
+"sim": 0.22,
+"why": "edge clip 25"
+},
+{
+"turn": 29,
+"voice": "f",
+"text": "ใครบอก",
+"sim": 0.67,
+"why": "edge"
+},
+{
+"turn": 34,
+"voice": "m",
+"text": "ว่าไง",
+"sim": 0.8,
+"why": "edge rate 14.6"
+},
+{
+"turn": 35,
+"voice": "f",
+"text": "เอาไหม",
+"sim": 0.36,
+"why": "edge rate 8.5"
+},
+{
+"turn": 35,
+"voice": "m",
+"text": "เอาไหม",
+"sim": 0.6,
+"why": "edge rate 20.0"
+},
+{
+"turn": 38,
+"voice": "f",
+"text": "มีอะไรเหรอ",
+"sim": 0.89,
+"why": "edge rate 8.8"
+},
+{
+"turn": 62,
+"voice": "f",
+"text": "ช่วยด้วย",
+"sim": 0.83,
+"why": "rate 5.6"
+},
+{
+"turn": 94,
+"voice": "f",
+"text": "ฉันก็เหมือนกัน",
+"sim": 0.85,
+"why": ""
+}
+]
