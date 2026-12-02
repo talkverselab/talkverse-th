@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/theme.dart';
+import 'learner_prefs.dart';
 import 'tone_service.dart';
 import '../core/l10n.dart';
 import '../core/prefs.dart';
@@ -16,6 +17,7 @@ class KoReadingPrefs {
 
   static const _key = 'show_ko_reading';
   static const _styleKey = 'reading_style';
+  static const _toneDefaultKey = 'reading_tone_default_v1';
 
   /// 하위 호환: 표시 여부 (off 가 아니면 true).
   static final ValueNotifier<bool> show = ValueNotifier<bool>(false);
@@ -30,6 +32,13 @@ class KoReadingPrefs {
     } else {
       style.value =
           (p.getBool(_key) ?? false) ? ReadingStyle.ko : ReadingStyle.off; // 기본 미표시(사용자 지시 2026-11-07)
+    }
+    // 성조표기를 기본으로(사용자 지시 2026-12-02 「모든 회화에도 성조표기를 하고 끌 수 있게」) — 한 번만 켜 주고, 그 뒤로는 고른 대로 둔다.
+    if (!(p.getBool(_toneDefaultKey) ?? false)) {
+      style.value = ReadingStyle.koTone;
+      await p.setInt(_styleKey, style.value.index);
+      await p.setBool(_key, true);
+      await p.setBool(_toneDefaultKey, true);
     }
     show.value = style.value != ReadingStyle.off;
     ToneService.instance.ensureLoaded();
@@ -129,8 +138,11 @@ class KoReadingText extends StatelessWidget {
     this.th,
     this.style,
     this.textAlign,
+    this.forceTone = false,
   });
 
+  /// 독음 설정과 상관없이 성조 붙은 독음을 보인다(성조연습 — 성조가 주제인 화면).
+  final bool forceTone;
   final String reading;
   final String? th;
   final TextStyle? style;
@@ -140,7 +152,8 @@ class KoReadingText extends StatelessWidget {
   Widget build(BuildContext context) {
     return ValueListenableBuilder<ReadingStyle>(
       valueListenable: KoReadingPrefs.style,
-      builder: (context, s, _) {
+      builder: (context, s0, _) {
+        final s = forceTone && s0 != ReadingStyle.roman ? ReadingStyle.koTone : s0;
         if (s == ReadingStyle.off) return const SizedBox.shrink();
         // 영어 모드: 한글 독음 대신 로마자 (성조 DB가 아는 문자열만, 모르면 원래 독음)
         final wantRoman = s == ReadingStyle.roman || !AppLangPrefs.isKo;
@@ -152,7 +165,7 @@ class KoReadingText extends StatelessWidget {
           return Text(reading, textAlign: textAlign, style: style);
         }
         if (s == ReadingStyle.koTone && !wantRoman) {
-          return Text(tone.ko, textAlign: textAlign, style: style);
+          return Text(LearnerPrefs.fill(tone.ko, ko: true), textAlign: textAlign, style: style);
         }
         return RomanText(tone.ro, textAlign: textAlign, style: style);
       },

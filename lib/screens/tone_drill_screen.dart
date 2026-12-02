@@ -404,7 +404,7 @@ class _ToneRoundScreenState extends State<ToneRoundScreen> {
           style: const TextStyle(fontSize: 48, fontWeight: FontWeight.w700, height: 1.5),
         ),
       ),
-      Center(child: KoReadingText(w.rd, th: w.th, style: const TextStyle(fontSize: 17, color: AppColors.khramLight))),
+      Center(child: KoReadingText(w.rd, th: w.th, forceTone: true, style: const TextStyle(fontSize: 17, color: AppColors.khramLight))),
       Center(child: Text(w.ko, textAlign: TextAlign.center, style: const TextStyle(fontSize: 13, color: AppColors.khramLight))),
       const SizedBox(height: 10),
       // 말하기 전에 이 낱말의 목표 곡선부터 보여 준다
@@ -451,7 +451,7 @@ class _ToneRoundScreenState extends State<ToneRoundScreen> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(s.th, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: AppColors.khram, height: 1.5)),
           const SizedBox(height: 4),
-          KoReadingText(s.rd, th: s.th, style: const TextStyle(fontSize: 14, color: AppColors.khramLight)),
+          KoReadingText(s.rd, th: s.th, forceTone: true, style: const TextStyle(fontSize: 14, color: AppColors.khramLight)),
           Text(s.ko, style: const TextStyle(fontSize: 13, color: AppColors.khramLight)),
         ]),
       ),

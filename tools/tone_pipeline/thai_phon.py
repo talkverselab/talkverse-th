@@ -205,9 +205,11 @@ def _vowel(out, prefix, body):
         if 'ือ' in b:
             out.vowel, out.long = 'eua', True
             out.final = take_final(b.split('ือ', 1)[1]); return
-        if 'ิ' in b:  # เงิน
-            out.vowel, out.long = 'er', False
-            out.final = take_final(b.split('ิ', 1)[1]); return
+        if 'ิ' in b:  # เดิน·เลิก·เกิด 는 긴 모음(เลิก = 하성). เงิน 만 짧다
+            out.vowel, out.long = 'er', True
+            out.final = take_final(b.split('ิ', 1)[1])
+            if out.init == 'ng' and out.final == 'n': out.long = False
+            return
         if b.endswith('ะ'):
             out.vowel, out.long = 'e', False; return
         # เC / เCC

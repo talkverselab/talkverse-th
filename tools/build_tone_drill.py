@@ -73,6 +73,10 @@ def words():
         out.append({'th': th, 'syl': [s['s'] for s in syl], 't': [s['t'] for s in syl], 'rd': e.get('ko', ''), 'ro': e.get('ro', ''),
                     'ko': re.sub(r'\s+', ' ', ko).strip(), 'src': src, 'order': order})
 
+    lp = f'{ROOT}/tools/tone_pipeline/l0l1_words.json'      # 새 절벽구간 L0·L1 낱말이 먼저(사용자 2026-12-02 「새로운 L0 L1 단어로 채운 후」)
+    if os.path.exists(lp):
+        for i, w in enumerate(json.load(open(lp, encoding='utf-8'))):
+            add(w['th'], w['ko'], -1, i)
     for w in json.load(open(f'{ROOT}/assets/data/vocab/th_vocab.json', encoding='utf-8'))['entries']:
         add(w['th'], w['ko'], 0, w.get('order', 9999))
 
@@ -150,5 +154,19 @@ def main():
         print(cb['cell'], ' / '.join(' '.join(w['th'] for w in r['words']) + ' | ' + r['sentence']['th'] for r in cb['rounds']))
 
 
+def l0l1_words(src):
+    """L0·L1 낱말과, 그 낱말끼리 붙은 말(วันนี้ = วัน+นี้) 가운데 뜻이 있는 것 → tools/tone_pipeline/l0l1_words.json (자주 나오는 순)."""
+    sys.path.insert(0, f'{ROOT}/tools')
+    import cliff_analysis as ca
+    A = ca.main(src, None); words, E, M, drop, base = A['words'], A['ends'], A['M'], A['drop'], A['base']
+    low = set(words[:E[2]]) - drop
+    out = [(base.get(w, 0), w) for w in low] + [(base[w], w) for w, ps in ca.SPLIT.items() if all(p in low for p in ps)]
+    rows = [{'th': w, 'ko': M[w]['ko']} for _, w in sorted(out, reverse=True) if M.get(w, {}).get('ko')]
+    json.dump(rows, open(f'{ROOT}/tools/tone_pipeline/l0l1_words.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    print('L0·L1 낱말·붙은 말', len(rows))
+
+
 if __name__ == '__main__':
+    if '--words' in sys.argv:
+        l0l1_words(sys.argv[sys.argv.index('--words') + 1]); sys.exit(0)
     main()

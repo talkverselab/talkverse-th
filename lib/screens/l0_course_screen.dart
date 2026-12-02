@@ -255,7 +255,7 @@ class _L0DayScreenState extends State<L0DayScreen> {
     final p = widget.progress;
     return Scaffold(
       backgroundColor: AppColors.cream,
-      appBar: AppBar(title: Text(trf('{0}일차', [widget.day + 1]))),
+      appBar: AppBar(title: Text(trf('{0}일차', [widget.day + 1])), actions: const [KoReadingToggleAction()]),
       body: ListView.separated(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
         itemCount: widget.items.length,
@@ -320,7 +320,7 @@ class _L0ReviewScreenState extends State<L0ReviewScreen> {
     final n = widget.items.length, end = _i >= n;
     return Scaffold(
       backgroundColor: AppColors.cream,
-      appBar: AppBar(title: Text(end ? tr('복습 끝') : '${tr('복습')} ${_i + 1}/$n')),
+      appBar: AppBar(title: Text(end ? tr('복습 끝') : '${tr('복습')} ${_i + 1}/$n'), actions: const [KoReadingToggleAction()]),
       body: Padding(
         padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + bottomInset(context)),
         child: end ? _result() : _card(widget.items[_i]),
