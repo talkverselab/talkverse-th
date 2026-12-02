@@ -15,6 +15,7 @@ DK = {'travel': '여행', 'life': '생활', 'love': '연애', 'friends': '친구
 GOAL = {'L0': ('화자들이 가장 많이 쓰는 문장', '자주 쓰는 문장'), 'L1': ('챗으로 갈 수 있는 교두보', '짧은 채팅(8줄)'), 'L2': ('친구를 만들 수 있는 교두보', '연애 위주의 긴 채팅·대화(8~12줄)'),
         'L3': ('일상 회화 가능', '장면 회화'), 'L4': ('원하는 분야의 이야기 가능', '다섯 주제로 나눔')}
 PCT = 95
+NEW = {'L1': 40, 'L2': 30, 'L3': 40}   # 새로 쓸 회화 목표 편 수(uk 공지 12-02, 기준일 뿐)
 
 
 def main(src, dst):
@@ -54,9 +55,10 @@ def main(src, dst):
     dr = ''
     for l in LV + ['L4']:
         g = GOAL[l]
-        have = '문장 0개 — 아직 없음' if l == 'L0' else f'{D[l]}편'
+        have = '문장 0개 — 아직 없음' if l == 'L0' else f'{D[l]}편<span class="sub">옛 {D[l]} · 새 0</span>'
+        new = meter(0, NEW[l], col[l]) if l in NEW else '—'
         note = ('「자주 쓰는 문장」을 새로 만들어야 합니다' if l == 'L0' else '옛 회화 가운데 낱말 기준에 드는 편' if l != 'L4' else ' · '.join(f'{nm} {sum(x["lv"] == "L4" and x["dom"] == k for x in eps)}' for k, nm in DK.items()))
-        dr += f'<tr><th>{dot(l)}{l}</th><td class="tx">{g[0]}</td><td class="tx">{g[1]}</td><td>{have}</td><td class="tx">{note}</td></tr>'
+        dr += f'<tr><th>{dot(l)}{l}</th><td class="tx">{g[0]}</td><td class="tx">{g[1]}</td><td>{have}</td><td class="m">{new}</td><td class="tx">{note}</td></tr>'
     wr = ''
     for l in LV:
         w = WS[l]; goal = round(w['learn'] * PCT / 100); left = max(goal - w['upto'], 0)
@@ -106,12 +108,12 @@ summary{{cursor:pointer;padding:10px 14px;display:flex;gap:8px;align-items:cente
 <main>
 <header><h1>태국어 진행률</h1>
 <p class="mut">{now} 기준입니다. 확정한 절벽구간(L0 1~{end["L0"]}위 · L1 ~{end["L1"]}위 · L2 ~{end["L2"]:,}위 · L3 ~{end["L3"]:,}위)으로 지금 있는 회화 {len(eps)}편과 낱말이 어디까지 됐는지 정리했습니다. 분류만 한 것이고 앱과 회화 파일은 바꾸지 않았습니다.</p></header>
-<section><h2>레벨의 뜻과 지금 있는 회화</h2>
-<div class="tw"><table><thead><tr><th>레벨</th><th style="text-align:left">뜻</th><th style="text-align:left">형식</th><th>지금 있는 것</th><th style="text-align:left">비고</th></tr></thead><tbody>{dr}</tbody></table></div>
+<section><h2>레벨의 뜻과 회화 목표</h2>
+<div class="tw"><table><thead><tr><th>레벨</th><th style="text-align:left">뜻</th><th style="text-align:left">형식</th><th>지금 있는 것</th><th style="text-align:left">새로 쓰는 회화 / 목표</th><th style="text-align:left">비고</th></tr></thead><tbody>{dr}</tbody></table></div>
 <p class="mut" style="margin-top:10px">옛 회화 {len(eps)}편은 장면을 먼저 정하고 쓴 것입니다. 그 가운데 {kept}편만 낱말 기준에 들어 L1~L3에 남고, 나머지 {D["L4"]}편은 L4로 넘겨 주제 다섯으로 나눴습니다. 남길 기준은 그 레벨까지의 낱말이 90% 이상이고, 레벨 밖 낱말이 4종류 이하이며, 그 레벨 구간 낱말을 L2는 3종류 이상, L3는 4종류 이상 쓰는 것입니다. 형식(채팅인지, 줄 수)은 보지 않았습니다. L1~L3의 나머지는 절벽구간 낱말에 맞춰 새로 써야 하고, 새 회화 쓰기는 아직 시작하지 않았습니다.</p></section>
 <section><h2>레벨별 낱말 목표</h2>
 <div class="tw"><table><thead><tr><th>레벨</th><th>빈도 순위</th><th>학습 낱말</th><th>제외</th><th>목표({PCT}%)</th><th style="text-align:left">그 레벨까지 배우면서 만나는 낱말 / 목표</th><th>더 넣을 낱말</th><th style="text-align:left">전체 회화 어디에든 나오는 낱말</th></tr></thead><tbody>{wr}</tbody></table></div>
-<p class="mut" style="margin-top:10px">「그 레벨까지 배우면서 만나는 낱말」은 그 레벨까지의 회화를 모두 공부한 사람이 그 레벨 낱말 가운데 한 번이라도 본 수입니다. L0는 「자주 쓰는 문장」이 아직 없어서 0입니다. 「제외」는 거친 말이라 가르치지 않는 낱말입니다. 두 낱말이 붙은 말은 풀어서 셌습니다.</p></section>
+<p class="mut" style="margin-top:10px">「그 레벨까지 배우면서 만나는 낱말」은 그 레벨까지의 회화를 모두 공부한 사람이 그 레벨 낱말 가운데 한 번이라도 본 수입니다. L0는 「자주 쓰는 문장」이 아직 없어서 0입니다. 학습 범위는 L3 끝까지이고, L4는 주제별로 골라 배우는 단계라 낱말 목표가 없습니다. 「제외」는 거친 말이라 가르치지 않는 낱말입니다. 두 낱말이 붙은 말은 풀어서 셌습니다.</p></section>
 <section><h2>회화별 절벽구간 낱말 커버율</h2>
 <p class="mut">편마다 대사 낱말이 어느 구간에 속하는지 나눈 것입니다. 숫자는 %입니다. 「밖」은 {end["L3"]:,}위 밖 낱말과 이름입니다. 밖이 적은 편부터 놓았습니다.</p>{legend}
 <div style="margin-top:10px">{secs}</div></section>
