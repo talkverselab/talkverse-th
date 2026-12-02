@@ -314,3 +314,6 @@ GH_TOKEN=$(gh auth token --user talkverselab) gh run list -R talkverselab/talkve
 - **남은 것**: 답 읽고 거르기(앞뒤 안 맞는 편) → 리뷰 아티팩트(10편씩, 안 본 편만) → 사용자 리뷰 뒤에 앱 편 파일·여자판·음성·그림. Gemini 검수는 th 에 창이 없음(9226 은 vi 전용).
 - 12-02 사용자 「레벨별 낱말폭을 벗어나는건 괜찮아 자연스러움이 더 중요해」: 프롬프트를 「자연스러운 말이 가장 중요, 낱말은 자연스러울 때만」으로 바꿈. 낱말 비율은 재기만 하고 거르는 기준 아님(진행률 표의 「남길 기준 90%」는 옛 회화 분류에만 썼음).
 - 12-02 사용자 「랜덤 챗방-> 언어교류앱으로 수정」: 묶음 l1_rand 의 상황을 「언어교류앱에서 처음 만난 사이」로(받은 답에는 랜덤 챗방이라는 말이 없어 그대로 씀, 파일 이름 l1_rand 는 유지). 앱·자료에 「랜덤 챗」 표기 없음.
+- 12-02 Grok 쓰기 끝: 11묶음 **51편 전부 받음**(L1 19 · L2 17 · L3 15, 한도 안 걸림). 답 `data/review/newconv/<묶음>_grok.md`, 잰 값 `parsed_<묶음>.json`. **Grok 크롬(PC 9259)과 터널 끔.** 앞 3묶음(l1_rand·l1_sns·l1_text)은 옛 문구(낱말 넣기 위주)로 받아 말투가 섞임(ครับ + ยู·เว้ย·ว่ะ) — 다시 받을지는 사용자 리뷰 뒤.
+- 리뷰 아티팩트 「태국어 새 회화 리뷰」 https://claude.ai/artifact/AHfZs37G3MUJJje5KjeUTX (slug 4b35ea6f-efc0-466d-8775-d68d03c7d7f6): 10편씩 안 본 편만 — `python3 tools/newconv_review.py <out>/review_th.json` 이 다음 10편을 내고 `data/review/newconv/shown.json` 에 올린 편을 적음(지금 l1_rand 1~5 · l1_sns 1~5). 페이지 `tools/newconv_review.html`(index.html 로). 메모 = 아티팩트 db `notes/nc-<편>-<줄>`(0 = 편 전체).
+- 다음: 사용자 메모 읽기(db_list) → 고치거나 빼기 → 다음 10편 → 리뷰 끝난 편을 앱 편 파일로(편 id·독음·여자판·성조) → 음성 → 그림은 리뷰 뒤.

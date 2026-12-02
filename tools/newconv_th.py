@@ -68,18 +68,19 @@ def parse(src, name):
     L = [x.strip() for x in (OUT / f'{name}_grok.md').read_text(encoding='utf-8').split('\n')]
     eps = []
     for i, x in enumerate(L):
-        if not re.match(r'^\**반전', x): continue
+        if not re.match(r'^\**반전\**\s*[:：]', x): continue
         j = i - 1
         while j >= 0 and not L[j]: j -= 1
         turns = []
         for m in L[i + 1:]:
-            if re.match(r'^\**반전', m): break
+            if re.match(r'^\**반전\**\s*[:：]', m): break
             g = re.match(r'^\**([AB])\**\s*[:：]\**\s*(.+?)\s*\|\s*(.+)$', m)
             if g: turns.append({'sp': g.group(1), 'th': g.group(2).strip(), 'ko': g.group(3).strip()})
         T = [w for t in turns for w in tk(t['th'])]
         eps.append({'title': re.sub(r'^[#\d.\s*]+|\*+$', '', L[j]), 'twist': re.sub(r'^\**반전\**\s*[:：]\s*', '', x), 'lines': turns, 'words': len(T),
                     'cov': round(sum(0 < rank.get(w, 0) <= cap for w in T) / max(len(T), 1) * 100),
                     'hit': sorted(want & set(T)), 'out': sorted({w for w in T if not 0 < rank.get(w, 0) <= cap})})
+    eps = [e for e in eps if len(e['lines']) >= 4]      # Grok 이 답 끝에 붙이는 「이어서 물어볼 말」 줄은 편이 아니다
     json.dump(eps, open(OUT / f'parsed_{name}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     allhit = set().union(*[set(e['hit']) for e in eps] or [set()])
     for e in eps:
