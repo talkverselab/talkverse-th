@@ -138,7 +138,10 @@ def main(src, dst):
            'conv': {'dialogues': len(glob.glob(str(ROOT / 'assets/data/dialogues/R*/*/*.json'))), 'turns': len(turns), 'tokens': ntok,
                     'unknown': round(sum(1 for _, t in turns for r in t if not r) / ntok * 100, 1), 'by': by},
            'curves': {'all': curve(0, upto), 'noL0': curve(b, upto), 'noL01': curve(l1, upto)}, 'starts': [0, b, l1]}
-    json.dump(out, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    if dst:
+        json.dump(out, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    else:
+        return {'words': words, 'ends': E, 'M': M, 'drop': drop}
     for x in levels:
         print(x['level'], f"{x['from']}~{x['to']}", x['words'], x['share'], x['cum'], x['per100'], '| 회화 아는 낱말', x['conv_known'], '통째 줄', x['conv_whole'], '담은 낱말', x['conv_has'],
               '뜻 없음', sum(1 for r in x['list'] if not r[3]))

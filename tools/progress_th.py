@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""진행률 페이지(레벨별 회화·낱말, 회화별 절벽구간 낱말 커버율) → HTML(아티팩트로 올린다). 분류·집계만 — 회화 파일과 앱은 바꾸지 않는다.
+  ~/venvs/th/bin/python tools/progress_th.py corpus/analysis_th_tiers.csv <out.html>
+구간 = 사용자 확정 2026-12-01(L0 1~106 · L1 ~419 · L2 ~1,139 · L3 ~1,423, 붙은 말은 풀어서 셈). 옛 회화 남길 기준·목표 95% = uk 공지 12-02."""
+import collections, datetime, glob, html, json, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cliff_analysis as ca
+
+ROOT = Path(__file__).resolve().parents[1]
+e = html.escape
+LV = ['L0', 'L1', 'L2', 'L3']
+MERGE = {'culture': 'friends', 'chat': 'friends', 'study': 'work', 'survival': 'life'}
+DK = {'travel': '여행', 'life': '생활', 'love': '연애', 'friends': '친구·문화', 'work': '일·공부'}
+GOAL = {'L0': ('화자들이 가장 많이 쓰는 문장', '자주 쓰는 문장'), 'L1': ('챗으로 갈 수 있는 교두보', '짧은 채팅(8줄)'), 'L2': ('친구를 만들 수 있는 교두보', '연애 위주의 긴 채팅·대화(8~12줄)'),
+        'L3': ('일상 회화 가능', '장면 회화'), 'L4': ('원하는 분야의 이야기 가능', '다섯 주제로 나눔')}
+PCT = 95
+
+
+def main(src, dst):
+    A = ca.main(src, None)
+    words, E, M, drop = A['words'], A['ends'], A['M'], A['drop']
+    end = {'L0': E[1], 'L1': E[2], 'L2': E[4], 'L3': E[5]}          # L0 = L0A+L0B, L2 = L2A+L2B
+    rank = {w: i + 1 for i, w in enumerate(words)}
+    band = lambda r: next((l for l in LV if r and r <= end[l]), '밖')
+    eps = []
+    for p in sorted(glob.glob(str(ROOT / 'assets/data/dialogues/R*/*/*.json'))):
+        d = json.load(open(p, encoding='utf-8'))
+        tk = [w for t in d.get('turns', []) for x in ca.toks(t.get('th', '')) for w in ca.SPLIT.get(x, [x])]
+        if not tk:
+            continue
+        b = [band(rank.get(w, 0)) for w in tk]; n = len(tk)
+        types = {w: band(rank.get(w, 0)) for w in tk}
+        lvl = 'L4'
+        for i, l in enumerate(LV[1:], 1):           # 남길 기준: 그 레벨까지 낱말 90%↑ + 레벨 밖 낱말 4종 이하 + 그 구간 낱말 L2 3종·L3 4종 이상
+            inl = set(LV[:i + 1])
+            if (sum(x in inl for x in b) / n >= 0.9 and sum(1 for v in types.values() if v not in inl) <= 4
+                    and sum(1 for v in types.values() if v == l) >= {'L1': 0, 'L2': 3, 'L3': 4}[l]):
+                lvl = l; break
+        dom = d.get('island') or (d.get('domain') or ['life'])[0]
+        eps.append({'id': d['id'], 'title': d.get('title', d['id']), 'old': d.get('region', ''), 'lv': lvl, 'dom': MERGE.get(dom, dom), 'n': n, 'turns': len(d.get('turns', [])),
+                    'share': [sum(x == k for x in b) / n * 100 for k in LV + ['밖']], 'types': set(types)})
+    D = collections.Counter(x['lv'] for x in eps)
+    seen = {l: set().union(*[x['types'] for x in eps if x['lv'] == l] or [set()]) for l in LV + ['L4']}
+    allseen = set().union(*seen.values()); cum = set(); WS = {}
+    prev = 0
+    for l in LV:
+        ws = words[prev:end[l]]; prev = end[l]; learn = [w for w in ws if w not in drop]; cum |= seen.get(l, set())
+        WS[l] = dict(total=len(ws), learn=len(learn), ex=len(ws) - len(learn), upto=sum(w in cum for w in learn), any=sum(w in allseen for w in learn))
+    meter = lambda a, b, c: f'<div class="mt"><span class="{c}" style="width:{(a / b * 100 if b else 0):.0f}%"></span></div><span class="mv">{a:,}/{b:,} · {(a / b * 100 if b else 0):.0f}%</span>'
+    col = {'L0': 'c0', 'L1': 'c1', 'L2': 'c2', 'L3': 'c3', 'L4': 'c4', '밖': 'cx'}
+    dot = lambda l: f'<span class="dot {col[l]}"></span>'
+    rng = {'L0': f'1~{end["L0"]:,}위', 'L1': f'~{end["L1"]:,}위', 'L2': f'~{end["L2"]:,}위', 'L3': f'~{end["L3"]:,}위'}
+    dr = ''
+    for l in LV + ['L4']:
+        g = GOAL[l]
+        have = '문장 0개 — 아직 없음' if l == 'L0' else f'{D[l]}편'
+        note = ('「자주 쓰는 문장」을 새로 만들어야 합니다' if l == 'L0' else '옛 회화 가운데 낱말 기준에 드는 편' if l != 'L4' else ' · '.join(f'{nm} {sum(x["lv"] == "L4" and x["dom"] == k for x in eps)}' for k, nm in DK.items()))
+        dr += f'<tr><th>{dot(l)}{l}</th><td class="tx">{g[0]}</td><td class="tx">{g[1]}</td><td>{have}</td><td class="tx">{note}</td></tr>'
+    wr = ''
+    for l in LV:
+        w = WS[l]; goal = round(w['learn'] * PCT / 100); left = max(goal - w['upto'], 0)
+        wr += (f'<tr><th>{dot(l)}{l}</th><td>{rng[l]}</td><td>{w["learn"]:,}</td><td>{w["ex"]}</td><td>{goal:,}</td>'
+               f'<td class="m">{meter(w["upto"], goal, col[l])}</td><td>{left:,}</td><td class="m">{meter(w["any"], w["learn"], col[l])}</td></tr>')
+
+    def eprow(x):
+        bar = ''.join(f'<span class="{col[k]}" style="width:{v:.1f}%" title="{k} {v:.0f}%"></span>' for k, v in zip(LV + ['밖'], x['share']) if v > 0)
+        return (f'<tr><th>{e(x["title"])}<span class="sub">{x["turns"]}줄 · 낱말 {x["n"]}개 · 옛 {x["old"]}</span></th><td class="bw"><div class="sb">{bar}</div></td>'
+                + ''.join(f'<td>{v:.0f}</td>' for v in x['share']) + '</tr>')
+    TH = '<thead><tr><th>편</th><th style="text-align:left">낱말이 속한 구간</th><th>L0</th><th>L1</th><th>L2</th><th>L3</th><th>밖</th></tr></thead>'
+    tbl = lambda xs: f'<div class="tw"><table class="ep">{TH}<tbody>{"".join(eprow(x) for x in sorted(xs, key=lambda z: z["share"][4]))}</tbody></table></div>'
+    secs = ''
+    for l in LV[1:] + ['L4']:
+        xs = [x for x in eps if x['lv'] == l]
+        if l != 'L4':
+            secs += f'<details class="lv"><summary>{dot(l)}<b>{l} 회화</b><span class="sm">{len(xs)}편</span></summary>{tbl(xs) if xs else ""}</details>'
+            continue
+        inner = ''.join(f'<details class="lv in"><summary><b>{nm}</b><span class="sm">{len(y)}편</span></summary>{tbl(y)}</details>'
+                        for k, nm in DK.items() for y in [[x for x in xs if x['dom'] == k]] if y)
+        secs += f'<details class="lv" open><summary>{dot(l)}<b>{l} 회화</b><span class="sm">{len(xs)}편</span></summary>{inner}</details>'
+    legend = '<div class="leg">' + ''.join(f'<span>{dot(k)}{k if k != "밖" else "학습범위 밖·이름"}</span>' for k in LV + ['밖']) + '</div>'
+    now = datetime.datetime.now().strftime('%Y년 %-m월 %-d일 %H:%M')
+    kept = sum(D[l] for l in LV[1:])
+    page = f'''<title>태국어 진행률</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Thai:wght@400;600&display=swap">
+<style>
+/* 배치: 한 단 보고서 — 요약 → 레벨 뜻·회화 → 낱말 목표 → 편별 커버율(접힘) */
+:root{{--bg:#f7f8fa;--surface:#fff;--ink:#191c22;--mut:#5f6672;--line:#dfe3ea;--c0:#b7d3f5;--c1:#7fb1ec;--c2:#4a8fe0;--c3:#1f66bf;--c4:#123f7a;--cx:#b9bec8;--sans:"Noto Sans KR","Noto Sans Thai",system-ui,sans-serif}}
+@media (prefers-color-scheme:dark){{:root:not([data-theme="light"]){{--bg:#14161a;--surface:#1c1f25;--ink:#eceef2;--mut:#9aa2b0;--line:#30353f;--c0:#1d3f6b;--c1:#2a5c9c;--c2:#3b7fd1;--c3:#6aa6ee;--c4:#a9cdf8;--cx:#555c69;color-scheme:dark}}}}
+:root[data-theme="dark"]{{--bg:#14161a;--surface:#1c1f25;--ink:#eceef2;--mut:#9aa2b0;--line:#30353f;--c0:#1d3f6b;--c1:#2a5c9c;--c2:#3b7fd1;--c3:#6aa6ee;--c4:#a9cdf8;--cx:#555c69;color-scheme:dark}}
+body{{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65}}
+main{{max-width:940px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:30px}}
+h1{{font-size:26px;margin:0 0 8px;font-weight:700}}h2{{font-size:18px;margin:0 0 10px;font-weight:700}}p{{margin:0;max-width:68ch}}.mut{{color:var(--mut);font-size:13.5px}}
+section{{min-width:0}}.tw{{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}}
+table{{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}}th,td{{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}}
+thead th{{font-weight:500;color:var(--mut);font-size:12px;white-space:normal}}tbody th,thead th:first-child{{text-align:left}}tr:last-child>*{{border-bottom:0}}td.tx{{text-align:left;white-space:normal;min-width:150px}}
+.dot{{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}}.c0{{background:var(--c0)}}.c1{{background:var(--c1)}}.c2{{background:var(--c2)}}.c3{{background:var(--c3)}}.c4{{background:var(--c4)}}.cx{{background:var(--cx)}}
+.mt{{display:inline-block;width:70px;height:8px;border-radius:4px;background:var(--line);overflow:hidden;vertical-align:middle;margin-right:6px}}.mt span{{display:block;height:100%}}.mv{{font-size:12px;color:var(--mut)}}td.m{{text-align:left}}
+.sb{{display:flex;gap:2px;height:12px;border-radius:3px;overflow:hidden;min-width:160px}}.sb span{{display:block;height:100%}}td.bw{{width:38%;min-width:170px}}
+table.ep tbody th{{font-weight:500;white-space:normal;min-width:150px}}.sub{{display:block;font-size:11px;color:var(--mut);font-weight:400}}
+details.lv{{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-top:8px}}details.in{{margin:0 10px 8px;background:transparent}}details.lv .tw{{border:0;border-top:1px solid var(--line);border-radius:0}}
+summary{{cursor:pointer;padding:10px 14px;display:flex;gap:8px;align-items:center}}summary:focus-visible{{outline:2px solid var(--c2);outline-offset:2px}}.sm{{color:var(--mut);font-size:13px}}
+.leg{{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--mut);margin-top:8px}}
+</style>
+<main>
+<header><h1>태국어 진행률</h1>
+<p class="mut">{now} 기준입니다. 확정한 절벽구간(L0 1~{end["L0"]}위 · L1 ~{end["L1"]}위 · L2 ~{end["L2"]:,}위 · L3 ~{end["L3"]:,}위)으로 지금 있는 회화 {len(eps)}편과 낱말이 어디까지 됐는지 정리했습니다. 분류만 한 것이고 앱과 회화 파일은 바꾸지 않았습니다.</p></header>
+<section><h2>레벨의 뜻과 지금 있는 회화</h2>
+<div class="tw"><table><thead><tr><th>레벨</th><th style="text-align:left">뜻</th><th style="text-align:left">형식</th><th>지금 있는 것</th><th style="text-align:left">비고</th></tr></thead><tbody>{dr}</tbody></table></div>
+<p class="mut" style="margin-top:10px">옛 회화 {len(eps)}편은 장면을 먼저 정하고 쓴 것입니다. 그 가운데 {kept}편만 낱말 기준에 들어 L1~L3에 남고, 나머지 {D["L4"]}편은 L4로 넘겨 주제 다섯으로 나눴습니다. 남길 기준은 그 레벨까지의 낱말이 90% 이상이고, 레벨 밖 낱말이 4종류 이하이며, 그 레벨 구간 낱말을 L2는 3종류 이상, L3는 4종류 이상 쓰는 것입니다. 형식(채팅인지, 줄 수)은 보지 않았습니다. L1~L3의 나머지는 절벽구간 낱말에 맞춰 새로 써야 하고, 새 회화 쓰기는 아직 시작하지 않았습니다.</p></section>
+<section><h2>레벨별 낱말 목표</h2>
+<div class="tw"><table><thead><tr><th>레벨</th><th>빈도 순위</th><th>학습 낱말</th><th>제외</th><th>목표({PCT}%)</th><th style="text-align:left">그 레벨까지 배우면서 만나는 낱말 / 목표</th><th>더 넣을 낱말</th><th style="text-align:left">전체 회화 어디에든 나오는 낱말</th></tr></thead><tbody>{wr}</tbody></table></div>
+<p class="mut" style="margin-top:10px">「그 레벨까지 배우면서 만나는 낱말」은 그 레벨까지의 회화를 모두 공부한 사람이 그 레벨 낱말 가운데 한 번이라도 본 수입니다. L0는 「자주 쓰는 문장」이 아직 없어서 0입니다. 「제외」는 거친 말이라 가르치지 않는 낱말입니다. 두 낱말이 붙은 말은 풀어서 셌습니다.</p></section>
+<section><h2>회화별 절벽구간 낱말 커버율</h2>
+<p class="mut">편마다 대사 낱말이 어느 구간에 속하는지 나눈 것입니다. 숫자는 %입니다. 「밖」은 {end["L3"]:,}위 밖 낱말과 이름입니다. 밖이 적은 편부터 놓았습니다.</p>{legend}
+<div style="margin-top:10px">{secs}</div></section>
+</main>'''
+    open(dst, 'w', encoding='utf-8').write(page)
+    print({l: D[l] for l in LV[1:] + ['L4']}, {k: sum(x['lv'] == 'L4' and x['dom'] == k for x in eps) for k in DK})
+    print({l: (WS[l]['learn'], WS[l]['ex'], WS[l]['upto'], WS[l]['any']) for l in LV})
+    print('옛 단계별', {r: dict(collections.Counter(x['lv'] for x in eps if x['old'] == r)) for r in ['R0', 'R1', 'R2', 'R3', 'R4']})
+
+
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2])
