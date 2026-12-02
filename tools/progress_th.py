@@ -2,7 +2,7 @@
 """진행률 페이지(레벨별 회화·낱말, 회화별 절벽구간 낱말 커버율) → HTML(아티팩트로 올린다). 분류·집계만 — 회화 파일과 앱은 바꾸지 않는다.
   ~/venvs/th/bin/python tools/progress_th.py corpus/analysis_th_tiers.csv <out.html>
 구간 = 사용자 확정 2026-12-01·02(L0 1~106 · L1 ~419 · L2 ~661 · L3 ~1,139 · L4 ~1,423, 붙은 말은 풀어서 셈). 옛 회화 남길 기준·목표 95% = uk 공지 12-02."""
-import collections, datetime, glob, html, json, sys
+import collections, datetime, glob, html, json, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cliff_analysis as ca
@@ -28,7 +28,7 @@ NEW = {'L1': 40, 'L2': 30, 'L3': 40}   # 새로 쓸 회화 목표 편 수(uk 공
 
 def main(src, dst):
     A = ca.main(src, None)
-    words, E, M, drop = A['words'], A['ends'], A['M'], A['drop']
+    words, E, M, drop, FQ = A['words'], A['ends'], A['M'], A['drop'], A['f']
     end = {'L0': E[1], 'L1': E[2], 'L2': E[3], 'L3': E[4], 'L4': E[5]}          # L0 = L0A+L0B
     rank = {w: i + 1 for i, w in enumerate(words)}
     band = lambda r: next((l for l in LV if r and r <= end[l]), '밖')
@@ -107,16 +107,17 @@ def main(src, dst):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Thai:wght@400;600&display=swap">
 <style>
 /* 배치: 한 단 보고서 — 요약 → 레벨 뜻·회화 → 낱말 목표 → 절벽구간 표 → 그래프 → 낱말 목록 */
-:root{{--bg:#f7f8fa;--surface:#fff;--ink:#191c22;--mut:#5f6672;--line:#dfe3ea;--c0:#b7d3f5;--c1:#7fb1ec;--c2:#4a8fe0;--c3:#1f66bf;--c4:#123f7a;--cx:#b9bec8;--sans:"Noto Sans KR","Noto Sans Thai",system-ui,sans-serif}}
-@media (prefers-color-scheme:dark){{:root:not([data-theme="light"]){{--bg:#14161a;--surface:#1c1f25;--ink:#eceef2;--mut:#9aa2b0;--line:#30353f;--c0:#1d3f6b;--c1:#2a5c9c;--c2:#3b7fd1;--c3:#6aa6ee;--c4:#a9cdf8;--cx:#555c69;color-scheme:dark}}}}
-:root[data-theme="dark"]{{--bg:#14161a;--surface:#1c1f25;--ink:#eceef2;--mut:#9aa2b0;--line:#30353f;--c0:#1d3f6b;--c1:#2a5c9c;--c2:#3b7fd1;--c3:#6aa6ee;--c4:#a9cdf8;--cx:#555c69;color-scheme:dark}}
+:root{{--bg:#f7f8fa;--surface:#fff;--ink:#191c22;--mut:#5f6672;--line:#dfe3ea;--c0:#d9363e;--c0b:#e07a1c;--c1:#b58a00;--c2:#1f8a6b;--c3:#2f6fb5;--c4:#7a55b8;--cx:#7d8a94;--sans:"Noto Sans KR","Noto Sans Thai",system-ui,sans-serif}}
+@media (prefers-color-scheme:dark){{:root:not([data-theme="light"]){{--bg:#14161a;--surface:#1c1f25;--ink:#eceef2;--mut:#9aa2b0;--line:#30353f;--c0:#f0646b;--c0b:#f09a4a;--c1:#d9b23a;--c2:#4fc3a0;--c3:#6aa5e6;--c4:#ab8be6;--cx:#93a1ab;color-scheme:dark}}}}
+:root[data-theme="dark"]{{--bg:#14161a;--surface:#1c1f25;--ink:#eceef2;--mut:#9aa2b0;--line:#30353f;--c0:#f0646b;--c0b:#f09a4a;--c1:#d9b23a;--c2:#4fc3a0;--c3:#6aa5e6;--c4:#ab8be6;--cx:#93a1ab;color-scheme:dark}}
 body{{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65}}
 main{{max-width:940px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:30px}}
 h1{{font-size:26px;margin:0 0 8px;font-weight:700}}h2{{font-size:18px;margin:0 0 10px;font-weight:700}}p{{margin:0;max-width:68ch}}.mut{{color:var(--mut);font-size:13.5px}}
 section{{min-width:0}}.tw{{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}}
 table{{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}}th,td{{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}}
 thead th{{font-weight:500;color:var(--mut);font-size:12px;white-space:normal}}tbody th,thead th:first-child{{text-align:left}}tr:last-child>*{{border-bottom:0}}td.tx{{text-align:left;white-space:normal;min-width:150px}}
-.dot{{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}}.c0{{background:var(--c0)}}.c1{{background:var(--c1)}}.c2{{background:var(--c2)}}.c3{{background:var(--c3)}}.c4{{background:var(--c4)}}.cx{{background:var(--cx)}}
+.dot{{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}}.c0{{background:var(--c0)}}.c1{{background:var(--c1)}}.c2{{background:var(--c2)}}.c3{{background:var(--c3)}}.c4{{background:var(--c4)}}.cx{{background:var(--cx)}}.c0b{{background:var(--c0b)}}
+.fig{{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px}}.fig svg{{width:100%;height:auto;display:block}}.g{{stroke:var(--line);stroke-width:1}}.cut{{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3}}.ax{{fill:var(--mut);font-size:11px;font-family:var(--sans)}}
 .mt{{display:inline-block;width:70px;height:8px;border-radius:4px;background:var(--line);overflow:hidden;vertical-align:middle;margin-right:6px}}.mt span{{display:block;height:100%}}.mv{{font-size:12px;color:var(--mut)}}td.m{{text-align:left}}
 .sb{{display:flex;gap:2px;height:12px;border-radius:3px;overflow:hidden;min-width:160px}}.sb span{{display:block;height:100%}}td.bw{{width:38%;min-width:170px}}
 table.ep tbody th{{font-weight:500;white-space:normal;min-width:150px}}.sub{{display:block;font-size:11px;color:var(--mut);font-weight:400}}
@@ -153,6 +154,37 @@ summary{{cursor:pointer;padding:10px 14px;display:flex;gap:8px;align-items:cente
     lead = '<p id="lead" class="mut" style="margin-bottom:10px"></p>'
     s4 = sec[0].replace('<h2>합친 안</h2>', '<h2>구간 — L0 · L1 · L2 · L3 · L4</h2>' + lead) + FEAT + sec[4].replace('<h2>계산법과 한계</h2>', '<h3>끊는 법과 한계</h3>')
     g = sec[1].replace('<h2>누적 그래프</h2>', '').replace('<div><h3>① L0 포함 — 전체 누적</h3>', '<div><h2>그래프 1 — L0 포함, 전체 낱말로</h2>').replace('<div><h3>② L0 제외 — 나머지를 100%로</h3>', '<div><h2>그래프 2 — L0 제외, 남은 낱말로</h2>').replace('<div><h3>③ L0·L1 제외 — 나머지를 100%로</h3>', '<div><h2>그래프 3 — L0 · L1 제외, 남은 낱말로</h2>').replace('「그 외」', '「학습범위 밖」')
+    XM = 3000   # 그래프는 3,000 낱말까지, 모양·색은 vi 페이지와 같게(구간별 색 띠 + 끊는 자리 점선 + 「순위 · %」)
+
+    def chart(x0, cuts, cols, lab):
+        base = sum(FQ[x0:]); cum = []; t_ = 0
+        for x in FQ[x0:XM]:
+            t_ += x; cum.append(t_ / base * 100)
+        Wd, H, l, r, t, b = 720, 300, 44, 14, 16, 34; pw = Wd - l - r; ph = H - t - b
+        X = lambda rk: l + (rk - x0) / (XM - x0) * pw; Y = lambda q: t + ph - q / 100 * ph
+        o = f'<svg viewBox="0 0 {Wd} {H}" role="img" aria-label="{lab}">'
+        for q in (0, 20, 40, 60, 80, 100):
+            o += f'<line x1="{l}" x2="{Wd - r}" y1="{Y(q):.1f}" y2="{Y(q):.1f}" class="g"/><text x="{l - 6}" y="{Y(q) + 4:.1f}" class="ax" text-anchor="end">{q}%</text>'
+        prev = x0
+        for i, c in enumerate(cuts + [XM]):
+            pts = [(X(prev), Y(0))] + [(X(k), Y(cum[k - x0 - 1] if k > x0 else 0)) for k in range(prev, c + 1, 2)] + [(X(c), Y(cum[c - x0 - 1])), (X(c), Y(0))]
+            o += f'<polygon points="{" ".join(f"{a:.1f},{q:.1f}" for a, q in pts)}" fill="var(--{cols[i]})" opacity=".8"/>'
+            if i < len(cuts):
+                up = 22 + 14 * (i % 2)      # 끊는 자리가 가까울 때 글자가 겹치지 않게 번갈아 올림
+                o += f'<line x1="{X(c):.1f}" x2="{X(c):.1f}" y1="{Y(cum[c - x0 - 1]) - up:.1f}" y2="{Y(0):.1f}" class="cut"/><text x="{X(c):.1f}" y="{Y(cum[c - x0 - 1]) - up - 4:.1f}" class="ax" text-anchor="middle">{c:,}위 · {cum[c - x0 - 1]:.0f}%</text>'
+            prev = c
+        o += f'<polyline points="{" ".join(f"{X(k):.1f},{Y(cum[k - x0 - 1]):.1f}" for k in range(x0 + 1, XM + 1, 3))}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>'
+        for xt in (x0 + 1, 1000, 2000, XM):
+            if xt > x0:
+                o += f'<text x="{X(xt):.1f}" y="{H - 12}" class="ax" text-anchor="middle">{xt:,}위</text>'
+        return o + '</svg>'
+    leg = lambda xs: '<div class="leg">' + ''.join(f'<span><span class="dot {c}"></span>{n}</span>' for c, n in xs) + '</div>'
+    figs = iter([
+        f'<div class="fig">{chart(0, [E[0], E[1]], ["c0", "c0b", "cx"], "L0 포함")}{leg([("c0", "L0A"), ("c0b", "L0B"), ("cx", "그 뒤")])}</div><p class="mut" style="margin-top:8px">세로는 전체 대사에서 차지하는 누적 몫입니다. 낱말 {E[1]}개가 60%를 덮습니다.</p>',
+        f'<div class="fig">{chart(E[1], [E[2]], ["c1", "cx"], "L0 제외")}{leg([("c1", "L1"), ("cx", "그 뒤")])}</div><p class="mut" style="margin-top:8px">L0가 덮는 60%를 빼고 남은 40%를 100%로 놓았습니다. 그 55%에 닿는 {E[2]}위가 L1의 끝입니다.</p>',
+        f'<div class="fig">{chart(E[2], [E[3], E[4], E[5]], ["c2", "c3", "c4", "cx"], "L0·L1 제외")}{leg([("c2", "L2"), ("c3", "L3"), ("c4", "L4"), ("cx", "학습범위 밖")])}</div><p class="mut" style="margin-top:8px">L0 · L1이 덮는 82%를 빼고 남은 18%를 100%로 놓았습니다. 30%와 60%에서 끊어 L2 · L3가 되고, 70%까지가 L4입니다.</p>'])
+    g = re.sub(r'<div class="chart" id="c\d"></div>', lambda m: next(figs), g)
+    g = re.sub(r'<p class="sub">세로선이 끊는 자리입니다.*?</p>', '', g, flags=re.S)
     lst = sec[3].replace('<h2>구간별 낱말</h2>', f'<h2>낱말 목록 — {end["L4"]:,}위가 기준</h2>')
     script = (script.replace('$=s=>document.querySelector(s)', "$=s=>document.querySelector(s)||document.createElement('div')").replace('<th>통째로 읽히는 줄 (누적)</th>', '').replace('<td>${l.conv_whole.toFixed(1)}%</td>', '').replace('<td>—</td></tr>`;', '</tr>`;')
               .replace('<th>회화에서 아는 낱말 (누적)</th>', f'<th>지금 회화 {len(eps)}편에서 아는 낱말(누적)</th>').replace('<th>낱말 100개당</th>', '<th>낱말 100개당 %p</th>').replace('<td>그 외</td>', '<td>학습범위 밖</td>').replace('그 뒤는 「그 외」입니다', '그 뒤는 「학습범위 밖」입니다'))

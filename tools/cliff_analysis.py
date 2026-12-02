@@ -141,7 +141,7 @@ def main(src, dst):
     if dst:
         json.dump(out, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     else:
-        return {'words': words, 'ends': E, 'M': M, 'drop': drop}
+        return {'words': words, 'ends': E, 'M': M, 'drop': drop, 'f': f}
     for x in levels:
         print(x['level'], f"{x['from']}~{x['to']}", x['words'], x['share'], x['cum'], x['per100'], '| 회화 아는 낱말', x['conv_known'], '통째 줄', x['conv_whole'], '담은 낱말', x['conv_has'],
               '뜻 없음', sum(1 for r in x['list'] if not r[3]))
