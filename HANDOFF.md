@@ -276,7 +276,7 @@ GH_TOKEN=$(gh auth token --user talkverselab) gh run list -R talkverselab/talkve
 - 다시 만들기: `~/venvs/th/bin/python tools/cliff_analysis.py corpus/analysis_th_tiers.csv <out.json>` → `tools/cliff_analysis.html` 과 함께 `cliff_th.json` 이름으로 게시.
 
 ## 2026-12-02 진행률 아티팩트 (uk 공지 12-02 「레벨의 뜻과 회화 다시 쓰기」 — 분류·집계만, 회화 파일·앱은 안 바꿈)
-- 만들기: `~/venvs/th/bin/python tools/progress_th.py corpus/analysis_th_tiers.csv <out.html>` → 아티팩트로 올림(주소는 아래 uk 보고 줄).
+- 만들기: `~/venvs/th/bin/python tools/progress_th.py corpus/analysis_th_tiers.csv <out.html>` → `cliff_th.json`(cliff_analysis.py 가 만든 것)과 함께 올림. **한 페이지 「태국어 절벽구간과 진행률」 https://claude.ai/artifact/SLuKV9fioCb3oq59kPRPti** (uk 공지 12-02 「언어마다 한 개」 — 절벽구간 페이지 `tools/cliff_analysis.html` 의 표·그래프·목록을 뒤에 붙임). 옛 절벽구간 주소(HgGwdhrT…)에는 옮김 안내 한 줄만 더함.
 - 옛 회화 250편 분류(남길 기준 = 그 레벨까지 낱말 90%↑ · 레벨 밖 4종 이하 · 구간 낱말 L2 3종·L3 4종↑, 형식은 안 봄): L1 11 · L2 90 · L3 2 · L4 147(여행 16 · 생활 24 · 연애 41 · 친구·문화 38 · 일·공부 28).
 - 낱말(학습 / 그 레벨까지 만나는 낱말 / 목표 95%): L0 103 / 0 / 98(「자주 쓰는 문장」이 태국어에 아직 없음) · L1 311 / 79 / 295 · L2 719 / 248 / 683 · L3 283 / 36 / 269.
 - 기다리는 것: 새 회화 Grok 쓰기(정지 중), 앱 화면 바꾸기(uk 공지 뒤). 새로 필요한 것: L0 「자주 쓰는 문장」, L1 채팅 회화, L3 장면 회화.

@@ -104,6 +104,18 @@ table.ep tbody th{{font-weight:500;white-space:normal;min-width:150px}}.sub{{dis
 details.lv{{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-top:8px}}details.in{{margin:0 10px 8px;background:transparent}}details.lv .tw{{border:0;border-top:1px solid var(--line);border-radius:0}}
 summary{{cursor:pointer;padding:10px 14px;display:flex;gap:8px;align-items:center}}summary:focus-visible{{outline:2px solid var(--c2);outline-offset:2px}}.sm{{color:var(--mut);font-size:13px}}
 .leg{{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--mut);margin-top:8px}}
+/* 절벽구간 부분(.cl) */
+:root{{--muted:var(--mut);--grid:var(--line);--series:var(--c2);--cut:var(--mut);--mark:#0f9d6b;--thai:"Noto Sans Thai","Noto Sans KR",sans-serif;--mono:ui-monospace,monospace}}
+.cl{{display:flex;flex-direction:column;gap:30px}}.cl section{{display:flex;flex-direction:column;gap:10px}}.cl h3{{font-size:14px;margin:8px 0 2px}}.cl .sub{{display:block;color:var(--mut);font-size:13px}}
+.cl .scroll{{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}}.cl td:first-child,.cl th:first-child{{text-align:left;font-weight:700}}.cl tr.out td{{color:var(--mut);font-weight:400}}
+.cl ul{{margin:0;padding-left:20px;max-width:68ch;font-size:13.5px}}.cl li{{margin:3px 0}}
+.chart{{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;position:relative}}.chart svg{{display:block;width:100%;height:auto;touch-action:pan-y}}
+.tip{{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;line-height:1.45;padding:6px 9px;border-radius:6px;white-space:nowrap}}
+.cl details{{background:var(--surface);border:1px solid var(--line);border-radius:8px}}.cl summary{{font-weight:700;flex-wrap:wrap}}.cl summary span{{font-weight:400;color:var(--mut);font-size:13px}}
+.words{{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 18px;padding:4px 14px 14px;font-size:13px}}
+.w{{display:grid;grid-template-columns:42px minmax(0,auto) minmax(0,1fr);gap:8px;padding:3px 0;border-bottom:1px solid var(--line);align-items:baseline}}
+.w i{{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--mut)}}.w b{{font-family:var(--thai);font-weight:600}}.w b.in::after{{content:"●";color:var(--mark);font-size:8px;margin-left:4px;vertical-align:middle}}
+.w b.frag{{color:var(--mut);font-weight:400}}.w span{{color:var(--mut);overflow-wrap:anywhere}}.w em{{font-style:normal;color:var(--ink)}}.legend{{font-size:12.5px;color:var(--mut)}}.legend b{{color:var(--mark)}}
 </style>
 <main>
 <header><h1>태국어 진행률</h1>
@@ -118,6 +130,14 @@ summary{{cursor:pointer;padding:10px 14px;display:flex;gap:8px;align-items:cente
 <p class="mut">편마다 대사 낱말이 어느 구간에 속하는지 나눈 것입니다. 숫자는 %입니다. 「밖」은 {end["L3"]:,}위 밖 낱말과 이름입니다. 밖이 적은 편부터 놓았습니다.</p>{legend}
 <div style="margin-top:10px">{secs}</div></section>
 </main>'''
+    # 한 페이지로(uk 공지 12-02 「아티팩트는 언어마다 한 개」): 절벽구간 페이지(tools/cliff_analysis.html)의 표·그래프·목록을 뒤에 붙인다. 자료는 cliff_th.json(같이 올림).
+    c = open(ROOT / 'tools/cliff_analysis.html', encoding='utf-8').read()
+    body = c[c.index('<main>') + 6:c.index('</main>')]; script = c[c.index('<script>'):]
+    sec = ['<section' + x for x in body.split('<section')[1:]]          # 합친 안 · 그래프 · 회화 · 낱말 · 계산법
+    lead = '<p id="lead" class="mut" style="margin-bottom:10px"></p>'
+    s4 = sec[0].replace('<h2>합친 안</h2>', '<h2>절벽구간 표와 끊는 법</h2>' + lead) + sec[4].replace('<h2>계산법과 한계</h2>', '<h3>계산법과 한계</h3>') + sec[2].replace('<h2>지금 회화가 구간 낱말을 담은 정도</h2>', '<h3>구간까지 알 때 회화가 읽히는 정도</h3>')
+    page = page.replace('</main>', f'<div class="cl">{s4}{sec[1]}{sec[3]}</div></main>') + script
+    page = page.replace('<title>태국어 진행률</title>', '<title>태국어 절벽구간과 진행률</title>').replace('<h1>태국어 진행률</h1>', '<h1>태국어 절벽구간과 진행률</h1>')
     open(dst, 'w', encoding='utf-8').write(page)
     print({l: D[l] for l in LV[1:] + ['L4']}, {k: sum(x['lv'] == 'L4' and x['dom'] == k for x in eps) for k in DK})
     print({l: (WS[l]['learn'], WS[l]['ex'], WS[l]['upto'], WS[l]['any']) for l in LV})
