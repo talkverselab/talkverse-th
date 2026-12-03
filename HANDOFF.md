@@ -408,3 +408,9 @@ GH_TOKEN=$(gh auth token --user talkverselab) gh run list -R talkverselab/talkve
 - **도구**: `tools/i18n/extract_ui.py`(tr/trf 키 + 옛 사전 키 → `data/i18n/ui_src.json`, `--seed` 는 옛 사전을 번역 원고에 채움·중국어는 글자만 번체로) · `tools/i18n/pack_ui.py`(검사 + `assets/data/i18n/<코드>.json`, `--check` = 번역 담당의 스스로 검사) · 지침 `data/i18n/TRANSLATE_BRIEF.md`. 묶음은 서버 원고 대상(`script_publish.py`, rev 18).
 - **지금 상태**: 화면 문구 948개. en·ja·zh-Hant = 946개씩 들어감(빈 값 0, 나머지 2개는 원문과 같은 보기 글자). **나머지 17개 언어(vi·id·ms·fil·my·km·lo·hi·uz·kk·mn·es·pt·de·fr·it·nl)는 번역 원고가 아직 없음** — 묶음은 빈 채로 올라가 있고 고르면 영어로 나온다. 할 일: 언어마다 하위 에이전트(싼 모델)에 지침을 주고 `data/i18n/tr/<코드>.json` 을 받음 → `pack_ui.py --check` → `pack_ui.py` → `script_publish.py --publish`(빌드 없이 반영).
 - **남은 것**: ① 17개 언어 번역 ② zh-Hant 낱말을 대만식으로 다시 보기(지금은 간체를 글자만 바꾼 것) ③ tr() 로 감싸지 않은 한국어 문구(있으면 한국어로 나옴 — 따로 훑지 않음) ④ 학습 자료 뜻풀이(회화 뜻·낱말 뜻·문법 설명, vi a7b98dc·45b7779, 영어 먼저) — 이번에 안 함 ⑤ 미얀마·크메르·라오·힌디 글자는 서체를 넣지 않고 기기 서체에 맡김(실기기 확인 필요) ⑥ 통합 앱에 들어갈 때도 이 앱이 따로 한 번 묻는다(통합 앱의 언어 설정과 잇는 것은 uk 와 맞출 일) ⑦ CLAUDE.md §5(4개 언어·`l10n_dict.dart` 에 한 줄씩)는 옛 설명 — 새 문구는 `extract_ui.py` → 번역 원고 → `pack_ui.py`(en·ja·zh 사전에 더 넣지 않아도 됨).
+
+## 2026-12-03 저녁 — CLAUDE.md 삭제 · 화면 언어 번역 · 사용자 결정
+- **저장소 CLAUDE.md 를 지움**(사용자 th 창 12-03 「지움」). 내용 사본은 저장소 밖 `~/private_refs/th_CLAUDE_20261203.md`(서명 키·배포·공개 저장소 규칙·Zealot 앱이름 「태국어유니버스」). 규칙 자체는 그대로 지킨다.
+- **화면 문구 번역**: `tools/i18n/seed_from_vi.py`(vi 앱과 같은 문구 230개는 가져오고 718개만 번역, 번호로 짝지음). es·id 끝(948/948). 나머지는 2개씩(uk 한도 안내) — 자료 적은 6개(my·km·lo·uz·kk·mn)는 sonnet, 그 밖은 haiku(사용자 고름). 합치기 `seed_from_vi.py merge <코드> <작업폴더>` → `pack_ui.py --check` → `pack_ui.py` → `script_publish.py --publish`.
+- **사용자 결정(12-03 고름)**: 앱 절벽구간 경계를 12-02 새 값으로 바꿈(기록 옮기기 포함 — 아직 안 함) · L0 에 문장 말하기만 붙임(지도 핀 안 함 — 아직 안 함).
+- 음성: 고친 7편 다시 만들어 올림(17:01). Zealot 빌드 109 올림.
