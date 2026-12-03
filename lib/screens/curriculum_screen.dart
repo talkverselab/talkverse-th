@@ -294,13 +294,15 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
     if (_picking || c == null) return _picker();
     final ds = [for (final id in c.dialogueIds) DialogueService.instance.byId(id)].whereType<Dialogue>().where(Entitlement.dialogueOpen).toList(); // 이용권 편은 정규과정으로도 열리지 않는다(12-03)
     final lv = _st.level!;
+    // 시험은 지금 열 수 있는 편을 모두 연습하면 열린다 — 잠긴 편이 섞인 옛 코스가 막히지 않게(12-03)
+    final allDone = ds.every((d) => c.practiced.contains(d.id));
     return [
       Row(children: [
         Text(trf('지금 코스 · {0}편', [ds.length]), style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.khram, fontSize: 15)),
         const Spacer(),
         TextButton(onPressed: () => setState(() => _confirmNew = true), child: Text(tr('새 코스'))),
       ]),
-      Text(trf('연습 {0}/{1}{2}', [c.practiced.length, ds.length, c.examScores.isEmpty ? '' : ' · ${trf('지난 시험 {0}점', [c.examScores.last])}']),
+      Text(trf('연습 {0}/{1}{2}', [ds.where((d) => c.practiced.contains(d.id)).length, ds.length, c.examScores.isEmpty ? '' : ' · ${trf('지난 시험 {0}점', [c.examScores.last])}']),
           style: const TextStyle(fontSize: 12, color: AppColors.khramLight)),
       const SizedBox(height: 8),
       for (final d in ds)
@@ -323,9 +325,9 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
         width: double.infinity,
         child: FilledButton.icon(
           style: FilledButton.styleFrom(backgroundColor: AppColors.khram, padding: const EdgeInsets.symmetric(vertical: 12)),
-          onPressed: c.allPracticed && ds.isNotEmpty ? _exam : null,
+          onPressed: allDone && ds.isNotEmpty ? _exam : null,
           icon: const Icon(Icons.flag, size: 18),
-          label: Text(c.allPracticed ? trf('코스 시험 보기 ({0}% 이상 통과)', [_svc.passPercent]) : tr('모든 편을 연습하면 시험이 열려요')),
+          label: Text(allDone ? trf('코스 시험 보기 ({0}% 이상 통과)', [_svc.passPercent]) : tr('모든 편을 연습하면 시험이 열려요')),
         ),
       ),
       if (_svc.levelDone(lv) && _svc.nextLevel(lv) != null) ...[

@@ -8,12 +8,16 @@ import '../core/pane.dart';
 import '../core/platform.dart';
 import '../core/prefs.dart';
 import '../core/theme.dart';
+import '../services/art_service.dart';
 import '../services/dialogue_audio.dart';
+import '../services/dialogue_service.dart';
 import '../services/ko_reading.dart';
 import '../services/learner_prefs.dart';
 import '../services/script_sync.dart';
 import '../services/tts_service.dart';
 import '../services/usage.dart';
+import '../widgets/episode_grammar_intro.dart';
+import '../widgets/episode_word_intro.dart';
 
 /// L0 자주 쓰는 문장 — 태국 사람이 정말 많이 쓰는 문장을 하루 20개씩(사용자 지시 2026-12-02, 모든 언어앱 공통).
 /// 2일차부터는 앞 날 문장을 먼저 복습해야 그날 문장이 열린다. 점수는 없고 달성률(아는 문장 / 전체)과 칭찬만 보인다.
@@ -26,6 +30,15 @@ class L0Item {
 
 class L0Data {
   static List<List<L0Item>>? _days;
+  static List<List<IntroWord>> _words = const [];
+
+  /// [day](0부터) 묶음에서 처음 나오는 낱말(`tools/l0_words.py`). 자료에 없으면 빈 목록.
+  static List<IntroWord> wordsOf(int day) => day < _words.length ? _words[day] : const [];
+
+  static List<List<IntroWord>> parseWords(Map<String, dynamic> j) => [
+        for (final st in (j['sets'] as List).cast<Map<String, dynamic>>())
+          [for (final w in (st['words'] as List? ?? const []).cast<Map<String, dynamic>>()) IntroWord(w['th'] as String, w['rd'] as String? ?? '', w['ko'] as String? ?? '', null)],
+      ];
 
   /// 하루치 묶음 목록. 말끝·1인칭은 학습자 성별 판(여자판이 따로 있는 문장만 바뀐다).
   static Future<List<List<L0Item>>> load() async {
@@ -34,6 +47,7 @@ class L0Data {
     // 서버 원고가 있으면 그것(심사·새 빌드 없이 문장을 고침), 없으면 앱 안 것.
     const a = 'assets/data/sentences/th_l0_sentences.json';
     final j = json.decode(await ScriptSync.instance.loadOr(a, () => tvBundle.loadString(a))) as Map<String, dynamic>;
+    _words = parseWords(j);
     return _days = parse(j, female: _female);
   }
 
@@ -254,6 +268,8 @@ class L0DayScreen extends StatefulWidget {
 }
 
 class _L0DayScreenState extends State<L0DayScreen> {
+  int _step = 0; // 0 새 단어 → 1 문법 한 장 → 2 문장(회화와 같은 차례, 2026-12-03)
+
   @override
   void initState() {
     super.initState();
@@ -266,7 +282,18 @@ class _L0DayScreenState extends State<L0DayScreen> {
     return Scaffold(
       backgroundColor: AppColors.cream,
       appBar: AppBar(title: Text(trf('{0}일차', [widget.day + 1])), actions: const [KoReadingToggleAction()]),
-      body: ListView.separated(
+      body: _step == 0
+          ? EpisodeWordIntro(
+              onDone: () => setState(() => _step = 1),
+              words: () async => [
+                for (final w in L0Data.wordsOf(widget.day)) IntroWord(w.th, w.reading, w.ko, await ArtService.instance.urlFor(w.th)),
+              ])
+          : _step == 1
+              ? EpisodeGrammarIntro(
+                  turns: [for (final s in widget.items) DialogueTurn.fromJson({'num': s.n, 'th': s.th, 'rd': s.rd, 'ko': s.ko})],
+                  nextLabel: '문장 보기',
+                  onDone: () => setState(() => _step = 2))
+              : ListView.separated(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
         itemCount: widget.items.length,
         separatorBuilder: (_, _) => const SizedBox(height: 8),
@@ -283,7 +310,7 @@ class _L0DayScreenState extends State<L0DayScreen> {
           );
         },
       ),
-      bottomNavigationBar: Padding(
+      bottomNavigationBar: _step < 2 ? null : Padding(
         padding: EdgeInsets.fromLTRB(20, 8, 20, 16 + bottomInset(context)),
         child: FilledButton(
           key: const ValueKey('l0-day-done'),

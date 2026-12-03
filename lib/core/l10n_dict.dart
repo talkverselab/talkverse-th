@@ -4,6 +4,7 @@
 // ignore_for_file: lines_longer_than_80_chars
 
 const Map<String, String> kDictEn = {
+  '문장 보기': 'Go to the sentences',
   '건너뛰기': 'Skip',
   '새 단어 {0} / {1}': 'New words {0} / {1}',
   '소리 끄기': 'Sound off',
@@ -897,6 +898,7 @@ const Map<String, String> kDictEn = {
 };
 
 const Map<String, String> kDictJa = {
+  '문장 보기': '文を見る',
   '건너뛰기': 'スキップ',
   '새 단어 {0} / {1}': '新しい単語 {0} / {1}',
   '소리 끄기': '音を消す',
@@ -1476,6 +1478,7 @@ const Map<String, String> kDictJa = {
 };
 
 const Map<String, String> kDictZh = {
+  '문장 보기': '看句子',
   '건너뛰기': '跳过',
   '새 단어 {0} / {1}': '新词 {0} / {1}',
   '소리 끄기': '关闭声音',
