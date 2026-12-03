@@ -437,3 +437,12 @@ GH_TOKEN=$(gh auth token --user talkverselab) gh run list -R talkverselab/talkve
 - 도는 것 없음(하위 작업·빌드·올리기·음성 0). 커밋 안 된 내 변경 없음.
 - 멈춘 자리: 화면 문구 다시 옮기기 3/20(en·ja·zh-Hant 끝, 남은 17개 — 위 항목). 새 회화 51편은 사용자 리뷰 대기. 다음 지시가 올 때까지 새 작업을 시작하지 않는다.
 - 다시 옮길 때는 토큰을 줄인다: 짧은 문구 뜻을 원문 조각에 미리 적어 코드 찾기를 없애고, 하위 작업 하나가 2~3개 언어를 같이 옮긴다(언어당 13만 → 4~5만 토큰).
+
+## 2026-12-03 밤 — 새 회화 51편 앱·서버 반영, 빌드 114 (사용자 「회화만 쓰고 마무리」, 이 창 답 3개)
+- 사용자 결정(이 창): 「51편 모두 지금 넣음」(리뷰 없이) · 「기기 음성으로 먼저」 · 여자판 「따로 만들고 선택하게 해」.
+- `~/venvs/th/bin/python tools/para/to_app.py` → `assets/data/dialogues/R1~R3/<주제>/r<n>_<주제>_n<묶음><번호>.json` 51편(L1 19 · L2 17 · L3 15, 모두 `free:false`, `written_by: xcg`, `src` = 밑 편 id). 독음 rd_th · 낱말 칩 add_lemmas. 서버 원고 rev 25. 앱 회화 301편.
+- 여자판: 턴의 `th_f`·`rd_f`(·`ko_f`) 285줄 — 규칙 변환(ผม→ฉัน · ครับ→ค่ะ/คะ · 상대 말의 หล่อ→สวย). `DialogueTurn.thF`, `Dialogue.view()` 가 녹음 없는 편에서 여자 학습자에게 보여 줌. 눈으로 다 보지 않음, 연애 편 줄거리(상대가 여자)는 그대로.
+- 음성: 녹음 없음 → 기기 음성. 나중에 만들 줄 `~/talkverse/train/moss_pending/th.tsv`(1,132조각, new). 지금 만들지 않는다(사용자 「며칠 뒤 한번에」).
+- 화면 목록 `tool/usage_catalog.json` 371개(무료 107 · 프로 248 · exam 16) — 서버에는 아직 320개 판(uk 가 올림).
+- 빌드 114 = df6de73, Zealot https://apps.talkverse.uk/ys3pY/948. `~/talkverse/CONV_DONE.tsv`·`BUILD_DONE.tsv` 에 적음. 진행 아티팩트 맨 위 두 줄 고침. 사용자 알림(Push)은 보내지 않는다(uk 전달).
+- 남은 것: 새 편 그림·장면 컷 없음, 편 설명(scene)은 묶음 공통 한 줄, 핵심 표현(expressions) 비어 있음, 절벽 단어의 「회화에 나옴」 수 다시 세기, 실제 기기 확인.
