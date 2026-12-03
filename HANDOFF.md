@@ -418,3 +418,10 @@ GH_TOKEN=$(gh auth token --user talkverselab) gh run list -R talkverselab/talkve
 - **L0 문장 말하기(12-03 함)**: 그날 차례 = (복습) → 새 단어 → 문법 한 장 → 문장 → 플래시카드 → **문장 말하기**(`openL0Speaking`, 말하기 화면에 미리 정한 문장을 넘김 — 단계·기준·힌트는 문장 말하기 설정 그대로). 플래시카드를 끝내면 그날은 끝낸 것으로 치고, 말하기는 건너뛰어도 된다. 지도 핀은 안 함(사용자 고름). 폰에서 음성 인식까지 눌러 보지는 않음.
 - 화면 언어: vi·my 도 넣음(각 948/957 — 구간 문구 9개는 번역 끝난 뒤 빠진 키만 한 번 더), 서버 원고 rev 21.
 - **화면 언어 20개 끝(12-03 밤)**: 화면 문구 957개 × 20개 언어(en·ja·zh-Hant·vi·id·ms·fil·my·km·lo·hi·uz·kk·mn·es·pt·de·fr·it·nl), 빈 값 0(en·ja·zh-Hant 의 2개는 번역하지 않는 독음 보기 글자), 서버 원고 rev 23. 번역 = Claude 하위 에이전트(haiku, 자료 적은 6개는 sonnet), 원어민 검수 전. 남은 것: zh-Hant 대만식 낱말 다시 보기 · 「절벽」 용어가 언어마다 다름(cliff 그대로 / 옮김) · ② 학습 자료 뜻풀이(영어 먼저) · tr() 로 감싸지 않은 문구 훑기.
+
+## 2026-12-03 저녁 — 새 회화 51편 바꿔 쓰기 끝 · 학습셋 · 뜻풀이 원본
+- 바꿔 쓰기: 51편 566줄 확정(`data/review/shadow/<편>.json`, 판정 `verdict.json`) — 그대로 556 · 고침 8 · 밑글 2. 앱·서버에는 아직 안 넣음(사용자 리뷰 뒤).
+- 학습셋: `tools/para/train_set.py`(venv `~/venvs/th/bin/python`) → `data/train/paraphrase/th.jsonl`(566줄, 버린 변형 99) + `~/talkverse/train/paraphrase/` 복사. 판정이 바뀌면 다시 돌린다.
+- 구간 커버률(앱 → 새 51편 포함): L0 100→100 · L1 88→90 · L2 73→75 · L3 51→53 · L4 39→42 %. 진행 아티팩트 고침.
+- 화면 언어: 요일 「일」이 16개 언어에서 「일하다」로 들어가 있던 것 고침(4e3b954) — 다음 빌드부터.
+- 뜻풀이 번역 준비(사용자 지시, vi 전달): `tools/i18n/extract_content.py` → `data/i18n/content_src/`(26,900문장), `pack_content.py [--upload]`(원고 `data/i18n/content_tr/<코드>/`, 서버 `script/th/i18n_content/`). **번역은 나중(한 단계 낮은 모델로)**. 앱이 묶음을 받아 얹는 부분(vi `ui_lang.dart` 의 content 받기·`tr_text.dart`)과 번역 언어에서 한글 독음 숨기기는 아직 없음.
