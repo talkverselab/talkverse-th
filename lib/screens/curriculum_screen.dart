@@ -70,7 +70,7 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
 
   Future<void> _exam() async {
     final c = _st.course!;
-    final ds = [for (final id in c.dialogueIds) DialogueService.instance.byId(id)].whereType<Dialogue>().toList();
+    final ds = [for (final id in c.dialogueIds) DialogueService.instance.byId(id)].whereType<Dialogue>().where(Entitlement.dialogueOpen).toList(); // 이용권 편은 정규과정으로도 열리지 않는다(12-03)
     final per = examPerDialogue(ds.length);
     final seed = DateTime.now().millisecondsSinceEpoch;
     final qs = [for (final d in ds) ...buildQuestions(d, limit: per, pool: ds, seed: seed)]..shuffle();
@@ -105,7 +105,7 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
     final seed = DateTime.now().millisecondsSinceEpoch;
     for (final r in due) {
       final d = DialogueService.instance.byId(r.dialogueId);
-      if (d == null) continue;
+      if (d == null || !Entitlement.dialogueOpen(d)) continue;
       qs.addAll(buildQuestions(d, limit: 1, pool: DialogueService.instance.list(region: d.region), seed: seed, onlyTurns: {r.turn}));
     }
     if (qs.isEmpty) {
@@ -292,7 +292,7 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
       ];
     }
     if (_picking || c == null) return _picker();
-    final ds = [for (final id in c.dialogueIds) DialogueService.instance.byId(id)].whereType<Dialogue>().toList();
+    final ds = [for (final id in c.dialogueIds) DialogueService.instance.byId(id)].whereType<Dialogue>().where(Entitlement.dialogueOpen).toList(); // 이용권 편은 정규과정으로도 열리지 않는다(12-03)
     final lv = _st.level!;
     return [
       Row(children: [
@@ -342,7 +342,7 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
     final picks = _svc.pickCounts; // 고를 편 수는 단계 데이터에서(§12 덧붙임)
     if (!picks.contains(_pickCount)) _pickCount = picks[picks.length ~/ 2];
     final lv = _st.level!;
-    final list = _svc.levelList(lv);
+    final list = _svc.levelList(lv).where(Entitlement.dialogueOpen).toList(); // 고를 수 있는 것은 열린 편만(12-03)
     final passed = _st.passedDialogues.toSet();
     final doneLevel = _svc.levelDone(lv);
     final next = _svc.nextLevel(lv);

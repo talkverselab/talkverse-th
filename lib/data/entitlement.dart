@@ -30,6 +30,9 @@ class Entitlement {
   /// 회화 편 — 편 파일의 `free` 표시(사용자 2026-12-03 「베트남어와 같게」: L1 절반 · L2~L4 다섯 편씩, tools/free_mark.py).
   static bool dialogueFree(Dialogue d) => d.free;
 
+  /// 지금 이 사람에게 열리는 편인가(무료 편이거나 이용권이 있음). 목록·정규과정·편 화면이 모두 이것을 본다.
+  static bool dialogueOpen(Dialogue d) => d.free || premium;
+
   /// 문법 스텝 n(1부터) — freeSteps(기본 2)까지 무료.
   static bool stepFree(int n) => n <= CurriculumService.instance.freeSteps;
 

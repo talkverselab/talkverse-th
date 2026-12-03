@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../data/entitlement.dart';
 import '../services/dialogue_audio.dart';
 import '../services/ko_reading.dart';
+import '../widgets/episode_grammar_intro.dart';
+import '../widgets/episode_word_intro.dart';
 import '../widgets/lemma_text.dart';
 import '../core/l10n.dart';
 import '../core/pane.dart';
@@ -211,7 +213,7 @@ class DialogueListScreen extends StatelessWidget {
                 leading: Text(d.emoji, style: const TextStyle(fontSize: 24)),
                 title: Text('${d.title}${svc.isDone(d.id) ? ' ✓' : ''}', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.khram)),
                 subtitle: Text('${d.isChat ? '💬 ' : ''}${d.sceneShown}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, color: AppColors.thongDeep, height: 1.3)),
-                trailing: !Entitlement.dialogueFree(d) && !Entitlement.premium
+                trailing: !Entitlement.dialogueOpen(d)
                     ? const LockBadge()
                     : Text(trf('{0}턴', [d.turns.length]), style: const TextStyle(fontSize: 11, color: AppColors.thongDeep)),
               ),
@@ -227,17 +229,22 @@ class DialogueListScreen extends StatelessWidget {
 /// 폰: 버블 목록 + 맨 위 「▶ 모든 문장 듣기」(전체 화면 재생).
 class DialogueScreen extends StatefulWidget {
   final Dialogue dialogue;
-  const DialogueScreen({super.key, required this.dialogue});
+  /// 이용권 잠금을 보는가 — 「내 코스」로 만든 편은 따로 세므로 끈다.
+  final bool gated;
+  const DialogueScreen({super.key, required this.dialogue, this.gated = true});
   @override
   State<DialogueScreen> createState() => _DialogueScreenState();
 }
 
 class _DialogueScreenState extends State<DialogueScreen> {
   Dialogue get d => widget.dialogue;
+  bool get _locked => widget.gated && !Entitlement.dialogueOpen(d);
+  int _step = 0; // 0 새 단어 → 1 문법 한 장 → 2 회화(사용자 2026-12-03, 베트남어앱과 같게)
 
   @override
   void initState() {
     super.initState();
+    if (_locked) return; // 잠긴 편은 이어 읽기·열람 기록에 남기지 않는다
     DialogueService.instance.setLastOpened(d.id);
     Usage.dialogue(d.id);
   }
@@ -267,7 +274,7 @@ class _DialogueScreenState extends State<DialogueScreen> {
         ]),
         actions: [
           const ThaiFontAction(),
-          IconButton(
+          if (!_locked) IconButton(
             tooltip: tr('그림 카드(글자 없이)'),
             icon: const Icon(Icons.style_outlined, color: AppColors.kluayMai),
             onPressed: () => openFull(context, (_) => DialogueCardScreen(dialogue: d)),
@@ -276,7 +283,13 @@ class _DialogueScreenState extends State<DialogueScreen> {
       ),
       body: ValueListenableBuilder<String>(
         valueListenable: ThaiFontPrefs.id,
-        builder: (context, _, _) => wide
+        builder: (context, _, _) => _locked
+            ? _LockedEpisode(onBought: () => setState(() {}))
+            : _step == 0
+            ? EpisodeWordIntro(key: ValueKey('w${d.id}'), dialogue: d, onDone: () => setState(() => _step = 1))
+            : _step == 1
+                ? EpisodeGrammarIntro(key: ValueKey('g${d.id}'), dialogue: d, onDone: () => setState(() => _step = 2))
+                : wide
             ? EpisodePlayPane(key: ValueKey(d.id), dialogue: d, autoPlay: false)
             : Column(children: [
                 Padding(
@@ -307,6 +320,33 @@ class _DialogueScreenState extends State<DialogueScreen> {
       ),
     );
   }
+}
+
+/// 잠긴 편 — 본문 대신 자물쇠 안내와 「이용권 보기」. 어느 길로 들어와도 여기서 막힌다(12-03).
+class _LockedEpisode extends StatelessWidget {
+  final VoidCallback onBought;
+  const _LockedEpisode({required this.onBought});
+  @override
+  Widget build(BuildContext context) => Center(
+        child: Padding(
+          padding: const EdgeInsets.all(28),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            const LockBadge(size: 44),
+            const SizedBox(height: 14),
+            Text(tr('이용권이 있으면 열리는 회화예요'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.khram)),
+            const SizedBox(height: 16),
+            FilledButton(
+              key: const ValueKey('locked-paywall'),
+              onPressed: () async {
+                await Entitlement.showPaywall(context);
+                onBought();
+              },
+              style: FilledButton.styleFrom(backgroundColor: AppColors.kluayMai, foregroundColor: Colors.white, shape: const StadiumBorder()),
+              child: Text(tr('이용권 보기'), style: const TextStyle(fontWeight: FontWeight.w800)),
+            ),
+          ]),
+        ),
+      );
 }
 
 class _PlayFull extends StatelessWidget {

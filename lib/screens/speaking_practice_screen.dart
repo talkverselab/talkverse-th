@@ -684,6 +684,15 @@ class _PracticeScreenState extends State<_PracticeScreen>
     }
   }
 
+  /// 건너뛰기 — 이 문장은 틀린 것(말 없음)으로 적고 바로 다음 문장으로(베트남어앱과 같게, 2026-12-03).
+  Future<void> _skip() async {
+    if (_phase != _Phase.recording) return;
+    _timer.stop();
+    _finalChunks.clear();
+    _partial = '';
+    await _endSentence();
+  }
+
   int get _batchStart => _index - (_index % _kBatch);
 
   /// 평가 화면의 「다음 문장」: 다음 묶음으로, 마지막이면 전체 결과로.
@@ -1125,6 +1134,16 @@ class _PracticeScreenState extends State<_PracticeScreen>
                         letterSpacing: 2,
                       ),
                     ),
+                    if (!paused && _phase == _Phase.recording) ...[
+                      const SizedBox(height: 6),
+                      OutlinedButton.icon(
+                        key: const ValueKey('speak-skip'),
+                        onPressed: _skip,
+                        style: OutlinedButton.styleFrom(foregroundColor: AppColors.khramLight, visualDensity: VisualDensity.compact),
+                        icon: const Icon(Icons.skip_next, size: 18),
+                        label: Text(tr('건너뛰기')),
+                      ),
+                    ],
                     // 인식 중인 텍스트 (태국어 정답은 절대 표시하지 않음)
                     if (_speechReady && !paused) ...[
                       const SizedBox(height: 14),

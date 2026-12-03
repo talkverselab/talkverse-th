@@ -331,7 +331,7 @@ class _Row extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14), border: Border.all(color: AppColors.thong), boxShadow: _kCardShadow),
       child: ListTile(
-        onTap: item.isReady ? () => openFull(context, (_) => DialogueScreen(dialogue: d!)) : null,
+        onTap: item.isReady ? () => openFull(context, (_) => DialogueScreen(dialogue: d!, gated: false)) : null,
         leading: Text(emoji, style: const TextStyle(fontSize: 24)),
         title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.khram)),
         subtitle: Padding(
