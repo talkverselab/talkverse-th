@@ -425,3 +425,10 @@ GH_TOKEN=$(gh auth token --user talkverselab) gh run list -R talkverselab/talkve
 - 구간 커버률(앱 → 새 51편 포함): L0 100→100 · L1 88→90 · L2 73→75 · L3 51→53 · L4 39→42 %. 진행 아티팩트 고침.
 - 화면 언어: 요일 「일」이 16개 언어에서 「일하다」로 들어가 있던 것 고침(4e3b954) — 다음 빌드부터.
 - 뜻풀이 번역 준비(사용자 지시, vi 전달): `tools/i18n/extract_content.py` → `data/i18n/content_src/`(26,900문장), `pack_content.py [--upload]`(원고 `data/i18n/content_tr/<코드>/`, 서버 `script/th/i18n_content/`). **번역은 나중(한 단계 낮은 모델로)**. 앱이 묶음을 받아 얹는 부분(vi `ui_lang.dart` 의 content 받기·`tr_text.dart`)과 번역 언어에서 한글 독음 숨기기는 아직 없음.
+
+## 2026-12-03 밤 — 화면 문구 전부 다시 옮기기(사용자 「메뉴전부다시」, uk 전달) — **3/20 에서 멈춤**
+- Fable 로 처음부터 다시: **끝난 것 en · ja · zh-Hant**(각 957, 검사 통과, 서버 원고에 올림). **남은 17개**: vi(하다 끊김 — 조각 없음) id ms fil my km lo hi uz kk mn es pt de fr it nl.
+- 멈춘 까닭: 계정 Fable 한도(12-08 09:00 KST 에 풀림). 풀리면 이어서 — 다른 모델로 대신하지 않는다(사용자 지시가 Fable).
+- 하는 법: 원문 조각 `scratchpad/retr/src_00..09.json`(번호·원문·뜻 풀이, scratchpad 가 지워졌으면 HANDOFF 위 커밋의 방식대로 다시 만든다 — 957문구를 100개씩, 요일·성별·단위 한 글자 키에 뜻 적기) → 언어마다 Fable 하위 작업 하나(한 번에 2개) → 조각 `<코드>_NN.json` [{n,tr}] → `merge.py <코드>`(자리표·줄바꿈·한글 0·957 검사 뒤 `data/i18n/tr/<코드>.json` 씀) → `tools/i18n/pack_ui.py` → `script_publish.py --publish`.
+- 새 영어판 판단(다른 언어도 따름): 뜻풀이 쪽 「한국어/한」= Meaning, 한글 독음 보기는 로마자, 「, 」로 끊긴 조각은 온전한 문장으로. zh-Hant 는 뜻풀이 쪽을 「中文」으로 옮김(뜻풀이 번역이 중국어로 나올 때 맞음).
+- 같은 날: 글쓴이 칸 `written_by`(앱 회화 250 = x · L0·OPI = c · 새 51편 = xcg · 언어감각 외울 대화 = x), 목록 `~/talkverse/train/written_by/th.tsv`. 빌드 113(뜻풀이 묶음 받기 `UiLang.content`·`showText`·`core/tr_text.dart`, 요일 고침) Zealot 올림.
