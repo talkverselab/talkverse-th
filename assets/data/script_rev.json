@@ -256,17 +256,17 @@
 "i18n/de.json": "200f99c3ecb1",
 "i18n/en.json": "d382a69856cf",
 "i18n/es.json": "945f9b99a30a",
-"i18n/fil.json": "200f99c3ecb1",
+"i18n/fil.json": "8d1ef15ee71c",
 "i18n/fr.json": "200f99c3ecb1",
-"i18n/hi.json": "200f99c3ecb1",
+"i18n/hi.json": "51e6e1c03cf4",
 "i18n/id.json": "127298fac47d",
 "i18n/it.json": "200f99c3ecb1",
 "i18n/ja.json": "12b2826f0a27",
 "i18n/kk.json": "200f99c3ecb1",
-"i18n/km.json": "200f99c3ecb1",
-"i18n/lo.json": "200f99c3ecb1",
+"i18n/km.json": "7bc0a5256e82",
+"i18n/lo.json": "ae101b9f6845",
 "i18n/mn.json": "200f99c3ecb1",
-"i18n/ms.json": "200f99c3ecb1",
+"i18n/ms.json": "d9fec10898d1",
 "i18n/my.json": "a648256453c9",
 "i18n/nl.json": "200f99c3ecb1",
 "i18n/pt.json": "200f99c3ecb1",
@@ -276,5 +276,5 @@
 "opi/practice_th.json": "ea3c4916685c",
 "sentences/th_l0_sentences.json": "a942b73e03f5"
 },
-"rev": 21
+"rev": 22
 }
