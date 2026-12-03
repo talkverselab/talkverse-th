@@ -97,6 +97,8 @@ class Dialogue {
   final List<String> expressions;
   final List<DialogueTurn> turns;
   final bool draft;
+  /// 이용권 없이 열리는 편(편 파일의 `free` — tools/free_mark.py, 서버 원고로 바꿀 수 있음).
+  final bool free;
   final String? art; // 편 대표 장면 그림 URL(나중에 채움)
   const Dialogue({
     required this.id,
@@ -112,6 +114,7 @@ class Dialogue {
     required this.expressions,
     required this.turns,
     this.draft = false,
+    this.free = false,
     this.art,
   });
   factory Dialogue.fromJson(Map<String, dynamic> j) => Dialogue(
@@ -128,6 +131,7 @@ class Dialogue {
         expressions: (j['expressions'] as List?)?.cast<String>() ?? const [],
         turns: ((j['turns'] as List?) ?? const []).map((t) => DialogueTurn.fromJson(t as Map<String, dynamic>)).toList(),
         draft: j['draft'] == true,
+        free: j['free'] == true,
         art: j['art'] as String?,
       );
   bool get isChat => kind == 'chat';

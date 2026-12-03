@@ -2,7 +2,7 @@
 """화면 열람 기록의 화면 목록을 tool/usage_catalog.json 으로 내보낸다(~/talkverse/_shared/talkverse_usage/USAGE_LOG.md §앱 5).
   python3 tools/usage_catalog_th.py [빌드 번호]
 화면 ID 와 tier 는 앱과 같은 기준이어야 한다 — lib/services/usage.dart(ID) · lib/data/entitlement.dart(잠금).
-  회화: 편 id. 무료 = region R0·R1.
+  회화: 편 id. 무료 = 편 파일의 free 표시(tools/free_mark.py, 2026-12-03).
   언어감각: sense/<회 id>. 무료 = 보이는 급 가운데 앞 freeSenseLevels(curriculum_th.json, 없으면 5) 급.
   문법: grammar/<과 id>, 마지막 어조사 과 = grammar/sfp. 무료 = 앞 freeSteps(없으면 2) 과.
   자주 쓰는 문장: l0/day<일차>(묶음 하나 = 하루). 무료.
@@ -16,7 +16,7 @@ add = lambda page, tier, title: pages.append({'page': page, 'tier': tier, 'title
 
 for p in sorted(glob.glob(f'{A}/data/dialogues/R*/*/*.json')):
     e = json.load(open(p, encoding='utf-8'))
-    add(e['id'], 'free' if e.get('region', 'R1') in ('R0', 'R1') else 'pro', e.get('title_ko') or e.get('title') or e['id'])
+    add(e['id'], 'free' if e.get('free') is True else 'pro', e.get('title_ko') or e.get('title') or e['id'])
 
 cur = J('curriculum_th.json')
 levels = [l for l in J('data/grammar/sense_course.json')['levels'] if l.get('lessons')]

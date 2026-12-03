@@ -117,7 +117,7 @@ class ImportantWordsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 2),
             Text(
-              trf('절벽구간 L0A~L3 + 표준 단어 · {0}단어', [total]),
+              trf('절벽구간 L0~L3 + 표준 단어 · {0}단어', [total]),
               style: const TextStyle(fontSize: 10, letterSpacing: 2),
             ),
           ],
@@ -155,7 +155,7 @@ class ImportantWordsScreen extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(vertical: 6),
                 child: Text(
-                  tr('회화 빈도 절벽구간 L0A부터 차례로 익히고, ') +
+                  tr('회화 빈도 절벽구간 L0부터 차례로 익히고, ') +
                   tr('표준 단어까지가 이 앱의 최대 범위입니다.'),
                   style: TextStyle(
                     fontSize: 12.5,

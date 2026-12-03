@@ -3,12 +3,13 @@ import 'package:flutter/material.dart';
 import '../core/backend.dart';
 import '../screens/paywall_screen.dart';
 import '../services/curriculum_service.dart';
+import '../services/dialogue_service.dart';
 import 'account.dart';
 import 'purchase.dart';
 
 /// 이용권 — Talkverse 계정 이용권(lang 'th') OR 스토어 구매(언어 `lang_th_*` · 종합 `all_*`, 구독은 기한 안). 일본어앱 방식(2026-11-09 가격표).
 /// 범위 = `~/talkverse/PAYWALL_SPEC.md`(11/23 사용자 「1 2 모두 진행」, 범위는 uk 의 정함):
-/// 무료 = 커리큘럼 1단계·회화 R0·R1·글자/발음/단어 기본·문법 1~2스텝·언어감각 S1~S5. 유료 = 그 밖. 단계 free·freeSteps·freeSenseLevels 는 서버 커리큘럼 판(rev 2~).
+/// 무료 = 커리큘럼 1단계·회화 L1 절반과 L2~L4 다섯 편씩(편 파일 free, 2026-12-03)·글자/발음/단어 기본·문법 1~2스텝·언어감각 S1~S5. 유료 = 그 밖. 단계 free·freeSteps·freeSenseLevels 는 서버 커리큘럼 판(rev 2~).
 class Entitlement {
   Entitlement._();
 
@@ -26,8 +27,8 @@ class Entitlement {
 
   static Future<void> showPaywall(BuildContext context) => PaywallScreen.show(context);
 
-  /// 회화 목록의 편 — 1단계(R0·R1)만 무료.
-  static bool dialogueFree(String region) => region == 'R0' || region == 'R1';
+  /// 회화 편 — 편 파일의 `free` 표시(사용자 2026-12-03 「베트남어와 같게」: L1 절반 · L2~L4 다섯 편씩, tools/free_mark.py).
+  static bool dialogueFree(Dialogue d) => d.free;
 
   /// 문법 스텝 n(1부터) — freeSteps(기본 2)까지 무료.
   static bool stepFree(int n) => n <= CurriculumService.instance.freeSteps;

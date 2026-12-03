@@ -118,7 +118,7 @@ class TodayCut extends StatelessWidget {
       FilledButton.icon(
         onPressed: () async {
           // 회화 2단계(R2~) 편은 이용권(PAYWALL_SPEC)
-          if (await Entitlement.gate(context, Entitlement.dialogueFree(d.region)) && context.mounted) openPane(context, (_) => DialogueScreen(dialogue: d));
+          if (await Entitlement.gate(context, Entitlement.dialogueFree(d)) && context.mounted) openPane(context, (_) => DialogueScreen(dialogue: d));
         },
         style: FilledButton.styleFrom(backgroundColor: AppColors.kluayMai, foregroundColor: Colors.white, shape: const StadiumBorder(), visualDensity: VisualDensity.compact),
         icon: const Icon(Icons.menu_book_rounded, size: 18),
@@ -206,12 +206,12 @@ class DialogueListScreen extends StatelessWidget {
               color: Colors.transparent,
               child: ListTile(
                 onTap: () async {
-                  if (await Entitlement.gate(context, Entitlement.dialogueFree(d.region)) && context.mounted) openPane(context, (_) => DialogueScreen(dialogue: d));
+                  if (await Entitlement.gate(context, Entitlement.dialogueFree(d)) && context.mounted) openPane(context, (_) => DialogueScreen(dialogue: d));
                 },
                 leading: Text(d.emoji, style: const TextStyle(fontSize: 24)),
                 title: Text('${d.title}${svc.isDone(d.id) ? ' ✓' : ''}', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.khram)),
                 subtitle: Text('${d.isChat ? '💬 ' : ''}${d.sceneShown}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, color: AppColors.thongDeep, height: 1.3)),
-                trailing: !Entitlement.dialogueFree(d.region) && !Entitlement.premium
+                trailing: !Entitlement.dialogueFree(d) && !Entitlement.premium
                     ? const LockBadge()
                     : Text(trf('{0}턴', [d.turns.length]), style: const TextStyle(fontSize: 11, color: AppColors.thongDeep)),
               ),

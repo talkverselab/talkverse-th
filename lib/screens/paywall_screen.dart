@@ -99,7 +99,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                   _row(Icons.check_circle, tr('문법 3스텝부터 · 언어감각 S6부터')),
                   if (kCustomScriptLive) _row(Icons.check_circle, tr('맞춤 회화 만들기')),
                   _row(Icons.check_circle, isIOS ? tr('로그인하면 아이폰·아이패드 어디서나') : tr('로그인하면 휴대폰·태블릿 어디서나')),
-                  _row(Icons.check_circle_outline, tr('1단계 회화·커리큘럼, 글자·발음·단어 기본, 문법 1~2스텝, 언어감각 S1~S5는 무료'), muted: true),
+                  _row(Icons.check_circle_outline, tr('자주 쓰는 문장(L0) 전부, L1 회화 절반, L2~L4 회화 다섯 편씩, 글자·발음·단어 기본, 문법 1~2스텝, 언어감각 S1~S5는 무료'), muted: true),
                   if (_loadFailed)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 10),

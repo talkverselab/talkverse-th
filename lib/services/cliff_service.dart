@@ -12,8 +12,8 @@ const int kWordCap = 2000;
 const List<int> kWordCliffs = [109, 149, 295, 642];
 const double kWordCapPct = 91.6;
 
-/// 화면 이름(사용자 2026-12-01): R1~R5 → L0A·L0B·L1·L2·L3. 내부 키는 R1~R5 그대로(저장된 학습 기록).
-const List<String> kCliffNames = ['L0A', 'L0B', 'L1', 'L2', 'L3'];
+/// 화면 이름(사용자 2026-12-01): R1~R5 → L0·L0·L1·L2·L3(사용자 2026-12-03 「L0~L4 로 합침」 — L0A·L0B 구분을 없앰, 구간 끝값은 그대로). 내부 키는 R1~R5 그대로(저장된 학습 기록).
+const List<String> kCliffNames = ['L0', 'L0', 'L1', 'L2', 'L3'];
 
 /// 단어 → 절벽구간(R1~R5) 조회. 데이터 = assets/data/wordsets/th_cliff_words.json(`tools/vocab_pipeline/build_cliff_words.py`).
 /// 2,000위 밖이면서 회화·단어장에 있는 단어는 'C'(회화) 로 본다. 절벽 단어·루트 단어·단어장이 같은 구간 표시를 쓴다.
@@ -68,7 +68,7 @@ class CliffService {
 
   static String labelOf(String region) => region == 'C' ? tr('회화') : kCliffNames[int.parse(region.substring(1)) - 1];
 
-  /// 「L0A · 1-109」 식 구간 이름.
+  /// 「L0 · 1-109」 식 구간 이름.
   static String rangeLabel(String region) {
     if (region == 'C') return tr('회화');
     final i = int.parse(region.substring(1)) - 1;

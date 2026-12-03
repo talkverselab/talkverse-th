@@ -664,5 +664,6 @@
  ],
  "stats": {
   "cliff_cover": 82
- }
+ },
+ "free": true
 }

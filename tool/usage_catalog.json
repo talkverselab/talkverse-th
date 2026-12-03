@@ -1,5 +1,4 @@
 {
- "build": 100,
  "pages": [
   {
    "page": "r0_culture_a1",
@@ -273,32 +272,32 @@
   },
   {
    "page": "r1_culture_a2",
-   "tier": "free",
+   "tier": "pro",
    "title": "한 바가지의 대가"
   },
   {
    "page": "r1_culture_a3",
-   "tier": "free",
+   "tier": "pro",
    "title": "소원 하나"
   },
   {
    "page": "r1_culture_a4",
-   "tier": "free",
+   "tier": "pro",
    "title": "포크로 먹으면"
   },
   {
    "page": "r1_culture_a5",
-   "tier": "free",
+   "tier": "pro",
    "title": "스님 앞에서"
   },
   {
    "page": "r1_culture_c1",
-   "tier": "free",
+   "tier": "pro",
    "title": "별명 지어 줘"
   },
   {
    "page": "r1_culture_c2",
-   "tier": "free",
+   "tier": "pro",
    "title": "이 노래 뭐야?"
   },
   {
@@ -308,52 +307,52 @@
   },
   {
    "page": "r1_friends_a2",
-   "tier": "free",
+   "tier": "pro",
    "title": "맛있다고 했을 뿐인데"
   },
   {
    "page": "r1_friends_a3",
-   "tier": "free",
+   "tier": "pro",
    "title": "안 맵게요 = 오리?"
   },
   {
    "page": "r1_friends_a4",
-   "tier": "free",
+   "tier": "pro",
    "title": "깜짝 파티 대참사"
   },
   {
    "page": "r1_friends_a5",
-   "tier": "free",
+   "tier": "pro",
    "title": "우산 하나"
   },
   {
    "page": "r1_friends_a6",
-   "tier": "free",
+   "tier": "pro",
    "title": "볼링 내기"
   },
   {
    "page": "r1_friends_a7",
-   "tier": "free",
+   "tier": "pro",
    "title": "강아지 맡아 줘"
   },
   {
    "page": "r1_friends_c1",
-   "tier": "free",
+   "tier": "pro",
    "title": "하트 세 개"
   },
   {
    "page": "r1_friends_c2",
-   "tier": "free",
+   "tier": "pro",
    "title": "읽씹의 진실"
   },
   {
    "page": "r1_friends_c3",
-   "tier": "free",
+   "tier": "pro",
    "title": "오늘 나올 사람"
   },
   {
    "page": "r1_friends_c4",
-   "tier": "free",
+   "tier": "pro",
    "title": "몰래 선물 모금"
   },
   {
@@ -363,32 +362,32 @@
   },
   {
    "page": "r1_life_a2",
-   "tier": "free",
+   "tier": "pro",
    "title": "배달이 셋"
   },
   {
    "page": "r1_life_a3",
-   "tier": "free",
+   "tier": "pro",
    "title": "조금만 짧게"
   },
   {
    "page": "r1_life_a4",
-   "tier": "free",
+   "tier": "pro",
    "title": "월세 내는 날"
   },
   {
    "page": "r1_life_a5",
-   "tier": "free",
+   "tier": "pro",
    "title": "오토바이 택시 요금"
   },
   {
    "page": "r1_life_c1",
-   "tier": "free",
+   "tier": "pro",
    "title": "전체 답장"
   },
   {
    "page": "r1_life_c2",
-   "tier": "free",
+   "tier": "pro",
    "title": "장 볼 목록"
   },
   {
@@ -398,97 +397,97 @@
   },
   {
    "page": "r1_love_a10",
-   "tier": "free",
+   "tier": "pro",
    "title": "손목 잡고 뛰기"
   },
   {
    "page": "r1_love_a2",
-   "tier": "free",
+   "tier": "pro",
    "title": "พี่ 라고 불러"
   },
   {
    "page": "r1_love_a3",
-   "tier": "free",
+   "tier": "pro",
    "title": "꽉 잡아"
   },
   {
    "page": "r1_love_a4",
-   "tier": "free",
+   "tier": "pro",
    "title": "내가 키울게?"
   },
   {
    "page": "r1_love_a5",
-   "tier": "free",
+   "tier": "pro",
    "title": "이미 팔로우 중"
   },
   {
    "page": "r1_love_a6",
-   "tier": "free",
+   "tier": "pro",
    "title": "달래기 대작전"
   },
   {
    "page": "r1_love_a7",
-   "tier": "free",
+   "tier": "pro",
    "title": "영상통화 습격"
   },
   {
    "page": "r1_love_a8",
-   "tier": "free",
+   "tier": "pro",
    "title": "칭찬 메모장"
   },
   {
    "page": "r1_love_a9",
-   "tier": "free",
+   "tier": "pro",
    "title": "오늘 무슨 날?"
   },
   {
    "page": "r1_love_b1",
-   "tier": "free",
+   "tier": "pro",
    "title": "ฉัน 으로 데이트"
   },
   {
    "page": "r1_love_c1",
-   "tier": "free",
+   "tier": "pro",
    "title": "작업 거는 거야?"
   },
   {
    "page": "r1_love_c2",
-   "tier": "free",
+   "tier": "pro",
    "title": "새벽 2시 นอนยัง"
   },
   {
    "page": "r1_love_c3",
-   "tier": "free",
+   "tier": "pro",
    "title": "음성 메시지 사고"
   },
   {
    "page": "r1_love_c4",
-   "tier": "free",
+   "tier": "pro",
    "title": "스크린샷 실수"
   },
   {
    "page": "r1_love_c5",
-   "tier": "free",
+   "tier": "pro",
    "title": "이모지 하나"
   },
   {
    "page": "r1_love_c6",
-   "tier": "free",
+   "tier": "pro",
    "title": "자정의 생일 축하"
   },
   {
    "page": "r1_love_c7",
-   "tier": "free",
+   "tier": "pro",
    "title": "이거 데이트 신청이야"
   },
   {
    "page": "r1_love_c8",
-   "tier": "free",
+   "tier": "pro",
    "title": "데리러 갈까?"
   },
   {
    "page": "r1_love_c9",
-   "tier": "free",
+   "tier": "pro",
    "title": "두 번째 데이트"
   },
   {
@@ -498,32 +497,32 @@
   },
   {
    "page": "r1_study_a2",
-   "tier": "free",
+   "tier": "pro",
    "title": "마감 1시간 전"
   },
   {
    "page": "r1_study_a3",
-   "tier": "free",
+   "tier": "pro",
    "title": "시험 전날 밤"
   },
   {
    "page": "r1_study_a5",
-   "tier": "free",
+   "tier": "pro",
    "title": "듣기 평가"
   },
   {
    "page": "r1_study_a6",
-   "tier": "free",
+   "tier": "pro",
    "title": "스터디 카페 규칙"
   },
   {
    "page": "r1_study_c1",
-   "tier": "free",
+   "tier": "pro",
    "title": "교수님께 잘 자요"
   },
   {
    "page": "r1_study_c2",
-   "tier": "free",
+   "tier": "pro",
    "title": "과제 어디까지 했어"
   },
   {
@@ -538,17 +537,17 @@
   },
   {
    "page": "r1_survival_s3",
-   "tier": "free",
+   "tier": "pro",
    "title": "가까워요 = 멀어요?"
   },
   {
    "page": "r1_survival_s4",
-   "tier": "free",
+   "tier": "pro",
    "title": "몸짓 퀴즈 약국"
   },
   {
    "page": "r1_survival_s5",
-   "tier": "free",
+   "tier": "pro",
    "title": "길 묻다가"
   },
   {
@@ -558,27 +557,27 @@
   },
   {
    "page": "r1_travel_a2",
-   "tier": "free",
+   "tier": "pro",
    "title": "물이 무서워"
   },
   {
    "page": "r1_travel_a3",
-   "tier": "free",
+   "tier": "pro",
    "title": "위 칸 사람"
   },
   {
    "page": "r1_travel_a4",
-   "tier": "free",
+   "tier": "pro",
    "title": "방 하나요"
   },
   {
    "page": "r1_travel_a5",
-   "tier": "free",
+   "tier": "pro",
    "title": "수상시장 흥정"
   },
   {
    "page": "r1_travel_c1",
-   "tier": "free",
+   "tier": "pro",
    "title": "짐 어디 있어?"
   },
   {
@@ -588,32 +587,32 @@
   },
   {
    "page": "r1_work_a2",
-   "tier": "free",
+   "tier": "pro",
    "title": "잠결에 찬성"
   },
   {
    "page": "r1_work_a3",
-   "tier": "free",
+   "tier": "pro",
    "title": "회식 노래방"
   },
   {
    "page": "r1_work_a4",
-   "tier": "free",
+   "tier": "pro",
    "title": "복사기 전쟁"
   },
   {
    "page": "r1_work_a5",
-   "tier": "free",
+   "tier": "pro",
    "title": "비밀 산타"
   },
   {
    "page": "r1_work_c1",
-   "tier": "free",
+   "tier": "pro",
    "title": "ครับผม 그만"
   },
   {
    "page": "r1_work_c2",
-   "tier": "free",
+   "tier": "pro",
    "title": "오늘 재택이에요?"
   },
   {
@@ -653,7 +652,7 @@
   },
   {
    "page": "r2_friends_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "2차 가자"
   },
   {
@@ -708,7 +707,7 @@
   },
   {
    "page": "r2_life_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "보증금이 뭐야?"
   },
   {
@@ -748,7 +747,7 @@
   },
   {
    "page": "r2_love_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "막차, 놓쳐도 될까"
   },
   {
@@ -858,12 +857,12 @@
   },
   {
    "page": "r2_survival_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "비자 연장"
   },
   {
    "page": "r2_travel_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "치앙마이 오토바이"
   },
   {
@@ -943,7 +942,7 @@
   },
   {
    "page": "r3_culture_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "90초"
   },
   {
@@ -963,7 +962,7 @@
   },
   {
    "page": "r3_friends_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "남짜이가 뭐야?"
   },
   {
@@ -988,7 +987,7 @@
   },
   {
    "page": "r3_life_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "윗집 소음"
   },
   {
@@ -1003,7 +1002,7 @@
   },
   {
    "page": "r3_love_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "질투? …조금"
   },
   {
@@ -1068,7 +1067,7 @@
   },
   {
    "page": "r3_travel_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "템플스테이"
   },
   {
@@ -1103,7 +1102,7 @@
   },
   {
    "page": "r4_culture_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "ต้น 의 출가식, 머리 미는 날"
   },
   {
@@ -1123,7 +1122,7 @@
   },
   {
    "page": "r4_friends_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "ต้น 의 결혼식, 문 통과 게임"
   },
   {
@@ -1153,7 +1152,7 @@
   },
   {
    "page": "r4_life_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "계약 연장 아니면"
   },
   {
@@ -1168,7 +1167,7 @@
   },
   {
    "page": "r4_love_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "쏭끄란, ฟ้า 의 본가"
   },
   {
@@ -1218,7 +1217,7 @@
   },
   {
    "page": "r4_travel_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "섬에 갇힌 하루"
   },
   {
