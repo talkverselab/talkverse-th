@@ -56,3 +56,15 @@ tools/vocab_pipeline/book/*.md
 # 회화집 원서 전사 원문 — 로컬 전용(앱에는 단어만 사용)
 tools/vocab_pipeline/pages/*.md
 tools/vocab_pipeline/phrasebook_parsed.json
+
+# 로컬 작업물 (공개 리포 제외): 도구 캐시, 세션 전달문, 그림 후보·참고 그림, 작업 중간 글
+.wrangler/
+RELAY_*.md
+data/review/scene/*/img*.jpg
+data/review/uxui/
+data/review/**/*_prompt.md
+data/review/**/*_write_old.md
+data/review/**/*.att
+data/review/**/*.body.txt
+data/review/parity_commit.txt
+data/review/r24_*.txt
