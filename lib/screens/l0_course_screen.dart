@@ -11,6 +11,7 @@ import '../core/theme.dart';
 import '../services/dialogue_audio.dart';
 import '../services/ko_reading.dart';
 import '../services/learner_prefs.dart';
+import '../services/script_sync.dart';
 import '../services/tts_service.dart';
 import '../services/usage.dart';
 
@@ -30,7 +31,9 @@ class L0Data {
   static Future<List<List<L0Item>>> load() async {
     if (_days != null && _female == LearnerPrefs.isFemale) return _days!;
     _female = LearnerPrefs.isFemale;
-    final j = json.decode(await tvBundle.loadString('assets/data/sentences/th_l0_sentences.json')) as Map<String, dynamic>;
+    // 서버 원고가 있으면 그것(심사·새 빌드 없이 문장을 고침), 없으면 앱 안 것.
+    const a = 'assets/data/sentences/th_l0_sentences.json';
+    final j = json.decode(await ScriptSync.instance.loadOr(a, () => tvBundle.loadString(a))) as Map<String, dynamic>;
     return _days = parse(j, female: _female);
   }
 

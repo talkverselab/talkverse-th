@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """원고를 서버에 올려 깔린 앱이 심사·새 빌드 없이 받게 한다(사용자 지시 2026-11-17). 규격 = docs/CONTENT_SYNC.md §6.
 
-대상: 회화 편 `assets/data/dialogues/R0~R4/**.json` + 문법 `assets/data/grammar/{sense_course,lessons,sfp}.json`.
+대상: 회화 편 `assets/data/dialogues/R0~R4/**.json` + 문법 `assets/data/grammar/{sense_course,lessons,sfp}.json` + L0 자주 쓰는 문장 `assets/data/sentences/th_l0_sentences.json`(2026-12-03).
 앱 안 기준표 `assets/data/script_rev.json`(rev·파일별 sha1 앞 12자리)과 지금 파일을 견주어 바뀐 것만 올린다.
 
   python3 tools/script_publish.py             # 무엇이 바뀌었는지만 본다(아무것도 안 올림)
@@ -32,7 +32,7 @@ AI_NAME = re.compile(r'claude|grok|gemini|chatgpt|openai', re.I)
 
 
 def current():
-    paths = sorted(glob.glob(str(DATA / 'dialogues/R[0-4]/*/*.json'))) + [str(DATA / f'grammar/{n}.json') for n in GRAMMAR]
+    paths = sorted(glob.glob(str(DATA / 'dialogues/R[0-4]/*/*.json'))) + [str(DATA / f'grammar/{n}.json') for n in GRAMMAR] + [str(DATA / 'sentences/th_l0_sentences.json')]
     out = {}
     for p in paths:
         b = Path(p).read_bytes()
