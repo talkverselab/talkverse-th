@@ -22,20 +22,25 @@ def seed(code):
 
 mode, code, work = sys.argv[1:4]
 have = seed(code)
+tp = f'{R}/data/i18n/tr/{code}.json'
+if os.path.exists(tp):   # 이미 옮긴 것이 먼저(다시 번역시키지 않는다)
+    have.update({k: v for k, v in json.load(open(tp, encoding='utf-8'))['s'].items() if v and k in src})
 if mode == 'todo':
     todo = [[i, k, en.get(k, '')] for i, k in enumerate(src) if k not in have and en.get(k, '') != '']
     os.makedirs(work, exist_ok=True)
     json.dump(todo, open(f'{work}/{code}_todo.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
-    print(code, '가져옴', len(have), '번역할 것', len(todo))
+    print(code, '있음', len(have), '번역할 것', len(todo))
 else:
-    out = json.load(open(f'{work}/{code}_out.json', encoding='utf-8'))
+    # 번호 → 한국어는 번역을 시킬 때의 todo 파일로 짝짓는다(그 사이 원본 문구가 늘어 번호가 밀려도 안전)
+    num = {str(i): k for i, k, _ in json.load(open(f'{work}/{code}_todo.json', encoding='utf-8'))}
+    out = {num[n]: v for n, v in json.load(open(f'{work}/{code}_out.json', encoding='utf-8')).items() if n in num}
     res, bad = {}, 0
-    for i, k in enumerate(src):
-        v = have.get(k) or out.get(str(i), '')
+    for k in src:
+        v = have.get(k) or out.get(k, '')
         if v and (sorted(PH.findall(k)) != sorted(PH.findall(v)) or re.search('[가-힣]', v)):
             bad += 1
-            print('어긋남', i, k[:40], '→', v[:40])
+            print('어긋남', k[:40], '→', v[:40])
             v = ''
         res[k] = v if en.get(k, '') != '' else ''
-    json.dump({'s': res}, open(f'{R}/data/i18n/tr/{code}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    json.dump({'s': res}, open(tp, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print(code, '넣음', sum(1 for v in res.values() if v), '/', len(src), '· 버림', bad)

@@ -1,3 +1,4 @@
+import 'speaking_practice_screen.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -322,6 +323,10 @@ class _L0DayScreenState extends State<L0DayScreen> {
             p.days.add(widget.day);
             await p.save();
             Achieve.touch();
+            // 마지막 차례 = 문장 말하기(한국어 보고 태국어로). 건너뛰거나 중간에 나와도 그날은 끝낸 것으로 친다.
+            if (context.mounted) {
+              await openL0Speaking(context, title: trf('{0}일차', [widget.day + 1]), items: [for (final s in widget.items) (s.n, s.th, s.ko)]);
+            }
             if (context.mounted) Navigator.of(context).pop();
           },
           child: Text(tr('플래시카드로')),

@@ -29,6 +29,28 @@ import '../core/prefs.dart';
 
 /// 단계별 문장당 제한 시간(초).
 const List<int> _kStageSeconds = [7, 4, 2];
+/// L0 자주 쓰는 문장의 말하기 차례(사용자 2026-12-03 「문장 말하기만 붙임」) — 에피소드 대신 그날 문장으로 연습한다.
+const String kL0SpeakLevel = 'L0';
+
+Future<void> openL0Speaking(BuildContext context, {required String title, required List<(int n, String th, String ko)> items}) async {
+  final prefs = await Prefs.getInstance();
+  if (!context.mounted) return;
+  await Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (_) => _PracticeScreen(
+        meta: EpisodeMeta(kL0SpeakLevel, 'l0', title, '🗣'),
+        stage: (prefs.getInt(_kPrefStage) ?? 1).clamp(1, 3),
+        threshold: (prefs.getDouble(_kPrefThreshold) ?? SpeechJudge.defaultThreshold),
+        hint: prefs.getBool(_kPrefHint) ?? false,
+        turns: [
+          for (final (n, th, ko) in items) TurnRow(id: n, level: kL0SpeakLevel, episodeId: 'l0', num: n, speaker: 'A', th: th, ko: ko),
+        ],
+      ),
+    ),
+  );
+}
+
 const String _kPrefStage = 'speak_stage';
 const String _kPrefThreshold = 'speak_threshold';
 const String _kPrefHint = 'speak_hint';
@@ -454,11 +476,15 @@ class _PracticeScreen extends StatefulWidget {
   final int stage;
   final double threshold;
   final bool hint;
+
+  /// 미리 정한 문장(L0 자주 쓰는 문장 등) — 있으면 에피소드 DB 를 읽지 않는다.
+  final List<TurnRow>? turns;
   const _PracticeScreen({
     required this.meta,
     required this.stage,
     required this.threshold,
     required this.hint,
+    this.turns,
   });
 
   @override
@@ -517,7 +543,7 @@ class _PracticeScreenState extends State<_PracticeScreen>
 
   Future<void> _load() async {
     await ThaiDictService.instance.ensureLoaded();
-    final turns = await (appDb.select(appDb.turns)
+    final turns = widget.turns ?? await (appDb.select(appDb.turns)
           ..where((t) =>
               t.level.equals(widget.meta.level) &
               t.episodeId.equals(widget.meta.id))
@@ -1310,6 +1336,7 @@ class _ResultScreenState extends State<_ResultScreen> {
           stage: widget.stage,
           threshold: widget.threshold,
           hint: widget.hint,
+          turns: widget.meta.level == kL0SpeakLevel ? widget.turns : null,
         ),
       ),
     );
@@ -1328,6 +1355,7 @@ class _ResultScreenState extends State<_ResultScreen> {
           stage: next,
           threshold: widget.threshold,
           hint: widget.hint,
+          turns: widget.meta.level == kL0SpeakLevel ? widget.turns : null,
         ),
       ),
     );
