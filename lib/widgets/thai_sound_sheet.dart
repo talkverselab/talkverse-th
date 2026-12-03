@@ -30,7 +30,7 @@ Future<void> showThaiSoundSheet(
   );
 }
 
-class _Sheet extends StatefulWidget {
+class _Sheet extends StatelessWidget {
   final String glyph, speak, subtitle;
   final Color color;
   final ThaiSound? sound;
@@ -38,17 +38,47 @@ class _Sheet extends StatefulWidget {
   const _Sheet({required this.glyph, required this.speak, required this.color, this.sound, this.tone, this.subtitle = ''});
 
   @override
-  State<_Sheet> createState() => _SheetState();
+  Widget build(BuildContext context) => DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.75,
+        maxChildSize: 0.95,
+        minChildSize: 0.4,
+        builder: (context, scroll) => SafeArea(
+          top: false,
+          child: ListView(
+            controller: scroll,
+            padding: EdgeInsets.fromLTRB(20, 12, 20, 32 + bottomInset(context)),
+            children: [
+              Center(child: Container(width: 36, height: 4, decoration: BoxDecoration(color: AppColors.thong, borderRadius: BorderRadius.circular(2)))),
+              const SizedBox(height: 16),
+              ThaiSoundDetail(glyph: glyph, speak: speak, color: color, sound: sound, tone: tone, subtitle: subtitle),
+            ],
+          ),
+        ),
+      );
 }
 
-class _SheetState extends State<_Sheet> {
+/// 글자 하나의 발음 설명 본문 — 시트와 「문자와 발음」 글자 띠 화면(2026-12-03)이 같이 쓴다.
+class ThaiSoundDetail extends StatefulWidget {
+  final String glyph, speak, subtitle;
+  final Color color;
+  final ThaiSound? sound;
+  final ThaiTone? tone;
+  final bool autoPlay;
+  const ThaiSoundDetail({super.key, required this.glyph, required this.speak, required this.color, this.sound, this.tone, this.subtitle = '', this.autoPlay = true});
+
+  @override
+  State<ThaiSoundDetail> createState() => _ThaiSoundDetailState();
+}
+
+class _ThaiSoundDetailState extends State<ThaiSoundDetail> {
   Timer? _auto;
   bool _chart = false;
 
   @override
   void initState() {
     super.initState();
-    _auto = Timer(const Duration(seconds: 1), _play); // 1초 뒤 자동 재생
+    if (widget.autoPlay) _auto = Timer(const Duration(seconds: 1), _play); // 1초 뒤 자동 재생
   }
 
   void _play() => TtsService.instance.speak(widget.speak);
@@ -68,19 +98,10 @@ class _SheetState extends State<_Sheet> {
             ? ''
             : (p.say.isEmpty && p.ipaFinal.isNotEmpty ? '[${p.ipa}] · ${tr('받침')} [${p.ipaFinal}]' : '[${p.ipa}]');
     final roman = t != null ? t.ko : p == null ? '' : (p.romanFinal.isNotEmpty && p.romanFinal != p.roman ? '${p.roman} / -${p.romanFinal}' : p.roman);
-    return DraggableScrollableSheet(
-      expand: false,
-      initialChildSize: 0.75,
-      maxChildSize: 0.95,
-      minChildSize: 0.4,
-      builder: (context, scroll) => SafeArea(
-        top: false,
-        child: ListView(
-          controller: scroll,
-          padding: EdgeInsets.fromLTRB(20, 12, 20, 32 + bottomInset(context)),
-          children: [
-            Center(child: Container(width: 36, height: 4, decoration: BoxDecoration(color: AppColors.thong, borderRadius: BorderRadius.circular(2)))),
-            const SizedBox(height: 16),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
             Row(children: [
               Container(
                 width: 88,
@@ -147,9 +168,7 @@ class _SheetState extends State<_Sheet> {
                 _section(tr('📝 참고'), p.note, color),
               ],
             ],
-          ],
-        ),
-      ),
+      ],
     );
   }
 

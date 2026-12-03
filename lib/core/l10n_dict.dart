@@ -4,6 +4,8 @@
 // ignore_for_file: lines_longer_than_80_chars
 
 const Map<String, String> kDictEn = {
+  '색 = 자음 등급(중·고·저) — 성조 규칙이 등급마다 다르다. 띠를 옆으로 밀어 고른다.': 'Color = consonant class (mid/high/low) — tone rules differ by class. Swipe the strip to pick.',
+  '자음 44 · 모음 · 성조 — 띠에서 고르면 소리·입모양': '44 consonants · vowels · tones — pick from the strip',
   '부록': 'Appendix',
   '교육부 기초 단어 · 참고용': 'Ministry basic words · for reference',
   '프로+OPI {0}': 'Pro+OPI {0}',
@@ -971,6 +973,8 @@ const Map<String, String> kDictEn = {
 };
 
 const Map<String, String> kDictJa = {
+  '색 = 자음 등급(중·고·저) — 성조 규칙이 등급마다 다르다. 띠를 옆으로 밀어 고른다.': '色 = 子音の等級(中・高・低) — 声調の規則は等級ごとに違う。帯を横にスワイプして選ぶ。',
+  '자음 44 · 모음 · 성조 — 띠에서 고르면 소리·입모양': '子音44 · 母音 · 声調 — 帯から選ぶと音・口の形',
   '부록': '付録',
   '교육부 기초 단어 · 참고용': '教育省の基礎単語 · 参考用',
   '프로+OPI {0}': 'プロ+OPI {0}',
@@ -1624,6 +1628,8 @@ const Map<String, String> kDictJa = {
 };
 
 const Map<String, String> kDictZh = {
+  '색 = 자음 등급(중·고·저) — 성조 규칙이 등급마다 다르다. 띠를 옆으로 밀어 고른다.': '颜色 = 辅音等级(中·高·低) — 各等级声调规则不同。左右滑动选择。',
+  '자음 44 · 모음 · 성조 — 띠에서 고르면 소리·입모양': '辅音44 · 元音 · 声调 — 从条带选择查看发音',
   '부록': '附录',
   '교육부 기초 단어 · 참고용': '教育部基础词 · 参考用',
   '프로+OPI {0}': '专业版+OPI {0}',

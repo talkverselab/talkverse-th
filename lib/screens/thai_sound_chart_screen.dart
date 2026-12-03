@@ -35,6 +35,8 @@ class _ThaiSoundChartScreenState extends State<ThaiSoundChartScreen> {
   bool _roman = false;
   String _part = 'cons'; // cons | vow | tone
   String _group = 'all';
+  int _sel = 0; // 글자 띠에서 고른 칸
+  bool _touched = false; // 처음 열 때는 소리를 내지 않는다
 
   static const _clsColor = {'mid': AppColors.classMid, 'high': AppColors.classHigh, 'low': AppColors.classLow};
   static const _toneColor = {'mid': AppColors.toneMid, 'low': AppColors.toneLow, 'falling': AppColors.toneFalling, 'high': AppColors.toneHigh, 'rising': AppColors.toneRising};
@@ -76,7 +78,7 @@ class _ThaiSoundChartScreenState extends State<ThaiSoundChartScreen> {
         title: Column(mainAxisSize: MainAxisSize.min, children: [
           Text(tr('문자와 발음'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
           const SizedBox(height: 2),
-          Text(tr('자음 44 · 모음 · 성조 — 탭하면 소리·입모양'), style: const TextStyle(fontSize: 10, letterSpacing: 1)),
+          Text(tr('자음 44 · 모음 · 성조 — 띠에서 고르면 소리·입모양'), style: const TextStyle(fontSize: 10, letterSpacing: 1)),
         ]),
         actions: [
           Padding(
@@ -106,6 +108,7 @@ class _ThaiSoundChartScreenState extends State<ThaiSoundChartScreen> {
                     onSelectionChanged: (s) => setState(() {
                       _part = s.first;
                       _group = 'all';
+                      _sel = 0;
                     }),
                   ),
                   const SizedBox(height: 8),
@@ -115,58 +118,94 @@ class _ThaiSoundChartScreenState extends State<ThaiSoundChartScreen> {
                         label: Text(e.value),
                         visualDensity: VisualDensity.compact,
                         selected: _group == e.key,
-                        onSelected: (_) => setState(() => _group = e.key),
+                        onSelected: (_) => setState(() {
+                          _group = e.key;
+                          _sel = 0;
+                        }),
                       ),
                   ]),
                 ]),
               ),
-              Expanded(
-                child: ListView(
-                  padding: EdgeInsets.fromLTRB(12, 10, 12, 24 + bottomInset(context)),
-                  children: switch (_part) {
-                    'cons' => _consBody(ph),
-                    'vow' => _vowBody(ph),
-                    _ => _toneBody(ph),
-                  },
-                ),
-              ),
+              ..._stripAndDetail(ph),
             ]),
     );
   }
 
-  List<Widget> _consBody(ThaiPhonetics ph) {
-    if (_group == 'sound') {
-      // 같은 소리끼리(초성 IPA) — 짝이 되는 고·저자음을 한눈에
-      final by = <String, List<_Cons>>{};
-      for (final c in _cons) {
-        by.putIfAbsent(ph.consonants[c.char]?.ipa ?? '?', () => []).add(c);
-      }
-      return [
-        for (final e in by.entries) ...[
-          _head('[${e.key}]  ${ph.consonants[e.value.first.char]?.korSim ?? ''}'),
-          _grid([for (final c in e.value) _consTile(c, ph)]),
-        ],
-      ];
-    }
-    final list = _group == 'all' ? _cons : _cons.where((c) => c.cls == _group).toList();
+  /// 글자 띠(사용자 2026-12-03 「글자 띠 화면으로 바꿈」): 위 띠에서 글자를 고르면 아래 설명이 바뀐다.
+  List<Widget> _stripAndDetail(ThaiPhonetics ph) {
+    final items = switch (_part) { 'cons' => _consItems(ph), 'vow' => _vowItems(ph), _ => _toneItems(ph) };
+    if (items.isEmpty) return const [Expanded(child: SizedBox())];
+    final i = _sel.clamp(0, items.length - 1), it = items[i];
+    final hint = switch (_part) {
+      'cons' => tr('색 = 자음 등급(중·고·저) — 성조 규칙이 등급마다 다르다. 띠를 옆으로 밀어 고른다.'),
+      'vow' => tr('– 자리에 자음이 들어간다. 단모음은 짧게, 장모음은 두 배쯤 길게 — 길이로 뜻이 바뀐다.'),
+      _ => tr('같은 「카」도 음높이에 따라 뜻이 다르다. 탭해서 들어 보세요.'),
+    };
     return [
-      _hint(tr('색 = 자음 등급(중·고·저) — 성조 규칙이 등급마다 다르다. 탭하면 1초 뒤 소리가 난다.')),
-      _grid([for (final c in list) _consTile(c, ph)]),
+      SizedBox(
+        height: 76,
+        child: ListView.separated(
+          key: const ValueKey('sound-strip'),
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
+          itemCount: items.length,
+          separatorBuilder: (_, _) => const SizedBox(width: 6),
+          itemBuilder: (_, n) => SizedBox(
+            width: _part == 'tone' ? 92 : 58,
+            child: _Tile(
+              glyph: items[n].glyph,
+              sub: items[n].sub,
+              color: items[n].color,
+              selected: n == i,
+              onTap: () => setState(() {
+                _sel = n;
+                _touched = true;
+              }),
+            ),
+          ),
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(14, 2, 14, 0),
+        child: Text(hint, style: const TextStyle(fontSize: 11.5, color: AppColors.khramLight, height: 1.4)),
+      ),
+      Expanded(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(16, 12, 16, 24 + bottomInset(context)),
+          child: ThaiSoundDetail(
+            key: ValueKey('$_part/${it.glyph}'),
+            glyph: it.glyph,
+            speak: it.speak,
+            color: it.color,
+            sound: it.sound,
+            tone: it.tone,
+            subtitle: it.subtitle,
+            autoPlay: _touched,
+          ),
+        ),
+      ),
     ];
   }
 
-  Widget _consTile(_Cons c, ThaiPhonetics ph) {
-    final p = ph.consonants[c.char];
-    final color = _clsColor[c.cls]!;
-    return _Tile(
-      glyph: c.char,
-      sub: _roman ? (p?.roman ?? '') : c.ko,
-      color: color,
-      onTap: () => showThaiSoundSheet(context, glyph: c.char, speak: c.name, color: color, sound: p, subtitle: c.name),
-    );
+  List<_Item> _consItems(ThaiPhonetics ph) {
+    var list = _group == 'all' || _group == 'sound' ? [..._cons] : _cons.where((c) => c.cls == _group).toList();
+    if (_group == 'sound') {
+      // 같은 소리끼리(초성 IPA) 붙여서 — 짝이 되는 고·저자음이 나란히 온다
+      final order = <String>[];
+      for (final c in _cons) {
+        final k = ph.consonants[c.char]?.ipa ?? '?';
+        if (!order.contains(k)) order.add(k);
+      }
+      int at(_Cons c) => order.indexOf(ph.consonants[c.char]?.ipa ?? '?');
+      list = [for (var k = 0; k < order.length; k++) ...list.where((c) => at(c) == k)];
+    }
+    return [
+      for (final c in list)
+        _Item(c.char, _roman || _group == 'sound' ? (ph.consonants[c.char]?.roman ?? '') : c.ko, _clsColor[c.cls]!, c.name, c.name, sound: ph.consonants[c.char]),
+    ];
   }
 
-  List<Widget> _vowBody(ThaiPhonetics ph) {
+  List<_Item> _vowItems(ThaiPhonetics ph) {
     bool complex(_Vow v) => ph.vowels[v.form]?.pos == null;
     final list = switch (_group) {
       'short' => _vows.where((v) => v.length == 'short' && !complex(v)).toList(),
@@ -175,63 +214,32 @@ class _ThaiSoundChartScreenState extends State<ThaiSoundChartScreen> {
       _ => _vows,
     };
     return [
-      _hint(tr('– 자리에 자음이 들어간다. 단모음은 짧게, 장모음은 두 배쯤 길게 — 길이로 뜻이 바뀐다.')),
-      _grid([
-        for (final v in list)
-          _Tile(
-            glyph: v.form,
-            sub: _roman ? (ph.vowels[v.form]?.roman ?? '') : v.ko,
-            color: complex(v) ? AppColors.badges[6] : (v.length == 'long' ? AppColors.kluayMaiDeep : AppColors.kluayMai),
-            onTap: () => showThaiSoundSheet(context,
-                glyph: v.form, speak: ph.vowels[v.form]?.say ?? v.form.replaceAll('–', 'อ'), color: AppColors.kluayMaiDeep, sound: ph.vowels[v.form],
-                subtitle: v.length == 'long' ? tr('장모음') : tr('단모음')),
-          ),
-      ]),
+      for (final v in list)
+        _Item(v.form, _roman ? (ph.vowels[v.form]?.roman ?? '') : v.ko, complex(v) ? AppColors.badges[6] : (v.length == 'long' ? AppColors.kluayMaiDeep : AppColors.kluayMai),
+            ph.vowels[v.form]?.say ?? v.form.replaceAll('–', 'อ'), v.length == 'long' ? tr('장모음') : tr('단모음'),
+            sound: ph.vowels[v.form]),
     ];
   }
 
-  List<Widget> _toneBody(ThaiPhonetics ph) => [
-        _hint(tr('같은 「카」도 음높이에 따라 뜻이 다르다. 탭해서 들어 보세요.')),
-        _grid([
-          for (final t in ph.tones)
-            _Tile(
-              glyph: t.sample,
-              sub: _roman ? t.ipa : '${t.name} · ${t.gloss}',
-              color: _toneColor[t.id]!,
-              onTap: () => showThaiSoundSheet(context, glyph: t.sample, speak: t.sample, color: _toneColor[t.id]!, tone: t, subtitle: '${t.name} (${t.th}) · ${t.gloss}'),
-            ),
-        ]),
+  List<_Item> _toneItems(ThaiPhonetics ph) => [
+        for (final t in ph.tones) _Item(t.sample, _roman ? t.ipa : '${t.name} · ${t.gloss}', _toneColor[t.id]!, t.sample, '${t.name} (${t.th}) · ${t.gloss}', tone: t),
       ];
+}
 
-  Widget _head(String t) => Padding(
-        padding: const EdgeInsets.fromLTRB(2, 10, 2, 6),
-        child: Text(t, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.khram)),
-      );
-
-  Widget _hint(String t) => Padding(
-        padding: const EdgeInsets.fromLTRB(2, 0, 2, 8),
-        child: Text(t, style: const TextStyle(fontSize: 11.5, color: AppColors.khramLight, height: 1.4)),
-      );
-
-  Widget _grid(List<Widget> tiles) => LayoutBuilder(builder: (context, c) {
-        final cols = (c.maxWidth / 84).floor().clamp(4, 8);
-        return GridView.count(
-          crossAxisCount: cols,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: 6,
-          crossAxisSpacing: 6,
-          childAspectRatio: 0.9,
-          children: tiles,
-        );
-      });
+class _Item {
+  final String glyph, sub, speak, subtitle;
+  final Color color;
+  final ThaiSound? sound;
+  final ThaiTone? tone;
+  const _Item(this.glyph, this.sub, this.color, this.speak, this.subtitle, {this.sound, this.tone});
 }
 
 class _Tile extends StatelessWidget {
   final String glyph, sub;
   final Color color;
+  final bool selected;
   final VoidCallback onTap;
-  const _Tile({required this.glyph, required this.sub, required this.color, required this.onTap});
+  const _Tile({required this.glyph, required this.sub, required this.color, required this.onTap, this.selected = false});
 
   @override
   Widget build(BuildContext context) => InkWell(
@@ -239,14 +247,14 @@ class _Tile extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
         child: Container(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: selected ? color : Colors.white,
             borderRadius: BorderRadius.circular(10),
             border: Border.all(color: color, width: 1.4),
           ),
           padding: const EdgeInsets.all(4),
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Expanded(child: FittedBox(child: Text(glyph, style: TextStyle(fontSize: 30, fontWeight: FontWeight.w700, color: color)))),
-            Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10.5, color: AppColors.khramLight)),
+            Expanded(child: FittedBox(child: Text(glyph, style: TextStyle(fontSize: 30, fontWeight: FontWeight.w700, color: selected ? AppColors.onFill(color) : color)))),
+            Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 10.5, color: selected ? AppColors.onFill(color) : AppColors.khramLight)),
           ]),
         ),
       );
