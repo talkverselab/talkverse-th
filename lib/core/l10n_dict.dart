@@ -4,6 +4,8 @@
 // ignore_for_file: lines_longer_than_80_chars
 
 const Map<String, String> kDictEn = {
+  '부록': 'Appendix',
+  '교육부 기초 단어 · 참고용': 'Ministry basic words · for reference',
   '프로+OPI {0}': 'Pro+OPI {0}',
   '프로+OPI — 이용권 전부 + OPI · OPIc 실전연습': 'Pro+OPI — everything in the pass + OPI · OPIc practice',
   'OPI · OPIc 실전연습은 프로+OPI, 평생 이용권, 종합 패키지에서 열립니다.': 'OPI · OPIc practice opens with Pro+OPI, the lifetime pass, or the all-languages package.',
@@ -969,6 +971,8 @@ const Map<String, String> kDictEn = {
 };
 
 const Map<String, String> kDictJa = {
+  '부록': '付録',
+  '교육부 기초 단어 · 참고용': '教育省の基礎単語 · 参考用',
   '프로+OPI {0}': 'プロ+OPI {0}',
   '프로+OPI — 이용권 전부 + OPI · OPIc 실전연습': 'プロ+OPI — 利用券のすべて + OPI・OPIc 実戦練習',
   'OPI · OPIc 실전연습은 프로+OPI, 평생 이용권, 종합 패키지에서 열립니다.': 'OPI・OPIc 実戦練習は、プロ+OPI・永久利用券・総合パッケージで開きます。',
@@ -1620,6 +1624,8 @@ const Map<String, String> kDictJa = {
 };
 
 const Map<String, String> kDictZh = {
+  '부록': '附录',
+  '교육부 기초 단어 · 참고용': '教育部基础词 · 参考用',
   '프로+OPI {0}': '专业版+OPI {0}',
   '프로+OPI — 이용권 전부 + OPI · OPIc 실전연습': '专业版+OPI — 全部内容 + OPI·OPIc 实战练习',
   'OPI · OPIc 실전연습은 프로+OPI, 평생 이용권, 종합 패키지에서 열립니다.': 'OPI·OPIc 实战练习可通过专业版+OPI、终身通行证或综合套餐解锁。',

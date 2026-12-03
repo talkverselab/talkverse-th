@@ -246,8 +246,9 @@ def main(src):
         if fv:
             r['thF'], r['rdF'] = fv; seen |= {p for w in ca.toks(fv[0]) for p in ca.SPLIT.get(w, [w])}
         rows.append(r)
-    for d in range(0, len(rows), 20):
-        sets.append({'id': f'l0_{d // 20 + 1}', 'title': f'자주 쓰는 문장 {d // 20 + 1}', 'sentences': rows[d:d + 20]})
+    PER = 12   # 한 묶음 = 12문장(사용자 2026-12-03 「12문장으로 다시 나눔」, 그 전 20). 바꾸면 앱의 끝낸 날 기록 키(l0_days_v2)도 올릴 것
+    for d in range(0, len(rows), PER):
+        sets.append({'id': f'l0_{d // PER + 1}', 'title': f'자주 쓰는 문장 {d // PER + 1}', 'sentences': rows[d:d + PER]})
     hit = [w for w in l0 if w in seen]; miss = [w for w in l0 if w not in seen]
     out = {'_meta': 'L0 자주 쓰는 문장 — 검수 전(사용자 지시로 바로 게시). th = 남자판, thF = 여자판(다를 때만). tools/build_l0_th.py',
            'cover': {'l0_words': len(l0), 'seen': len(hit), 'missing': miss}, 'sets': sets}

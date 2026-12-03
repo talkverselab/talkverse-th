@@ -15,6 +15,7 @@ import 'course_screen.dart';
 import 'curriculum_screen.dart';
 import 'custom_script_screen.dart';
 import 'english_manual_screen.dart';
+import 'extra_edu_words_screen.dart';
 import 'episode_screen.dart';
 import 'flashcard_screen.dart';
 import 'grammar_hub_screen.dart';
@@ -502,16 +503,14 @@ class _QuickMenuRow extends StatelessWidget {
 class _MenuGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    // 구역 순서: 기초 → 문법 → 회화 → 단어 → 복습 → 참고(맨 아래) — 사용자 지시 2026-11-07, 모든 언어앱 공통.
+    // 구역 순서: 기초 → 문법 → 회화 → 단어 → 복습 → 부록(맨 아래, 옛 「참고」) — 사용자 지시 2026-11-07, 모든 언어앱 공통.
     final sections = <(String, List<_MenuItem>)>[
       (tr('기초'), [
-        _MenuItem(label: tr('L0 자주 쓰는 문장'), sub: tr('하루 20문장 · 복습 · 달성률'), emblem: 'พูด', color: AppColors.badges[6], builder: (_) => const L0CourseScreen()),
+        _MenuItem(label: tr('L0 자주 쓰는 문장'), sub: tr('하루 12문장 · 새 단어 · 플래시카드'), emblem: 'พูด', color: AppColors.badges[6], builder: (_) => const L0CourseScreen()),
         _MenuItem(label: tr('문자와 발음'), sub: tr('자음·모음·성조 · 입모양·IPA'), emblem: 'เสียง', color: AppColors.badges[0], builder: (_) => const ThaiSoundChartScreen()),
         _MenuItem(label: tr('문자 44'), sub: tr('자음 · 3분류 · 모음'), emblem: 'ก', color: AppColors.badges[2], builder: (_) => const AlphabetScreen()),
         _MenuItem(label: tr('성조 5'), sub: 'วรรณยุกต์', emblem: 'เสียง', color: AppColors.badges[3], builder: (_) => const TonesScreen()),
         _MenuItem(label: tr('성조연습'), sub: tr('성조 조합 25 · 낱말 → 문장'), emblem: 'ฝึก', color: AppColors.badges[4], builder: (_) => const ToneDrillHubScreen()),
-        _MenuItem(label: tr('문자 퀴즈'), sub: tr('4지선다'), emblem: '?', color: AppColors.badges[9], builder: (_) => const ScriptQuizScreen()),
-        _MenuItem(label: tr('키보드연습'), sub: 'Kedmanee', emblem: 'พิมพ์', color: AppColors.badges[10], builder: (_) => const KeyboardPracticeScreen()),
       ]),
       (tr('문법'), [
         _MenuItem(label: tr('문법'), sub: tr('초급 코스 16과 · เป็น · ได้ · ขึ้น/ลง'), emblem: 'ได้', color: AppColors.badges[4], builder: (_) => const GrammarHubScreen()),
@@ -532,9 +531,13 @@ class _MenuGrid extends StatelessWidget {
       (tr('복습'), [
         _MenuItem(label: tr('복습'), sub: 'Flashcard', emblem: 'ทวน', color: AppColors.badges[11], builder: (_) => const FlashcardScreen()),
       ]),
-      (tr('참고'), [
+      // 부록 — 정규과정 밖의 자료 모음(사용자 2026-12-03: 추가 교육 단어·루트·영어 유래·키보드연습·문자 퀴즈를 한곳에)
+      (tr('부록'), [
+        _MenuItem(label: tr('추가 교육 단어'), sub: tr('교육부 기초 단어 · 참고용'), emblem: 'เสริม', color: AppColors.badges[5], builder: (_) => const ExtraEduWordsScreen()),
         _MenuItem(label: tr('루트 단어'), sub: 'น้ำ → น้ำแข็ง', emblem: 'ราก', color: AppColors.badges[8], builder: (_) => const ThaiRootsScreen()),
         _MenuItem(label: tr('영어 유래 단어'), sub: tr('음차 규칙 8줄기 · 200'), emblem: 'ทับ', color: AppColors.badges[7], builder: (_) => const LoanwordScreen()),
+        _MenuItem(label: tr('문자 퀴즈'), sub: tr('4지선다'), emblem: '?', color: AppColors.badges[9], builder: (_) => const ScriptQuizScreen()),
+        _MenuItem(label: tr('키보드연습'), sub: 'Kedmanee', emblem: 'พิมพ์', color: AppColors.badges[10], builder: (_) => const KeyboardPracticeScreen()),
         _MenuItem(label: 'Manual for English', sub: tr('RTGS vs ours · 장음 밑줄'), emblem: 'ABC', color: AppColors.badges[6], builder: (_) => const EnglishManualScreen()),
       ]),
     ];

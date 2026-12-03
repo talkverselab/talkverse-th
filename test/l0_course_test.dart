@@ -7,11 +7,11 @@ import 'package:thai_universe/screens/l0_course_screen.dart';
 void main() {
   final j = json.decode(File('assets/data/sentences/th_l0_sentences.json').readAsStringSync()) as Map<String, dynamic>;
 
-  test('L0 문장 — 하루 20문장, 번호는 1부터 이어짐, 여자판은 말끝·1인칭만 바뀜', () {
+  test('L0 문장 — 하루 12문장, 번호는 1부터 이어짐, 여자판은 말끝·1인칭만 바뀜', () {
     final m = L0Data.parse(j, female: false), f = L0Data.parse(j, female: true);
     final all = [for (final d in m) ...d];
     expect(all.length, greaterThanOrEqualTo(200));
-    expect(m.take(m.length - 1).every((d) => d.length == 20), isTrue);
+    expect(m.take(m.length - 1).every((d) => d.length == 12), isTrue);
     expect([for (final s in all) s.n], [for (var i = 1; i <= all.length; i++) i]);
     expect(all.every((s) => s.th.isNotEmpty && s.rd.isNotEmpty && s.ko.isNotEmpty), isTrue);
     expect(m[0][0].th, 'ครับ');

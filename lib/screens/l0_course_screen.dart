@@ -20,7 +20,7 @@ import '../services/usage.dart';
 import '../widgets/episode_grammar_intro.dart';
 import '../widgets/episode_word_intro.dart';
 
-/// L0 자주 쓰는 문장 — 태국 사람이 정말 많이 쓰는 문장을 하루 20개씩(사용자 지시 2026-12-02, 모든 언어앱 공통).
+/// L0 자주 쓰는 문장 — 태국 사람이 정말 많이 쓰는 문장을 하루 12개씩(사용자 지시 2026-12-02, 12문장 묶음은 12-03, 모든 언어앱 공통).
 /// 2일차부터는 앞 날 문장을 먼저 복습해야 그날 문장이 열린다. 점수는 없고 달성률(아는 문장 / 전체)과 칭찬만 보인다.
 /// 자료 = assets/data/sentences/th_l0_sentences.json(`tools/build_l0_th.py`). 음성 = 회화 음성과 같은 자리(편 'l0', 턴 = 문장 번호), 없으면 기기 TTS.
 class L0Item {
@@ -66,7 +66,7 @@ class L0Data {
 
 /// 진도: 아는 문장(id) · 끝낸 날 · 복습을 마친 날.
 class L0Progress {
-  static const _kKnown = 'l0_known_v1', _kDays = 'l0_days_v1', _kReviewed = 'l0_reviewed_v1';
+  static const _kKnown = 'l0_known_v1', _kDays = 'l0_days_v2', _kReviewed = 'l0_reviewed_v2'; // v2 = 12문장 묶음(2026-12-03, 그 전 20문장 묶음 기록은 버림 — 아는 문장은 그대로)
   final Set<String> known;
   final Set<int> days, reviewed;
   L0Progress(this.known, this.days, this.reviewed);
@@ -101,7 +101,7 @@ class L0Progress {
               ? '절반 가까이 왔어요. 잘하고 있어요.'
               : pct >= 10
                   ? '좋은 출발이에요. 계속 가요.'
-                  : '하루 20문장, 오늘부터 시작해요.';
+                  : '하루 12문장, 오늘부터 시작해요.';
 }
 
 Future<void> l0Speak(L0Item s) async {
@@ -174,7 +174,7 @@ class _L0CourseScreenState extends State<L0CourseScreen> {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.thong)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(tr('태국 사람이 정말 많이 쓰는 문장을 하루 20개씩 익혀요. 2일차부터는 앞 날 문장을 먼저 복습해요.'),
+        Text(tr('태국 사람이 정말 많이 쓰는 문장을 하루 12개씩 익혀요. 새 단어 → 문법 한 장 → 문장 → 플래시카드 차례예요. 2일차부터는 앞 날 문장을 먼저 복습해요.'),
             style: const TextStyle(fontSize: 13, color: AppColors.khramLight, height: 1.5)),
         const SizedBox(height: 12),
         Row(children: [
@@ -316,12 +316,15 @@ class _L0DayScreenState extends State<L0DayScreen> {
         child: FilledButton(
           key: const ValueKey('l0-day-done'),
           onPressed: () async {
+            // 문장 다음은 플래시카드 — 뜻을 보고 떠올려 본 뒤 끝낸다(중간에 나오면 끝낸 것으로 치지 않는다)
+            final ok = await openFull<bool>(context, (_) => L0ReviewScreen(items: widget.items, progress: p, day: widget.day, daily: true));
+            if (ok != true) return;
             p.days.add(widget.day);
             await p.save();
             Achieve.touch();
             if (context.mounted) Navigator.of(context).pop();
           },
-          child: Text(tr('오늘 문장 끝')),
+          child: Text(tr('플래시카드로')),
         ),
       ),
     );
@@ -333,7 +336,9 @@ class L0ReviewScreen extends StatefulWidget {
   final List<L0Item> items;
   final L0Progress progress;
   final int day;
-  const L0ReviewScreen({super.key, required this.items, required this.progress, required this.day});
+  /// 그날 문장의 플래시카드로 쓸 때(누적 복습이 아님) — 제목·끝 버튼이 다르고 복습 기록을 남기지 않는다.
+  final bool daily;
+  const L0ReviewScreen({super.key, required this.items, required this.progress, required this.day, this.daily = false});
 
   @override
   State<L0ReviewScreen> createState() => _L0ReviewScreenState();
@@ -350,7 +355,7 @@ class _L0ReviewScreenState extends State<L0ReviewScreen> {
       _i++;
       _shown = false;
     });
-    if (_i >= widget.items.length) p.reviewed.add(widget.day);
+    if (_i >= widget.items.length && !widget.daily) p.reviewed.add(widget.day);
     p.save();
   }
 
@@ -359,7 +364,7 @@ class _L0ReviewScreenState extends State<L0ReviewScreen> {
     final n = widget.items.length, end = _i >= n;
     return Scaffold(
       backgroundColor: AppColors.cream,
-      appBar: AppBar(title: Text(end ? tr('복습 끝') : '${tr('복습')} ${_i + 1}/$n'), actions: const [KoReadingToggleAction()]),
+      appBar: AppBar(title: Text(end ? tr(widget.daily ? '플래시카드 끝' : '복습 끝') : '${tr(widget.daily ? '플래시카드' : '복습')} ${_i + 1}/$n'), actions: const [KoReadingToggleAction()]),
       body: Padding(
         padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + bottomInset(context)),
         child: end ? _result() : _card(widget.items[_i]),
@@ -377,7 +382,7 @@ class _L0ReviewScreenState extends State<L0ReviewScreen> {
       const SizedBox(height: 14),
       Text(tr(L0Progress.cheer(pct)), textAlign: TextAlign.center, style: const TextStyle(fontSize: 15, color: AppColors.thongDeep, fontWeight: FontWeight.w600)),
       const SizedBox(height: 28),
-      FilledButton(key: const ValueKey('l0-review-next'), onPressed: () => Navigator.of(context).pop(true), child: Text(tr('오늘 문장 보기'))),
+      FilledButton(key: const ValueKey('l0-review-next'), onPressed: () => Navigator.of(context).pop(true), child: Text(tr(widget.daily ? '오늘 문장 끝' : '오늘 문장 보기'))),
     ]);
   }
 

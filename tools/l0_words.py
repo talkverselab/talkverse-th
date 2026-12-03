@@ -18,6 +18,9 @@ V = {}
 for e in json.load(open(ROOT / 'assets/data/vocab/th_vocab.json', encoding='utf-8'))['entries']:
     V.setdefault(e['th'], e)
 d = json.load(open(P, encoding='utf-8'))
+PER = 12   # build_l0_th.py 와 같은 값 — 옛 20문장 묶음 자료면 여기서 다시 나눈다
+rows = [s for st in d['sets'] for s in st['sentences']]
+d['sets'] = [{'id': f'l0_{i // PER + 1}', 'title': f'자주 쓰는 문장 {i // PER + 1}', 'sentences': rows[i:i + PER]} for i in range(0, len(rows), PER)]
 BAD = {'แล้', 'วจะ', 'ไห', 'นคะ', 'บอ'}   # 낱말 가르기가 틀린 조각(눈으로 보고 뺌)
 RD = {'ครับ': '크랍', 'ค่ะ': '카', 'คะ': '카', 'อะไร': '아라이', 'นี่': '니', 'ที่': '티', 'ผม': '폼', 'เขา': '카오', 'แก': '깨', 'มัน': '만'}   # 뜻풀이 표에 독음이 빈 것
 seen, n = set(), 0
