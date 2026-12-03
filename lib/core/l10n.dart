@@ -30,6 +30,22 @@ String _find(String ko) {
   return UiLang.lookup(ko) ?? _seedFor(UiLang.code)?[ko] ?? kDictEn[ko] ?? ko;
 }
 
+final _hangul = RegExp('[가-힣]');
+final _readingOnly = RegExp(r'''^[가-힣ㄱ-ㅎㅏ-ㅣ\s\d.,!?~…"'“”‘’()\-·/:]+$''');
+
+/// 화면에 그릴 글([Text] 가 부른다, core/tr_text.dart) — 화면 문구 → 학습 자료 뜻풀이 묶음 차례로 옮긴다.
+/// 번역 언어에서 한글만으로 된 글(한글 독음처럼 번역이 없는 것)은 그리지 않는다.
+/// 뜻풀이 묶음을 받기 전에는 숨기지 않는다(빈 화면이 되지 않게).
+String showText(String s) {
+  if (UiLang.isKo || s.isEmpty || !_hangul.hasMatch(s)) return s;
+  final a = _find(s);
+  if (a != s) return a;
+  final c = UiLang.content(s);
+  if (c != null) return c;
+  if (UiLang.hasContent && _readingOnly.hasMatch(s)) return '';
+  return s;
+}
+
 /// UI 문구 — 고른 언어의 번역 묶음 → 옛 사전 → 없으면 한국어 그대로.
 String tr(String ko) => _find(ko);
 

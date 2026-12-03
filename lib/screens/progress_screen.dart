@@ -1,6 +1,7 @@
 import '../widgets/achievement_section.dart';
 import 'episode_screen.dart' show EpisodeCatalog;
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+import '../core/tr_text.dart';
 
 import '../core/theme.dart';
 import '../main.dart';

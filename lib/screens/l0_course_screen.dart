@@ -1,7 +1,8 @@
 import 'speaking_practice_screen.dart';
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+import '../core/tr_text.dart';
 
 import '../core/embed_env.dart';
 import '../core/l10n.dart';

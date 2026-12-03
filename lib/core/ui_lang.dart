@@ -1,6 +1,9 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
+import 'package:path_provider/path_provider.dart';
 
 import '../services/script_sync.dart';
 import 'prefs.dart';
@@ -92,6 +95,110 @@ class UiLang {
     try {
       _s = parse(await ScriptSync.instance.load('i18n/$code.json'));
     } catch (_) {/* 묶음이 없으면 한국어 그대로 */}
+    await _loadContent(fetch: true);
+  }
+
+  // ── 학습 자료 뜻풀이(회화 뜻·낱말 뜻·문법 설명) ─────────────────────────────
+  // 언어마다 크므로(수만 문장) 앱에 넣지 않고 고른 언어 것만 서버 자리
+  // `script/th/i18n_content/<코드>.json` ({"s": {한국어: 번역}, "t": [[틀, 번역 틀]]})에서 받는다.
+  // 고른 언어 것이 아직 없으면 영어 뜻풀이를 쓴다. 묶음 만들기 = tools/i18n/pack_content.py.
+  static Map<String, String> _c = const {};
+  static List<(RegExp, String)> _t = const [];
+  static final Map<String, String?> _memo = {};
+  static bool _content = false;
+
+  /// 뜻풀이 묶음을 하나라도 받았는가 — 받은 뒤에만 번역 언어에서 한글 독음을 숨긴다.
+  static bool get hasContent => _content;
+
+  static Future<File> _contentFile(String c) async =>
+      File('${(await getApplicationSupportDirectory()).path}/th_i18n_content_$c.json');
+
+  static Future<void> _loadContent({required bool fetch}) async {
+    final c = <String, String>{};
+    final t = <(RegExp, String)>[];
+    var got = false;
+    final want = code;
+    if (want != 'ko') {
+      for (final lc in {'en', want}) {
+        try {
+          final f = await _contentFile(lc);
+          if (!f.existsSync()) continue;
+          final (cs, ts) = parseContent(await f.readAsString());
+          c.addAll(cs);
+          t.insertAll(0, ts);
+          got = true;
+        } catch (_) {/* 없거나 깨졌으면 건너뜀 */}
+      }
+    }
+    if (want != code) return; // 읽는 사이 언어가 바뀜
+    _c = c;
+    _t = t;
+    _content = got;
+    _memo.clear();
+    if (fetch && want != 'ko') {
+      if (want != 'en') _fetchContent('en').ignore();
+      _fetchContent(want).ignore();
+    }
+  }
+
+  /// 뜻풀이 묶음 읽기 — (문장 표, 이름 틀). 틀 「{0}아, 안녕」 은 ^(.+?)아, 안녕$ 로 바꿔 둔다.
+  static (Map<String, String>, List<(RegExp, String)>) parseContent(String text) {
+    final j = json.decode(text) as Map<String, dynamic>;
+    final t = <(RegExp, String)>[];
+    for (final e in (j['t'] as List? ?? const [])) {
+      final ko = e[0] as String, tr = e[1] as String;
+      if (tr.isEmpty) continue;
+      final parts = ko.split(RegExp(r'\{\d+\}'));
+      final order = RegExp(r'\{(\d+)\}').allMatches(ko).map((m) => m[1]!).toList();
+      var out = tr;
+      for (var i = 0; i < order.length; i++) {
+        out = out.replaceAll('{${order[i]}}', '\u0001$i\u0002');
+      }
+      t.add((RegExp('^${parts.map(RegExp.escape).join('(.+?)')}\$', dotAll: true), out));
+    }
+    return (parse(text), t);
+  }
+
+  static Future<void> _fetchContent(String c) async {
+    try {
+      final p = await Prefs.getInstance();
+      final tagKey = 'th_i18n_content_etag_$c';
+      final f = await _contentFile(c);
+      final tag0 = p.getString(tagKey);
+      final r = await http.get(
+        Uri.parse('https://auth.talkverse.uk/art/script/th/i18n_content/$c.json'),
+        headers: {if (f.existsSync() && tag0 != null) 'If-None-Match': tag0},
+      ).timeout(const Duration(seconds: 40));
+      if (r.statusCode != 200) return;
+      json.decode(utf8.decode(r.bodyBytes)); // 깨진 것은 쓰지 않는다
+      await f.writeAsBytes(r.bodyBytes, flush: true);
+      final tag = r.headers['etag'];
+      if (tag != null) await p.setString(tagKey, tag);
+      if (c == code || (c == 'en' && code != 'ko')) await _loadContent(fetch: false);
+    } catch (_) {/* 없거나 끊기면 다음에 */}
+  }
+
+  /// 뜻풀이 묶음에서 찾는다(문장 그대로 → 앞뒤 공백 뺀 것 → 이름 틀). 없으면 null.
+  static String? content(String ko) {
+    if (_c.isEmpty && _t.isEmpty) return null;
+    final hit = _c[ko];
+    if (hit != null) return hit;
+    if (_memo.containsKey(ko)) return _memo[ko];
+    String? out;
+    final trimmed = ko.trim();
+    final h2 = trimmed.length != ko.length ? _c[trimmed] : null;
+    if (h2 != null) {
+      out = ko.replaceFirst(trimmed, h2);
+    } else {
+      for (final (re, tpl) in _t) {
+        final mm = re.firstMatch(ko);
+        if (mm == null) continue;
+        out = tpl.replaceAllMapped(RegExp('\u0001(\\d+)\u0002'), (x) => mm.group(int.parse(x[1]!) + 1) ?? '');
+        break;
+      }
+    }
+    if (_memo.length > 4000) _memo.clear();
+    return _memo[ko] = out;
   }
 
   /// 번역 묶음 읽기 — 빈 값은 버린다.
@@ -108,8 +215,19 @@ class UiLang {
 
   /// 시험용 — 묶음을 직접 넣는다.
   @visibleForTesting
-  static void debugSet(String c, Map<String, String> table) {
+  static void debugSet(String c, Map<String, String> table, {String? content}) {
     code = c;
     _s = table;
+    _memo.clear();
+    if (content == null) {
+      _c = const {};
+      _t = const [];
+      _content = false;
+    } else {
+      final (cs, ts) = parseContent(content);
+      _c = cs;
+      _t = ts;
+      _content = true;
+    }
   }
 }
