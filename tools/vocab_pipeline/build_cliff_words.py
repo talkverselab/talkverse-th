@@ -14,17 +14,23 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 import rd_th  # noqa: E402
 
-CLIFFS = [(109, 'R1'), (149, 'R2'), (295, 'R3'), (642, 'R4'), (2000, 'R5')]
+import cliff_analysis as ca  # noqa: E402
+
+# 2026-12-03 사용자 「새 경계로 바꿈」: 12-02 확정 방식의 끝 순위(L0 106 · L1 419 · L2 661 · L3 1139 · L4 1423)를 그대로 쓴다.
+# 순위 = cliff_analysis 의 낱말 순서(회화와 같은 낱말 쪼개기). 내부 키 R1~R5 = L0~L4, L4 밖은 학습 범위 밖(회화에 나오면 conv).
 NAMES = {'ฟ้า', 'ต้น', 'สุภา', 'วดี', 'ภรณ์'}
 VP = ROOT / 'tools/vocab_pipeline'
 
 
-def region(rank):
-    return next(g for end, g in CLIFFS if rank <= end)
+def region(rank, cliffs):
+    return next(g for end, g in cliffs if rank <= end)
 
 
 def main():
-    rows = list(csv.DictReader(open(ROOT / 'corpus/analysis_th_tiers.csv', encoding='utf-8-sig')))[:2000]
+    A = ca.main(str(ROOT / 'corpus/analysis_th_tiers.csv'), None)
+    E = A['ends']   # [55% 자리, L0, L1, L2, L3, L4]
+    cliffs = list(zip(E[1:], ['R1', 'R2', 'R3', 'R4', 'R5']))
+    rows = [{'word': w, 'rank': i + 1} for i, w in enumerate(A['words'][:E[5]]) if w not in A['drop']]
     gloss = json.load(open(VP / 'cliff_meanings.json', encoding='utf-8'))
     M = {}
     for f in sorted(glob.glob(str(VP / '*meanings*.json')) + glob.glob(str(VP / 'obec/meanings*.json'))):
@@ -47,7 +53,7 @@ def main():
         m = M.get(w) or {'ko': gloss.get(w, {}).get('ko', ''), 'rd': ''}
         if not m['ko']:
             continue
-        words.append({'r': r, 'w': w, 'rd': m['rd'] or rd_th.rd(w), 'ko': m['ko'].replace('❓', ''), 'g': region(r)})
+        words.append({'r': r, 'w': w, 'rd': m['rd'] or rd_th.rd(w), 'ko': m['ko'].replace('❓', ''), 'g': region(r, cliffs)})
     top = {x['word'] for x in rows}
     cnt = collections.Counter()
     for f in glob.glob(str(ROOT / 'assets/data/dialogues/R*/*/*.json')):
@@ -57,7 +63,7 @@ def main():
                     cnt[lem[1]] += 1
     conv = [{'w': w, 'rd': vocab[w]['rd'] or rd_th.rd(w), 'ko': vocab[w]['ko'], 'n': c} for w, c in cnt.most_common()]
     out = ROOT / 'assets/data/wordsets/th_cliff_words.json'
-    json.dump({'_meta': '절벽 단어 화면용 · tools/vocab_pipeline/build_cliff_words.py', 'words': words, 'conv': conv},
+    json.dump({'_meta': '절벽 단어 화면용 · tools/vocab_pipeline/build_cliff_words.py', 'ends': E[1:], 'words': words, 'conv': conv},
               open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print(len(words), collections.Counter(w['g'] for w in words), 'conv', len(conv), out.stat().st_size)
 

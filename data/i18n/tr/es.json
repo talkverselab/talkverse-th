@@ -947,6 +947,15 @@
 "🔚 받침으로 올 때": "🔚 Cuando va como final",
 "🔥 {0}일 연속": "🔥 Racha de {0} días",
 "🔥 {0}일 연속 · 공부한 날 {1}일": "🔥 Racha de {0} días · {1} días de estudio",
-"🗣 이렇게 낸다": "🗣 Así se dice"
+"🗣 이렇게 낸다": "🗣 Así se dice",
+"태국 드라마 대사에서 자주 나오는 말은 아주 적습니다. 처음 {0}개 단어가 대사의 {1}%를 차지하고, {2}개면 {3}%입니다. 그 뒤로는 단어를 아무리 더 외워도 들리는 비율이 조금씩만 늘어납니다. 이 꺾이는 지점을 「절벽」이라 부르고, 앱의 단어와 회화를 이 구간으로 나눕니다.": "En los diálogos de series tailandesas, muy pocas palabras hacen casi todo el trabajo. Las primeras {0} palabras cubren el {1}% y {2} palabras cubren el {3}%. Después, cada palabra nueva aporta muy poco. A esos puntos de quiebre los llamamos «acantilados» y con ellos dividimos las palabras y los diálogos de la app.",
+"구간 — 빈도순으로 누적해 60%에 닿는 순위가 L0 의 끝. 남은 것의 55%까지가 L1, 그 뒤 남은 것의 30%·60%까지가 L2·L3, 70%까지가 L4 입니다. L4 밖은 학습 범위 밖입니다. 끊는 법은 Talkverse 전 언어 공통입니다.": "Zonas — L0 termina en el puesto donde la frecuencia acumulada llega al 60%. L1 llega al 55% de lo que queda; L2 y L3, al 30% y 60% de lo que queda después; L4, al 70%. Más allá de L4 queda fuera del rango de estudio. La regla es la misma en todos los idiomas de Talkverse.",
+"띄어쓰기가 없는 태국어를 낱말로 나눠 셉니다. L4 는 {0}위에서 끊습니다(누적 {1}%).": "El tailandés no usa espacios, así que lo separamos en palabras antes de contar. L4 termina en el puesto {0} (acumulado {1}%).",
+"L4 밖": "Más allá de L4",
+"절벽구간 L0~L4 + 표준 단어 · {0}단어": "Zonas L0–L4 + palabras estándar · {0} palabras",
+"절벽구간 L0~L4 + 표준 단어 · 최대 {0}단어": "Zonas L0–L4 + palabras estándar · hasta {0} palabras",
+"회화 빈도 절벽구간 L0 → L4 → 교육부 표준 단어 순서로.": "En orden: zonas L0 → L4 por frecuencia en diálogos y luego palabras estándar del ministerio.",
+"L0~L4 · 20어 단원": "L0–L4 · unidades de 20 palabras",
+"절벽 단어 — L0→L4 순서로 20어씩 한 단원. 「회화 단어 포함」을 누르면 이 앱의 회화에 나오는 단어가 「회화」 구간으로 뒤에 붙습니다.": "Palabras de acantilado — unidades de 20 palabras de L0 a L4. «Añadir palabras de diálogo» agrega, como zona «Diálogo», las palabras que aparecen en los diálogos de esta app."
 }
 }

@@ -32,7 +32,7 @@ class EpisodeWordIntro extends StatefulWidget {
   static const _soundKey = 'word_intro_sound';
 
   /// L0 = 내부 구간 R1·R2(화면 이름 L0).
-  static bool isL0(int? rank) => rank != null && const {'R1', 'R2'}.contains(CliffService.regionOfRank(rank));
+  static bool isL0(int? rank) => rank != null && CliffService.regionOfRank(rank) == 'R1';
 
   /// 이 편의 새 낱말(나오는 차례, 겹침 없이). [cumulative] 면 L0 낱말도 넣는다.
   static Future<List<IntroWord>> wordsOf(Dialogue d, {bool cumulative = false}) async {

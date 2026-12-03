@@ -947,6 +947,15 @@
 "🔚 받침으로 올 때": "🔚 Saat menjadi penutup",
 "🔥 {0}일 연속": "🔥 {0} hari berturut-turut",
 "🔥 {0}일 연속 · 공부한 날 {1}일": "🔥 {0} hari berturut-turut · {1} hari belajar",
-"🗣 이렇게 낸다": "🗣 Cara mengucapkannya"
+"🗣 이렇게 낸다": "🗣 Cara mengucapkannya",
+"태국 드라마 대사에서 자주 나오는 말은 아주 적습니다. 처음 {0}개 단어가 대사의 {1}%를 차지하고, {2}개면 {3}%입니다. 그 뒤로는 단어를 아무리 더 외워도 들리는 비율이 조금씩만 늘어납니다. 이 꺾이는 지점을 「절벽」이라 부르고, 앱의 단어와 회화를 이 구간으로 나눕니다.": "Dalam dialog drama Thailand, hanya sedikit kata yang sering muncul. {0} kata pertama mencakup {1}% dialog, dan {2} kata mencakup {3}%. Setelah itu, menambah kata hanya menambah sedikit pemahaman. Titik belok ini kami sebut \"tebing\", dan kata serta percakapan di aplikasi dibagi menurut zona ini.",
+"구간 — 빈도순으로 누적해 60%에 닿는 순위가 L0 의 끝. 남은 것의 55%까지가 L1, 그 뒤 남은 것의 30%·60%까지가 L2·L3, 70%까지가 L4 입니다. L4 밖은 학습 범위 밖입니다. 끊는 법은 Talkverse 전 언어 공통입니다.": "Zona — L0 berakhir di peringkat saat frekuensi kumulatif mencapai 60%. L1 sampai 55% dari sisanya; L2 dan L3 sampai 30% dan 60% dari sisa berikutnya; L4 sampai 70%. Di luar L4 berada di luar cakupan belajar. Aturan ini sama untuk semua bahasa Talkverse.",
+"띄어쓰기가 없는 태국어를 낱말로 나눠 셉니다. L4 는 {0}위에서 끊습니다(누적 {1}%).": "Bahasa Thailand tidak memakai spasi, jadi kami memecahnya menjadi kata sebelum menghitung. L4 berakhir di peringkat {0} (kumulatif {1}%).",
+"L4 밖": "Di luar L4",
+"절벽구간 L0~L4 + 표준 단어 · {0}단어": "Zona tebing L0–L4 + kata standar · {0} kata",
+"절벽구간 L0~L4 + 표준 단어 · 최대 {0}단어": "Zona tebing L0–L4 + kata standar · hingga {0} kata",
+"회화 빈도 절벽구간 L0 → L4 → 교육부 표준 단어 순서로.": "Urutannya: zona tebing L0 → L4 menurut frekuensi percakapan, lalu kata standar kementerian.",
+"L0~L4 · 20어 단원": "L0–L4 · unit 20 kata",
+"절벽 단어 — L0→L4 순서로 20어씩 한 단원. 「회화 단어 포함」을 누르면 이 앱의 회화에 나오는 단어가 「회화」 구간으로 뒤에 붙습니다.": "Kata cliff — unit 20 kata dari L0 sampai L4. Dengan menekan “Tambah kata dialog”, kata dari dialog aplikasi ini ditambahkan di belakang sebagai zona “Dialog”."
 }
 }

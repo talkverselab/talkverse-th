@@ -27,8 +27,8 @@ void main() {
     expect([for (final h in hits) '${h.point.words.first}:${h.count}:${h.turn.num}'], ['ครับ:2:2', 'ผม:1:1']);
   });
 
-  test('L0 낱말은 새 단어에서 빠진다(내부 구간 R1·R2)', () {
-    expect([EpisodeWordIntro.isL0(1), EpisodeWordIntro.isL0(149), EpisodeWordIntro.isL0(150), EpisodeWordIntro.isL0(null)], [true, true, false, false]);
+  test('L0 낱말은 새 단어에서 빠진다(내부 구간 R1 = 106위까지)', () {
+    expect([EpisodeWordIntro.isL0(1), EpisodeWordIntro.isL0(106), EpisodeWordIntro.isL0(107), EpisodeWordIntro.isL0(null)], [true, true, false, false]);
   });
 
   test('편 잠금 — 무료 표시가 없고 이용권도 없으면 닫힘', () {

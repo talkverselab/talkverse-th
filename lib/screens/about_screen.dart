@@ -29,7 +29,7 @@ class AboutScreen extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.fromLTRB(16, 12, 16, 24 + bottomInset(context)),
         children: [
-          _Lead(text: tr('태국 드라마 대사에서 자주 나오는 말은 아주 적습니다. 처음 109개 단어가 대사의 55%를 차지하고, 642개면 80%입니다. 그 뒤로는 단어를 아무리 더 외워도 들리는 비율이 조금씩만 늘어납니다. 이 꺾이는 지점을 「절벽」이라 부르고, 앱의 단어와 회화를 이 구간으로 나눕니다.')),
+          _Lead(text: trf('태국 드라마 대사에서 자주 나오는 말은 아주 적습니다. 처음 {0}개 단어가 대사의 {1}%를 차지하고, {2}개면 {3}%입니다. 그 뒤로는 단어를 아무리 더 외워도 들리는 비율이 조금씩만 늘어납니다. 이 꺾이는 지점을 「절벽」이라 부르고, 앱의 단어와 회화를 이 구간으로 나눕니다.', [kWordCliffs[0], 60, kWordCliffs[1], 82])),
           const SizedBox(height: 18),
           _H(tr('1. 단어 기준')),
           const _CliffTable(),
@@ -37,10 +37,10 @@ class AboutScreen extends StatelessWidget {
           _H(tr('2. 산출 방식')),
           _Para(tr('말뭉치 — 태국에서 제작한 드라마의 대사 50편(26만 토큰). 소리 설명·기호·숫자는 뺐습니다.')),
           _Para(tr('빈도 — 각 단어의 등장 횟수 ÷ 전체 등장 횟수. 가중치 없음.')),
-          _Para(tr('구간 — 빈도순으로 누적해 55%·60%·70%·80%에 닿는 순위가 L0(55%·60% 두 칸)·L1·L2 의 끝. 80% 밖은 L3. 이 네 비율은 Talkverse 19개 언어 공통 기준입니다.')),
+          _Para(tr('구간 — 빈도순으로 누적해 60%에 닿는 순위가 L0 의 끝. 남은 것의 55%까지가 L1, 그 뒤 남은 것의 30%·60%까지가 L2·L3, 70%까지가 L4 입니다. L4 밖은 학습 범위 밖입니다. 끊는 법은 Talkverse 전 언어 공통입니다.')),
           const SizedBox(height: 18),
           _H(tr('3. 앱에서 쓰는 곳')),
-          _Para(tr('절벽 단어 — L0→L3 순서로 20어씩 한 단원. 「회화 단어 포함」을 누르면 이 앱의 회화에 나오는 단어가 「회화」 구간으로 뒤에 붙습니다.')),
+          _Para(tr('절벽 단어 — L0→L4 순서로 20어씩 한 단원. 「회화 단어 포함」을 누르면 이 앱의 회화에 나오는 단어가 「회화」 구간으로 뒤에 붙습니다.')),
           _Para(tr('회화 — 레벨을 이 구간에 맞췄습니다. 낮은 레벨일수록 앞 구간의 단어로 말합니다.')),
           const SizedBox(height: 24),
           const SilkDivider(),
@@ -89,7 +89,7 @@ class _Para extends StatelessWidget {
 class _CliffTable extends StatelessWidget {
   const _CliffTable();
 
-  static const _pct = [55, 60, 70, 80];
+  static const _pct = kWordCliffPct;
 
   @override
   Widget build(BuildContext context) {
@@ -147,7 +147,7 @@ class _CliffTable extends StatelessWidget {
             ),
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 6, 12, 12),
-            child: Text(tr('띄어쓰기가 없는 태국어를 낱말로 나눠 셉니다. L3 은 2,000위에서 끊습니다(누적 91.6%).'),
+            child: Text(trf('띄어쓰기가 없는 태국어를 낱말로 나눠 셉니다. L4 는 {0}위에서 끊습니다(누적 {1}%).', [kWordCap, kWordCapPct]),
                 style: const TextStyle(color: AppColors.khramLight, fontSize: 11, height: 1.5)),
           ),
         ],

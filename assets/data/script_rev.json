@@ -254,14 +254,14 @@
 "grammar/sense_course.json": "6a78a244e446",
 "grammar/sfp.json": "f054bb293c83",
 "i18n/de.json": "200f99c3ecb1",
-"i18n/en.json": "2e4f08548885",
-"i18n/es.json": "620a1a5777ec",
+"i18n/en.json": "d382a69856cf",
+"i18n/es.json": "945f9b99a30a",
 "i18n/fil.json": "200f99c3ecb1",
 "i18n/fr.json": "200f99c3ecb1",
 "i18n/hi.json": "200f99c3ecb1",
-"i18n/id.json": "fb357e8ae5b2",
+"i18n/id.json": "127298fac47d",
 "i18n/it.json": "200f99c3ecb1",
-"i18n/ja.json": "6584e113aa75",
+"i18n/ja.json": "12b2826f0a27",
 "i18n/kk.json": "200f99c3ecb1",
 "i18n/km.json": "200f99c3ecb1",
 "i18n/lo.json": "200f99c3ecb1",
@@ -272,9 +272,9 @@
 "i18n/pt.json": "200f99c3ecb1",
 "i18n/uz.json": "200f99c3ecb1",
 "i18n/vi.json": "200f99c3ecb1",
-"i18n/zh-Hant.json": "520262a87d0f",
+"i18n/zh-Hant.json": "93cc68d8f8a3",
 "opi/practice_th.json": "ea3c4916685c",
 "sentences/th_l0_sentences.json": "a942b73e03f5"
 },
-"rev": 19
+"rev": 20
 }

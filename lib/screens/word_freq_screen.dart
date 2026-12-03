@@ -86,7 +86,7 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
           children: [
             Text(tr('절벽 단어'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
             const SizedBox(height: 2),
-            Text(trf('회화 빈도 {0}위 · {1}어 단원 · 탭하면 발음', ['2,000', kUnit]), style: const TextStyle(fontSize: 10, letterSpacing: 1)),
+            Text(trf('회화 빈도 {0}위 · {1}어 단원 · 탭하면 발음', ['1,423', kUnit]), style: const TextStyle(fontSize: 10, letterSpacing: 1)),
           ],
         ),
       ),

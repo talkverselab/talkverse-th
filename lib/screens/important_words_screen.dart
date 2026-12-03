@@ -40,7 +40,7 @@ class ImportantWordsScreen extends StatelessWidget {
         ..sort((a, b) => (CliffService.instance.rankOf(a.th) ?? 99999).compareTo(CliffService.instance.rankOf(b.th) ?? 99999));
 
   static const _stars = {'R1': '★★★★★', 'R2': '★★★★', 'R3': '★★★', 'R4': '★★', 'R5': '★'};
-  static const _pct = {'R1': '55%', 'R2': '60%', 'R3': '70%', 'R4': '80%', 'R5': '92%'};
+  static const _pct = {'R1': '60%', 'R2': '82%', 'R3': '87%', 'R4': '93%', 'R5': '95%'};
 
   static List<ImportantStage> get stages => <ImportantStage>[
     for (var i = 1; i <= 5; i++)
@@ -57,7 +57,7 @@ class ImportantWordsScreen extends StatelessWidget {
       id: 'std',
       badge: tr('표준'),
       label: tr('표준 단어'),
-      range: tr('2,000위 밖'),
+      range: tr('L4 밖'),
       desc: tr('교육부 기초 단어(ป.1~3) 중 절벽구간에 없는 단어 — 여기까지가 최대'),
       stars: '',
       entries: () =>
@@ -117,7 +117,7 @@ class ImportantWordsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 2),
             Text(
-              trf('절벽구간 L0~L3 + 표준 단어 · {0}단어', [total]),
+              trf('절벽구간 L0~L4 + 표준 단어 · {0}단어', [total]),
               style: const TextStyle(fontSize: 10, letterSpacing: 2),
             ),
           ],

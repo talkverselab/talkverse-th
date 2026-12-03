@@ -947,6 +947,15 @@
 "🔚 받침으로 올 때": "🔚 As a final",
 "🔥 {0}일 연속": "🔥 {0}-day streak",
 "🔥 {0}일 연속 · 공부한 날 {1}일": "🔥 {0}-day streak · {1} study days",
-"🗣 이렇게 낸다": "🗣 How to say it"
+"🗣 이렇게 낸다": "🗣 How to say it",
+"태국 드라마 대사에서 자주 나오는 말은 아주 적습니다. 처음 {0}개 단어가 대사의 {1}%를 차지하고, {2}개면 {3}%입니다. 그 뒤로는 단어를 아무리 더 외워도 들리는 비율이 조금씩만 늘어납니다. 이 꺾이는 지점을 「절벽」이라 부르고, 앱의 단어와 회화를 이 구간으로 나눕니다.": "Very few words do most of the work in Thai drama dialogue. The first {0} words cover {1}% of it, and {2} words cover {3}%. After that, each extra word adds only a little. We call these bends \"cliffs\" and group the app's words and dialogues by them.",
+"구간 — 빈도순으로 누적해 60%에 닿는 순위가 L0 의 끝. 남은 것의 55%까지가 L1, 그 뒤 남은 것의 30%·60%까지가 L2·L3, 70%까지가 L4 입니다. L4 밖은 학습 범위 밖입니다. 끊는 법은 Talkverse 전 언어 공통입니다.": "Zones — L0 ends at the rank where cumulative frequency reaches 60%. L1 runs to 55% of what remains; L2 and L3 to 30% and 60% of what remains after that; L4 to 70%. Beyond L4 is outside the study range. The same rule is used for every Talkverse language.",
+"띄어쓰기가 없는 태국어를 낱말로 나눠 셉니다. L4 는 {0}위에서 끊습니다(누적 {1}%).": "Thai has no spaces, so we split it into words before counting. L4 ends at rank {0} (cumulative {1}%).",
+"L4 밖": "Beyond L4",
+"절벽구간 L0~L4 + 표준 단어 · {0}단어": "Cliff zones L0–L4 + standard words · {0} words",
+"절벽구간 L0~L4 + 표준 단어 · 최대 {0}단어": "Cliff zones L0–L4 + standard words · up to {0} words",
+"회화 빈도 절벽구간 L0 → L4 → 교육부 표준 단어 순서로.": "In order: cliff zones L0 → L4 by dialogue frequency, then ministry standard words.",
+"L0~L4 · 20어 단원": "L0–L4 · units of 20 words",
+"절벽 단어 — L0→L4 순서로 20어씩 한 단원. 「회화 단어 포함」을 누르면 이 앱의 회화에 나오는 단어가 「회화」 구간으로 뒤에 붙습니다.": "Cliff Words — 20-word units from L0 to L4. “Add dialogue words” appends words from this app’s dialogues as a “Dialogue” zone."
 }
 }
