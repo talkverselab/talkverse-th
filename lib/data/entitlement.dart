@@ -15,12 +15,21 @@ class Entitlement {
 
   static bool get premium => Account.has(Backend.appLang) || Purchase.owns(Backend.appLang);
 
+  /// 시험 권한 — 말하기 시험(OPI·OPIc) 메뉴. 프로+OPI · 언어 평생 · 종합이 연다. 프로(1m·3m·1y)만으로는 안 열린다(~/talkverse/NOTICES.md 12-03).
+  static bool get exam => Account.hasExam(Backend.appLang) || Purchase.ownsExam(Backend.appLang);
+
+  /// OPI 실전연습 주제 — 첫 주제만 맛보기, 나머지는 시험 권한.
+  static bool opiOpen(int index) => index == 0 || exam;
+
   /// 가격 = ~/talkverse/PRICING.md 앱 할인가(정가). 실제 가격은 스토어 등록값이 우선.
   static Future<void> configure() => Purchase.configure(Backend.appLang, const [
         Plan('lang_th_1m', 1, 3900, listKrw: 5500),
         Plan('lang_th_3m', 3, 9000, listKrw: 12900),
         Plan('lang_th_1y', 12, 19900, listKrw: 28500),
         Plan('lang_th_life', 0, 49000, listKrw: 69900),
+        Plan('lang_th_exam_1m', 1, 5900, exam: true),
+        Plan('lang_th_exam_3m', 3, 13500, exam: true),
+        Plan('lang_th_exam_1y', 12, 29900, exam: true),
         Plan('all_1y', 12, 79000, listKrw: 112900, bundle: true),
         Plan('all_life', 0, 329000, listKrw: 469000, bundle: true),
       ]);

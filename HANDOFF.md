@@ -389,3 +389,9 @@ GH_TOKEN=$(gh auth token --user talkverselab) gh run list -R talkverselab/talkve
 - `lib/services/achievements.dart`(갈래 = 언어감각 · L0 · L1~L4 회화, 배지 20개, 연속 일수) + `lib/widgets/achievement_section.dart` — **진행 탭 맨 위**에 넣음(탭을 새로 만들지 않음, 태국어앱은 이미 「진행」 탭이 있음). 공부한 날은 회화 한 편 끝·언어감각 한 회 끝·L0 하루 끝에 적는다(`Achieve.touch`).
 - 베트남어와 다른 점: 글자와 발음·성조연습·키보드·절벽 단어 묶음·말하기 메달 갈래는 태국어앱에 그 기록이 없어 뺌. 배우기 맨 위 요약 띠·과정 줄 동그라미도 아직 없음.
 - 음성: 고친 7편 다시 만드는 중(`~/tts_work/th/run_redo_20261203.log`, 계획 `data/tts/plan/` 고침). 끝나면 uk 에 「GPU 끝」.
+
+## OPI · OPIc 메뉴 (2026-12-03, 베트남어 구현을 옮김)
+- 넣은 것: 「더보기 → 회화 → OPI · OPIc」(`lib/screens/opi_screen.dart`) — 실전연습 17주제(기본/업그레이드 고르기 → 한국어 질문에 보기 고르기 → 내 답안 → 외우기). 첫 주제(자기소개)만 맛보기, 나머지는 시험 권한 `Entitlement.exam`(계정 권한 응답의 `exam` 또는 스토어 `lang_th_exam_*` · `lang_th_life` · `all_*`; 프로 1m·3m·1y 만으로는 안 열림). 결제 화면에 「프로+OPI」 세 줄(`lang_th_exam_1m/_3m/_1y`, 참고가 5,900 / 13,500 / 29,900 — 화면 가격은 스토어 값만).
+- 자료 `assets/data/opi/practice_th.json` 이 원본(손으로 고침, 검사 `python3 tools/check_opi_th.py`). 서버 갱신 대상에 넣어 올림(script rev 16) — 고친 뒤 `python3 tools/script_publish.py --publish`. 열람 기록 `opi/<주제 id>`, 화면 목록 tier `exam`(첫 주제 free) — `tool/usage_catalog.json` 다시 냄(314쪽: 무료 101 · 이용권 197 · 시험 16), **서버에 올리는 것은 uk**.
+- 성별: 답안 틀은 남자판(ผม·ครับ)만 쓰고, 여자 학습자에게는 앱이 ผม→ฉัน · ครับ→ค่ะ(นะ 뒤 คะ) · 독음 폼→찬 · 크랍→카 로 바꿔 보임(`OpiPractice.voice`). 시험관 질문은 그대로 ครับ.
+- 남은 것: ① 스토어에 `lang_th_exam_*` 상품 등록(사용자) — 등록 전에는 그 줄 가격이 「—」로 나오고 살 수 없음 ② 서버 exam 권한(`0012_exam_tier_opi.sql` 실행, 사용자/uk)과 화면 목록 올리기(uk) ③ 태국어 답안·독음은 **원어민 검수 전** 초안 ④ 베트남어의 OPI 낱말 묶음(`wordsets/opi_*.json`)은 태국어에 자료가 없어 넣지 않음 ⑤ 외우기는 따로 카드 화면을 쓰지 않고 답안 화면에서 태국어를 가렸다 누르면 보이는 식 ⑥ 주제 제목·질문·보기는 한국어만(영·일·중 화면에서도 한국어, 다른 콘텐츠와 같음) ⑦ 음성은 기기 TTS(녹음 음성 없음).

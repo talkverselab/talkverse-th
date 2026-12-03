@@ -32,6 +32,10 @@ for i, ls in enumerate(g + [{'id': 'sfp', 'title': '문장 끝 어조사'}], 1):
 for d, _ in enumerate(J('data/sentences/th_l0_sentences.json')['sets'], 1):
     add(f'l0/day{d}', 'free', f'자주 쓰는 문장 {d}일차')
 
+# 말하기 시험(OPI·OPIc) 실전연습 — 첫 주제만 맛보기(free), 나머지는 시험 권한(exam)
+for i, t in enumerate(json.load(open(f'{R}/assets/data/opi/practice_th.json', encoding='utf-8'))['topics']):
+    add(f"opi/{t['id']}", 'free' if i == 0 else 'exam', f"OPI {t['title']}")
+
 ok = re.compile(r'^[\w./:#-]{1,120}$', re.A)
 bad = [p['page'] for p in pages if not ok.match(p['page'])]
 assert not bad, bad
@@ -41,4 +45,4 @@ if len(sys.argv) > 1:
     out = {'build': int(sys.argv[1]), **out}
 os.makedirs(f'{R}/tool', exist_ok=True)
 json.dump(out, open(f'{R}/tool/usage_catalog.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print('화면', len(pages), {t: sum(p['tier'] == t for p in pages) for t in ('free', 'pro')})
+print('화면', len(pages), {t: sum(p['tier'] == t for p in pages) for t in ('free', 'pro', 'exam')})

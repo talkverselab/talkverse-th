@@ -123,6 +123,7 @@ flutter:
     - assets/data/dialogues/R4/travel/
     - assets/data/dialogues/R4/work/
     - assets/data/wordsets/
+    - assets/data/opi/   # 말하기 시험 실전연습(답안 틀)
     - assets/data/grammar/
     - assets/data/phrases/
     - assets/data/vocab/

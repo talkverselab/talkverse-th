@@ -25,6 +25,7 @@ import 'profile_screen.dart';
 import 'progress_screen.dart';
 import 'quick_phrases_screen.dart';
 import 'script_quiz_screen.dart';
+import 'opi_screen.dart';
 import 'speaking_practice_screen.dart';
 import 'thai_roots_screen.dart';
 import 'thai_sound_chart_screen.dart';
@@ -519,6 +520,7 @@ class _MenuGrid extends StatelessWidget {
       (tr('회화'), [
         _MenuItem(label: tr('회화'), sub: 'Dialogue', emblem: 'คุย', color: AppColors.badges[0], builder: (_) => const ConversationScreen()),
         _MenuItem(label: tr('문장 말하기'), sub: tr('한글 보고 태국어로 · 7초/4초/2초'), emblem: 'พูด', color: AppColors.badges[1], builder: (_) => const SpeakingPracticeScreen()),
+        _MenuItem(label: 'OPI · OPIc', sub: tr('말하기 시험 실전연습 · 내 답안 만들기'), emblem: 'สอบ', color: AppColors.badges[3], builder: (_) => const OpiScreen()),
         // AI 회화 작성(맞춤 회화) — 작성기가 켜질 때까지 숨김(일본어앱과 같게, 켜는 것은 사용자 결정 2026-11-22)
         if (kCustomScriptLive)
           _MenuItem(label: tr('맞춤 회화 만들기'), sub: tr('주제·상황·레벨 → 나만의 1편 · 첫 편 무료'), emblem: '✨', color: AppColors.badges[7], builder: (_) => const CustomScriptScreen()),

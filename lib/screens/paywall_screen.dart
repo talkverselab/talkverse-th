@@ -56,7 +56,11 @@ class _PaywallScreenState extends State<PaywallScreen> {
     });
   }
 
-  String _title(Plan p) => switch ((p.bundle, p.months)) {
+  String _span(Plan p) => p.months == 12 ? tr('1년') : trf('{0}개월', [p.months]);
+
+  String _title(Plan p) => p.exam ? trf('프로+OPI {0}', [_span(p)]) : _titleBase(p);
+
+  String _titleBase(Plan p) => switch ((p.bundle, p.months)) {
         (false, 1) => tr('1개월'),
         (false, 3) => tr('3개월'),
         (false, 12) => tr('1년'),
@@ -116,7 +120,14 @@ class _PaywallScreenState extends State<PaywallScreen> {
                   const SizedBox(height: 10),
                   Text(tr('태국어'), style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: AppColors.khramLight)),
                   const SizedBox(height: 6),
-                  for (final p in Purchase.plans.where((x) => !x.bundle)) _planTile(p, busy),
+                  for (final p in Purchase.plans.where((x) => !x.bundle && !x.exam)) _planTile(p, busy),
+                  if (Purchase.plans.any((x) => x.exam)) ...[
+                    const SizedBox(height: 8),
+                    Text(tr('프로+OPI — 이용권 전부 + OPI · OPIc 실전연습'), style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: AppColors.khramLight)),
+                    const SizedBox(height: 6),
+                    for (final p in Purchase.plans.where((x) => x.exam)) _planTile(p, busy),
+                    Text(tr('OPI · OPIc 실전연습은 프로+OPI, 평생 이용권, 종합 패키지에서 열립니다.'), style: const TextStyle(fontSize: 11.5, color: AppColors.khramLight)),
+                  ],
                   const SizedBox(height: 8),
                   Text(tr('종합 패키지 — Talkverse 모든 언어 앱'), style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: AppColors.khramLight)),
                   const SizedBox(height: 6),

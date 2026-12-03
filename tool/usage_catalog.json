@@ -768,7 +768,7 @@
   {
    "page": "r2_love_b2",
    "tier": "pro",
-   "title": "취한 척 고백"
+   "title": "장난인 척 고백"
   },
   {
    "page": "r2_love_b3",
@@ -1484,6 +1484,91 @@
    "page": "l0/day11",
    "tier": "free",
    "title": "자주 쓰는 문장 11일차"
+  },
+  {
+   "page": "opi/intro",
+   "tier": "free",
+   "title": "OPI 자기소개"
+  },
+  {
+   "page": "opi/family",
+   "tier": "exam",
+   "title": "OPI 가족"
+  },
+  {
+   "page": "opi/home",
+   "tier": "exam",
+   "title": "OPI 사는 곳"
+  },
+  {
+   "page": "opi/work",
+   "tier": "exam",
+   "title": "OPI 회사·업무"
+  },
+  {
+   "page": "opi/study_th",
+   "tier": "exam",
+   "title": "OPI 태국어 공부"
+  },
+  {
+   "page": "opi/movie",
+   "tier": "exam",
+   "title": "OPI 영화·TV"
+  },
+  {
+   "page": "opi/exercise",
+   "tier": "exam",
+   "title": "OPI 운동"
+  },
+  {
+   "page": "opi/trip",
+   "tier": "exam",
+   "title": "OPI 여행"
+  },
+  {
+   "page": "opi/hometown",
+   "tier": "exam",
+   "title": "OPI 고향"
+  },
+  {
+   "page": "opi/music",
+   "tier": "exam",
+   "title": "OPI 음악"
+  },
+  {
+   "page": "opi/shopping",
+   "tier": "exam",
+   "title": "OPI 쇼핑"
+  },
+  {
+   "page": "opi/cooking",
+   "tier": "exam",
+   "title": "OPI 요리"
+  },
+  {
+   "page": "opi/school",
+   "tier": "exam",
+   "title": "OPI 학교·전공"
+  },
+  {
+   "page": "opi/reading",
+   "tier": "exam",
+   "title": "OPI 독서"
+  },
+  {
+   "page": "opi/biztrip",
+   "tier": "exam",
+   "title": "OPI 출장"
+  },
+  {
+   "page": "opi/staycation",
+   "tier": "exam",
+   "title": "OPI 집에서 보내는 휴가"
+  },
+  {
+   "page": "opi/korea",
+   "tier": "exam",
+   "title": "OPI 한국 소개"
   }
  ]
 }
