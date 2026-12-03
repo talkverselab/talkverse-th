@@ -61,7 +61,7 @@ def main():
             out.append(row)
         if mode == 'save':
             tot['eps'] += 1
-            json.dump({'id': eid, 'level': b[:2].upper(), 'title': e['title'], 'twist': e['twist'], 'lines': out}, open(S / f'{eid}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+            json.dump({'id': eid, 'level': b[:2].upper(), 'title': e['title'], 'twist': e['twist'], 'written_by': 'xcg', 'lines': out}, open(S / f'{eid}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if mode == 'save': print(tot)
 
 if __name__ == '__main__':

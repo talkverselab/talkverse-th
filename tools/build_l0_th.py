@@ -254,7 +254,7 @@ def main(src):
            'cover': {'l0_words': len(l0), 'seen': len(hit), 'missing': miss}, 'sets': sets}
     json.dump(out, open(ROOT / 'data/review/l0/th_l0_draft.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     (ROOT / 'assets/data/sentences').mkdir(exist_ok=True)
-    json.dump({'_meta': out['_meta'], 'sets': sets}, open(ROOT / 'assets/data/sentences/th_l0_sentences.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump({'_meta': out['_meta'], 'written_by': 'c', 'sets': sets}, open(ROOT / 'assets/data/sentences/th_l0_sentences.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     # 음성 목록: 회화 음성과 같은 자리(편 id 'l0', 턴 = 문장 번호, 목소리 m·f) — 앱은 DialogueAudio.play('l0', n)
     json.dump({'ep': 'l0', 'lines': [{'turn': r['n'], 'm': r['th'], 'f': r.get('thF', r['th']), 'rd': r['rd'], 'ko': r['ko']} for r in rows]},
               open(ROOT / 'data/tts/l0_th.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
