@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """새 회화(절벽구간 낱말에 맞춰 Grok 이 쓰는 편) — 프롬프트 만들기와 답 재기. 사용자 2026-12-02 「새 회화 51편 쓰기는 Grok 풀렸어」.
-  ~/venvs/th/bin/python tools/newconv_th.py plan  corpus/analysis_th_tiers.csv     → data/review/newconv/<묶음>_prompt.md (5편씩)
+  ~/venvs/th/bin/python tools/newconv_th.py plan  corpus/analysis_th_tiers.csv     → data/review/newconv/<묶음>_words.json (낱말 묶음만 — 프롬프트는 tools/shadow_prompt_th.py)
   ~/venvs/th/bin/python tools/newconv_th.py parse corpus/analysis_th_tiers.csv <묶음>  → <묶음>_grok.md 를 읽어 parsed_<묶음>.json, 편마다 낱말 범위
 쓰는 법(uk 공지 12-02): 프롬프트는 짧게 — 누가 어디서 주고받는 글 · 줄 수 · 반전/심쿵 · 넣을 낱말 한 줄. 편당 넣을 낱말 L1 6 · L2 8 · L3 12.
 사용자 2026-12-02(th 창): 「레벨별 낱말폭을 벗어나는건 괜찮아 자연스러움이 더 중요해」 — 낱말 비율은 재기만 하고 거르는 기준으로 쓰지 않는다.
@@ -52,11 +52,7 @@ def plan(src):
     used = {l: 0 for l in todo}
     for name, l, n, who, lines, per in B:
         ws = todo[l][used[l]:used[l] + n * per]; used[l] += n * per
-        kind = '채팅 대화' if l != 'L3' else '회화'
-        txt = (f"태국어 학습 앱에 넣을 {kind} {n}편을 써 주세요.\n{who}입니다. 방콕 표준 말투, 편마다 {lines}(A·B 번갈아, A가 알렉스), 한 줄은 짧게, 쉬운 낱말로. A는 자기를 ผม 이라 하고 필요한 곳에 ครับ 을 씁니다. 알렉스가 어느 나라 사람인지, 무슨 말을 쓰는지는 대사에 넣지 마세요(글로벌 앱).\n"
-               f"회화 공부가 재밌도록 편마다 반전이나 심쿵 포인트를 넣고, {n}편의 상황이 서로 다르게 연출해 주세요. 일상에서 실제로 있을 법한 상황으로, 12세 이용가입니다.\n"
-               f"태국 사람이 실제로 쓰는 자연스러운 말이 가장 중요합니다. 아래 낱말은 자연스럽게 들어갈 때만 쓰고, 어색해지면 빼 주세요. 이 밖의 낱말을 써도 됩니다: {', '.join(ws)}\n\n형식:\n## 제목(한국어)\n반전: 한 줄\nA: 태국어 | 한국어\nB: 태국어 | 한국어\n")
-        (OUT / f'{name}_prompt.md').write_text(txt, encoding='utf-8')
+        # 프롬프트 글은 여기서 만들지 않는다 — 2026-12-03 섀도잉 기준으로 다시 씀: tools/shadow_prompt_th.py(편마다 하나). 여기는 낱말 묶음만 낸다.
         json.dump(ws, open(OUT / f'{name}_words.json', 'w', encoding='utf-8'), ensure_ascii=False)
         print(name, l, n, '편', len(ws), '낱말')
     print({l: (len(todo[l]), used[l]) for l in todo})
@@ -76,7 +72,7 @@ def parse(src, name):
         for m in L[i + 1:]:
             if re.match(r'^\**반전\**\s*[:：]', m): break
             g = re.match(r'^\**([AB])\**\s*[:：]\**\s*(.+?)\s*\|\s*(.+)$', m)
-            if g: turns.append({'sp': g.group(1), 'th': g.group(2).strip(), 'ko': g.group(3).strip()})
+            if g: turns.append({'sp': g.group(1), 'th': g.group(2).replace('**', '').strip(), 'ko': g.group(3).replace('**', '').strip(), 'key': re.findall(r'\*\*(.+?)\*\*', g.group(2))})
         T = [w for t in turns for w in tk(t['th'])]
         eps.append({'title': re.sub(r'^[#\d.\s*]+|\*+$', '', L[j]), 'twist': re.sub(r'^\**반전\**\s*[:：]\s*', '', x), 'lines': turns, 'words': len(T),
                     'cov': round(sum(0 < rank.get(w, 0) <= cap for w in T) / max(len(T), 1) * 100),
