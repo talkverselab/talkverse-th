@@ -1,3 +1,4 @@
+import 'ui_lang_select_screen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -164,9 +165,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
             _SettingItem(
                 icon: Icons.language,
                 title: tr('언어 / Language'),
-                subtitle:
-                    '${AppLangPrefs.lang.value.label}  →  ${AppLangPrefs.peekNext().label}',
-                onTap: AppLangPrefs.next),
+                subtitle: UiLang.nameOf(UiLang.code),
+                onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const UiLangSelectScreen()))),
           ]),
           const SizedBox(height: 16),
           Text(tr('정보'),

@@ -1,64 +1,42 @@
-import 'package:flutter/foundation.dart';
-
 import 'l10n_dict.dart';
-import './prefs.dart';
+import 'ui_lang.dart';
 
-/// 앱 표시 언어 — 한국어(기본) / English / 日本語 / 中文.
+export 'ui_lang.dart';
+
+/// 앱 표시 언어 — 2026-12-03 부터 [UiLang](21개 언어, 번역 묶음 `i18n/<코드>.json`)이 맡는다.
+/// 여기 [AppLangPrefs] 는 옛 코드가 쓰던 이름을 이어 주는 얇은 껍데기다.
 /// 화면 문구(메뉴·버튼·안내)만 바뀐다. 회화·단어 콘텐츠는 그대로.
-enum AppLang {
-  ko('한국어'),
-  en('English'),
-  ja('日本語'),
-  zh('中文');
-
-  final String label;
-  const AppLang(this.label);
-}
-
-/// 표시 언어 전역 설정. 프로필에서 바꾸면 앱 루트가 통째로 다시 그려진다.
 class AppLangPrefs {
   AppLangPrefs._();
 
-  static const _key = 'app_lang';
-  static final ValueNotifier<AppLang> lang = ValueNotifier<AppLang>(AppLang.ko);
+  static bool get isKo => UiLang.isKo;
+  static bool get isEn => UiLang.code == 'en';
 
-  static bool get isKo => lang.value == AppLang.ko;
-  static bool get isEn => lang.value == AppLang.en;
-
-  static Future<void> load() async {
-    final p = await Prefs.getInstance();
-    final v = p.getString(_key) ?? 'ko';
-    lang.value = AppLang.values.firstWhere((l) => l.name == v, orElse: () => AppLang.ko);
-  }
-
-  static Future<void> set(AppLang l) async {
-    lang.value = l;
-    final p = await Prefs.getInstance();
-    await p.setString(_key, l.name);
-  }
-
-  /// 다음 순서의 언어 (프로필 부제목용).
-  static AppLang peekNext() => AppLang.values[(lang.value.index + 1) % AppLang.values.length];
-
-  /// 한국어 → English → 日本語 → 中文 → 한국어 … 순환.
-  static Future<void> next() =>
-      set(AppLang.values[(lang.value.index + 1) % AppLang.values.length]);
+  static Future<void> load() => UiLang.init();
 }
 
-Map<String, String>? _dictFor(AppLang l) => switch (l) {
-      AppLang.ko => null,
-      AppLang.en => kDictEn,
-      AppLang.ja => kDictJa,
-      AppLang.zh => kDictZh,
+/// 앱에 들어 있는 옛 사전(4개 언어 때 것) — 번역 묶음에 없는 문구의 두 번째 자리.
+/// 중국어는 간체 사전뿐이라 번체 묶음이 비어 있는 문구에만 쓴다.
+Map<String, String>? _seedFor(String code) => switch (code) {
+      'en' => kDictEn,
+      'ja' => kDictJa,
+      'zh-Hant' => kDictZh,
+      _ => null,
     };
 
-/// UI 문구 — 현재 언어 사전에서 찾고, 없으면 한국어 그대로.
-String tr(String ko) => _dictFor(AppLangPrefs.lang.value)?[ko] ?? ko;
+String _find(String ko) {
+  if (UiLang.isKo) return ko;
+  // 번역이 아직 없는 언어·문구는 한국어보다 영어가 낫다 — 영어 옛 사전을 마지막 자리로
+  return UiLang.lookup(ko) ?? _seedFor(UiLang.code)?[ko] ?? kDictEn[ko] ?? ko;
+}
+
+/// UI 문구 — 고른 언어의 번역 묶음 → 옛 사전 → 없으면 한국어 그대로.
+String tr(String ko) => _find(ko);
 
 /// 보간 문구 — 템플릿의 `{0}`, `{1}`… 자리에 값을 채운다.
 /// 예) trf('{0}단계 · 문장당 {1}초', [stage, sec])
 String trf(String template, List<Object?> args) {
-  var s = _dictFor(AppLangPrefs.lang.value)?[template] ?? template;
+  var s = _find(template);
   for (var i = 0; i < args.length; i++) {
     s = s.replaceAll('{$i}', '${args[i]}');
   }

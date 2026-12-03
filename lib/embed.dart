@@ -1,3 +1,4 @@
+import 'screens/ui_lang_select_screen.dart';
 import 'package:flutter/material.dart';
 
 import 'core/embed_env.dart';
@@ -91,8 +92,8 @@ class ThaiUniverseApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // 표시 언어가 바뀌면 key 가 바뀌어 앱 전체가 새로 그려진다 (홈으로 돌아감).
-    return ValueListenableBuilder<AppLang>(
-      valueListenable: AppLangPrefs.lang,
+    return ValueListenableBuilder<String>(
+      valueListenable: UiLang.notifier,
       builder: (context, lang, _) => ValueListenableBuilder<String>(
         // 태국어 글꼴이 바뀌면 테마만 바뀐다(화면 위치는 그대로)
         valueListenable: ThaiFontPrefs.id,
@@ -113,9 +114,24 @@ class ThaiUniverseApp extends StatelessWidget {
               child: DevNoteOverlay(child: child ?? const SizedBox.shrink()),
             );
           },
-          home: syncFirst ? const SyncScreen(next: MainScreen()) : const MainScreen(),
+          home: _FirstLang(child: syncFirst ? const SyncScreen(next: MainScreen()) : const MainScreen()),
         ),
       ),
     );
   }
+}
+
+/// 처음 켰을 때 화면 언어를 한 번 묻는다(사용자 지시 2026-12-03). 고른 뒤에는 그대로 [child].
+class _FirstLang extends StatefulWidget {
+  final Widget child;
+  const _FirstLang({required this.child});
+
+  @override
+  State<_FirstLang> createState() => _FirstLangState();
+}
+
+class _FirstLangState extends State<_FirstLang> {
+  @override
+  Widget build(BuildContext context) =>
+      UiLang.chosen ? widget.child : UiLangSelectScreen(onDone: () => setState(() {}));
 }
