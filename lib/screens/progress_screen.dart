@@ -359,7 +359,7 @@ class _WeeklyRow extends StatelessWidget {
   final List<bool> active;
   const _WeeklyRow({required this.active});
 
-  static List<String> get _days => [tr('월'), tr('화'), tr('수'), tr('목'), tr('금'), tr('토'), tr('일')];
+  static List<String> get _days => [tr('월'), tr('화'), tr('수'), tr('목'), tr('금'), tr('토'), AppLangPrefs.isKo ? '일' : tr('일(요일)')];
 
   @override
   Widget build(BuildContext context) {

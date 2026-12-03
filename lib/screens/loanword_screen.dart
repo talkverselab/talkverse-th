@@ -350,7 +350,7 @@ class _MapTable extends StatelessWidget {
           Padding(padding: EdgeInsets.symmetric(vertical: 6), child: Text(tr('영어 소리'), style: head)),
           Padding(padding: EdgeInsets.symmetric(vertical: 6), child: Text(tr('태국어'), style: head)),
           Padding(padding: EdgeInsets.symmetric(vertical: 6), child: Text(tr('한글'), style: head)),
-          Padding(padding: EdgeInsets.symmetric(vertical: 6), child: Text(tr('예'), style: head)),
+          Padding(padding: EdgeInsets.symmetric(vertical: 6), child: Text(tr('예시'), style: head)),
         ]),
         for (final r in rows)
           TableRow(
