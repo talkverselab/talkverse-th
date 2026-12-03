@@ -1,3 +1,4 @@
+import '../widgets/achievement_section.dart';
 import 'episode_screen.dart' show EpisodeCatalog;
 import 'package:flutter/material.dart';
 
@@ -136,6 +137,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
+                const AchievementSection(),
                 _OverallCard(
                   percent: _turnsTotal == 0 ? 0 : _learnedTotal / _turnsTotal,
                   learned: _learnedTotal,

@@ -8,6 +8,7 @@ import '../core/pane.dart';
 import '../core/platform.dart';
 import '../core/prefs.dart';
 import '../core/theme.dart';
+import '../services/achievements.dart';
 import '../services/art_service.dart';
 import '../services/dialogue_audio.dart';
 import '../services/dialogue_service.dart';
@@ -317,6 +318,7 @@ class _L0DayScreenState extends State<L0DayScreen> {
           onPressed: () async {
             p.days.add(widget.day);
             await p.save();
+            Achieve.touch();
             if (context.mounted) Navigator.of(context).pop();
           },
           child: Text(tr('오늘 문장 끝')),

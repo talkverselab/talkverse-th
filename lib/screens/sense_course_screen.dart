@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import '../services/achievements.dart';
 import '../services/script_sync.dart';
 import '../data/entitlement.dart';
 import 'package:video_player/video_player.dart';
@@ -36,6 +37,7 @@ class SenseCourse {
     final p = await Prefs.getInstance();
     final s = (p.getStringList(_kDoneKey) ?? <String>[]).toSet()..add(id);
     await p.setStringList(_kDoneKey, s.toList());
+    Achieve.touch();
   }
 
   /// 보일 급(스텝) — 급 목록·제목·순서는 데이터(서버 원고가 있으면 그것)에서 읽고, 회차가 없는 급은 숨긴다.

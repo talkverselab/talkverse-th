@@ -1,3 +1,4 @@
+import 'achievements.dart';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart' show ValueNotifier;
@@ -210,6 +211,7 @@ class DialogueService {
   /// 끝까지 들은 편 기록. 처음이면 true.
   Future<bool> markDone(String id) async {
     final first = _done.add(id);
+    Achieve.touch();
     (await Prefs.getInstance()).setStringList(_prefDone, _done.toList());
     return first;
   }

@@ -384,3 +384,8 @@ GH_TOKEN=$(gh auth token --user talkverselab) gh run list -R talkverselab/talkve
 ## 2026-12-03 L0 과정에 새 단어·문법 한 장
 - L0 묶음마다 처음 나오는 낱말을 자료에 넣음(`tools/l0_words.py` → `th_l0_sentences.json` 의 `sets[].words`, 117낱말, 서버 원고 rev 15). L0 일차 화면 = 새 단어 → 문법 한 장 → 문장(기존). 문장을 다시 만들면 l0_words 도 다시.
 - **아직 없음**: L0 플래시카드·문장 말하기 차례, 12문장 묶음으로 다시 나누기(지금 11묶음, 20문장 안팎), 동네 지도 핀. 정규과정 시험은 「열 수 있는 편을 모두 연습」이면 열림.
+
+## 2026-12-03 달성률·배지
+- `lib/services/achievements.dart`(갈래 = 언어감각 · L0 · L1~L4 회화, 배지 20개, 연속 일수) + `lib/widgets/achievement_section.dart` — **진행 탭 맨 위**에 넣음(탭을 새로 만들지 않음, 태국어앱은 이미 「진행」 탭이 있음). 공부한 날은 회화 한 편 끝·언어감각 한 회 끝·L0 하루 끝에 적는다(`Achieve.touch`).
+- 베트남어와 다른 점: 글자와 발음·성조연습·키보드·절벽 단어 묶음·말하기 메달 갈래는 태국어앱에 그 기록이 없어 뺌. 배우기 맨 위 요약 띠·과정 줄 동그라미도 아직 없음.
+- 음성: 고친 7편 다시 만드는 중(`~/tts_work/th/run_redo_20261203.log`, 계획 `data/tts/plan/` 고침). 끝나면 uk 에 「GPU 끝」.
