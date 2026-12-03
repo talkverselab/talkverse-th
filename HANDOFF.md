@@ -432,3 +432,8 @@ GH_TOKEN=$(gh auth token --user talkverselab) gh run list -R talkverselab/talkve
 - 하는 법: 원문 조각 `scratchpad/retr/src_00..09.json`(번호·원문·뜻 풀이, scratchpad 가 지워졌으면 HANDOFF 위 커밋의 방식대로 다시 만든다 — 957문구를 100개씩, 요일·성별·단위 한 글자 키에 뜻 적기) → 언어마다 Fable 하위 작업 하나(한 번에 2개) → 조각 `<코드>_NN.json` [{n,tr}] → `merge.py <코드>`(자리표·줄바꿈·한글 0·957 검사 뒤 `data/i18n/tr/<코드>.json` 씀) → `tools/i18n/pack_ui.py` → `script_publish.py --publish`.
 - 새 영어판 판단(다른 언어도 따름): 뜻풀이 쪽 「한국어/한」= Meaning, 한글 독음 보기는 로마자, 「, 」로 끊긴 조각은 온전한 문장으로. zh-Hant 는 뜻풀이 쪽을 「中文」으로 옮김(뜻풀이 번역이 중국어로 나올 때 맞음).
 - 같은 날: 글쓴이 칸 `written_by`(앱 회화 250 = x · L0·OPI = c · 새 51편 = xcg · 언어감각 외울 대화 = x), 목록 `~/talkverse/train/written_by/th.tsv`. 빌드 113(뜻풀이 묶음 받기 `UiLang.content`·`showText`·`core/tr_text.dart`, 요일 고침) Zealot 올림.
+
+## 2026-12-03 밤 — 모두 멈춤(사용자 「지금 하던 작업 다 멈추고」, uk 전달)
+- 도는 것 없음(하위 작업·빌드·올리기·음성 0). 커밋 안 된 내 변경 없음.
+- 멈춘 자리: 화면 문구 다시 옮기기 3/20(en·ja·zh-Hant 끝, 남은 17개 — 위 항목). 새 회화 51편은 사용자 리뷰 대기. 다음 지시가 올 때까지 새 작업을 시작하지 않는다.
+- 다시 옮길 때는 토큰을 줄인다: 짧은 문구 뜻을 원문 조각에 미리 적어 코드 찾기를 없애고, 하위 작업 하나가 2~3개 언어를 같이 옮긴다(언어당 13만 → 4~5만 토큰).
