@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'assets/data'
 HAN = re.compile('[가-힣]')
 TH = re.compile('[\u0e00-\u0e7f]')
-SKIP = {'rd', 'rd_n', 'rd_f', 'read', 'reading', '_meta', 'lemmas', 'lemmas_f', 'x', 'south', 'north'}
+SKIP = {'rd', 'rd_n', 'rd_f', 'read', 'reading', 'roman', '_meta', 'lemmas', 'lemmas_f', 'x', 'south', 'north'}
 CTX = ('th', 'th_f', 'word', 'w', 'text', 'phrase', 'q', 'a')
 AREAS = ['sentences', 'grammar', 'alphabet', 'tones', 'tone_drill.json', 'phrases', 'vocab', 'wordsets', 'course', 'opi', 'dialogues']
 
@@ -46,6 +46,7 @@ def main():
         files = [DATA / a] if a.endswith('.json') else sorted(Path(p) for p in glob.glob(str(DATA / a / '**/*.json'), recursive=True))
         out = []
         for p in files:
+            if p.name == 'th_tones.json' and a == 'vocab': continue  # 낱말별 한글 독음표
             walk(json.loads(p.read_text(encoding='utf-8')), out)
         rows = []
         for ko, th in out:
