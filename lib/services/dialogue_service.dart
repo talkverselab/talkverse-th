@@ -36,6 +36,8 @@ class DialogueTurn {
   final bool bubble; // 채팅 말풍선 표시
   final String? art; // 장면 그림 URL(나중에 채움)
   final List<Lemma> lemmas; // 문장 내용어(표면형·기본형·독음) — 단어장 연결(2026-11-04)
+  /// 여자 학습자판 본문(다를 때만) — 녹음이 없는 편에서 쓴다(tools/para/to_app.py, 2026-12-03).
+  final String? thF, rdF, koF;
   const DialogueTurn({
     required this.num,
     required this.speaker,
@@ -51,6 +53,9 @@ class DialogueTurn {
     this.emoji,
     this.bubble = false,
     this.art,
+    this.thF,
+    this.rdF,
+    this.koF,
   });
   factory DialogueTurn.fromJson(Map<String, dynamic> j) => DialogueTurn(
         num: j['num'] as int? ?? 0,
@@ -66,6 +71,9 @@ class DialogueTurn {
         emoji: j['emoji'] as String?,
         bubble: j['ui'] == 'bubble',
         art: j['art'] as String?,
+        thF: j['th_f'] as String?,
+        rdF: j['rd_f'] as String?,
+        koF: j['ko_f'] as String?,
         lemmas: [for (final l in (j['lemmas'] as List? ?? const [])) if (l is List && l.length >= 2) Lemma('${l[0]}', '${l[1]}', l.length > 2 ? '${l[2]}' : '')],
       );
 
@@ -141,7 +149,11 @@ class Dialogue {
   /// 화면에 보일 턴: 생성 음성이 있으면 그 음성이 읽는 본문(학습자 성별판, 이름이 들어간 글) — 듣는 말과 글이 같아야 한다(2026-11-07).
   DialogueTurn view(DialogueTurn t) {
     final l = ContentSync.instance.audioIndex[id]?[t.num]?[LearnerPrefs.isFemale ? 'f' : 'm'];
-    if (l == null || l.text.isEmpty) return t;
+    if (l == null || l.text.isEmpty) {
+      // 녹음이 없는 편 — 여자 학습자에게는 원고의 여자판 본문을 보여 주고 기기 음성도 그것을 읽는다
+      if (LearnerPrefs.isFemale && t.thF != null) return t.withText(th: t.thF!, rd: t.rdF ?? t.rd, ko: t.koF ?? t.ko);
+      return t;
+    }
     return t.withText(th: l.text, rd: l.rd.isNotEmpty ? l.rd : t.rd, ko: l.ko.isNotEmpty ? l.ko : t.ko);
   }
 
