@@ -453,3 +453,12 @@ GH_TOKEN=$(gh auth token --user talkverselab) gh run list -R talkverselab/talkve
 3. 뜻풀이 번역(26,900문장, 나중에 한 단계 낮은 모델) — 도구·앱 받기는 준비됨. 과정·과정 분야·문법 주제·개발 메모 화면 4개는 번역 Text 미적용(CRLF 변경이 걸린 파일).
 4. 사용자 정할 것: 문법 예문 228줄 녹음 여부 · L0 음성 미달 36조각 · OPI 원어민 검수 · 「프로+OPI」 상품 등록.
 - 닫으며 지운 것: 이 프로젝트의 build·.dart_tool·세션 스크래치(약 145MB). 공용 캐시는 손대지 않음. 실제 기기 확인은 한 번도 못 함(빌드 114).
+
+## 2026-12-04 번역표 반영 · 뜻풀이 번역(영어까지) 뒤 중지
+
+- 공용 화면 문구 번역표 반영 끝(MENU_DONE.tsv). 빌드 115(https://apps.talkverse.uk/ys3pY/968)는 첫 반영분까지, 그 뒤 고친 표는 서버 rev 27 로 내려감.
+  마지막 커밋의 일본어·힌디어 「원썸·투썸」은 서버에 아직 안 올림.
+- 뜻풀이: 영어 10,414줄(회화·낱말) 원고 `data/i18n/content_tr/en/` 커밋. 서버 업로드(`tools/i18n/pack_content.py --upload`) 안 함.
+- **사용자 지시로 중지(토큰 없음).** 다시 시작은 사용자가 말할 때.
+  남은 것: 19개 언어(`content_work.py split` → 지침 `data/i18n/CONTENT_BRIEF.md` → `merge <코드>`) → 서버 올림 → 화면 문구 publish → 빌드·Zealot → TR_DONE.tsv·uk 알림.
+  토큰 실측: 영어 회화 6,570줄에 약 70만 → 한 언어 약 100만 이상.
