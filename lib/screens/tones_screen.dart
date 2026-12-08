@@ -30,7 +30,7 @@ class _TonesScreenState extends State<TonesScreen> {
     return Scaffold(
       backgroundColor: AppColors.creamDeep,
       appBar: AppBar(
-        title: Text(tr('성조 · วรรณยุกต์'),
+        title: Text(tr('성조'),
             style: TextStyle(fontWeight: FontWeight.w800)),
       ),
       body: FutureBuilder<ToneData>(
@@ -63,7 +63,7 @@ class _TonesScreenState extends State<TonesScreen> {
                 const SizedBox(height: 10),
               ],
               const SizedBox(height: 12),
-              _SectionHeader(tr('성조 부호 · รูปวรรณยุกต์')),
+              _SectionHeader(tr('성조 부호')),
               const SizedBox(height: 10),
               _ToneMarkRow(marks: data.marks),
               const SizedBox(height: 22),

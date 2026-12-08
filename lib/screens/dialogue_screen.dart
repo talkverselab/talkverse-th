@@ -50,7 +50,7 @@ class _DialogueHomeScreenState extends State<DialogueHomeScreen> {
         backgroundColor: AppColors.cream,
         foregroundColor: AppColors.khram,
         elevation: 0,
-        title: Text(tr('새 회화'), style: const TextStyle(color: AppColors.khram, fontWeight: FontWeight.w800, fontSize: 16)),
+        title: Text(tr('회화'), style: const TextStyle(color: AppColors.khram, fontWeight: FontWeight.w800, fontSize: 16)),
         actions: [
           if (hasR0)
             Padding(
@@ -147,7 +147,7 @@ class _LevelHeader extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.fromLTRB(4, 10, 4, 6),
         child: Row(children: [
-          Text(lv, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppColors.kluayMaiDeep)),
+          Text(DialogueService.levelLabel(lv), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppColors.kluayMaiDeep)),
           const SizedBox(width: 8),
           Text(tr(DialogueService.levelKo[lv] ?? lv), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.khram)),
           const SizedBox(width: 8),

@@ -270,9 +270,6 @@ class _KeyboardPracticeScreenState extends State<KeyboardPracticeScreen> {
           children: [
             Text(tr('키보드연습'),
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
-            SizedBox(height: 2),
-            Text('แป้นพิมพ์ เกษมณี',
-                style: TextStyle(fontSize: 10, letterSpacing: 2)),
           ],
         ),
       ),

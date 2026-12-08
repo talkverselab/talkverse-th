@@ -56,8 +56,6 @@ class _GrammarHubScreenState extends State<GrammarHubScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(tr('초급 문법 코스'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
-            const SizedBox(height: 2),
-            const Text('ไวยากรณ์', style: TextStyle(fontSize: 10, letterSpacing: 2)),
           ],
         ),
       ),

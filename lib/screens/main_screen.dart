@@ -510,7 +510,7 @@ class _MenuGrid extends StatelessWidget {
         _MenuItem(label: tr('L0 자주 쓰는 문장'), sub: tr('하루 12문장 · 새 단어 · 플래시카드'), emblem: 'พูด', color: AppColors.badges[6], builder: (_) => const L0CourseScreen()),
         _MenuItem(label: tr('문자와 발음'), sub: tr('자음·모음·성조 · 입모양·IPA'), emblem: 'เสียง', color: AppColors.badges[0], builder: (_) => const ThaiSoundChartScreen()),
         _MenuItem(label: tr('문자 44'), sub: tr('자음 · 3분류 · 모음'), emblem: 'ก', color: AppColors.badges[2], builder: (_) => const AlphabetScreen()),
-        _MenuItem(label: tr('성조 5'), sub: 'วรรณยุกต์', emblem: 'เสียง', color: AppColors.badges[3], builder: (_) => const TonesScreen()),
+        _MenuItem(label: tr('성조 5'), sub: tr('성조 부호'), emblem: 'เสียง', color: AppColors.badges[3], builder: (_) => const TonesScreen()),
         _MenuItem(label: tr('성조연습'), sub: tr('성조 조합 25 · 낱말 → 문장'), emblem: 'ฝึก', color: AppColors.badges[4], builder: (_) => const ToneDrillHubScreen()),
       ]),
       (tr('문법'), [

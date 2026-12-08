@@ -147,7 +147,7 @@ class _LoanwordScreenState extends State<LoanwordScreen> {
             Text(tr('영어 유래 단어'),
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
             SizedBox(height: 2),
-            Text(tr('คำทับศัพท์ · 음차 규칙 8줄기'),
+            Text(tr('음차 규칙 8줄기'),
                 style: TextStyle(fontSize: 10, letterSpacing: 2)),
           ],
         ),
