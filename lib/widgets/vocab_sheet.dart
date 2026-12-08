@@ -247,7 +247,8 @@ class VocabRow extends StatelessWidget {
                     fontSize: dense ? 18 : 20,
                   ),
                   Text(
-                    e.reading.isNotEmpty ? '${e.reading}  ·  ${e.ko}' : e.ko,
+                    // 번역 화면에서는 한글 독음을 붙이지 않는다(붙이면 줄 전체가 독음으로 읽혀 뜻까지 사라진다)
+                    UiLang.isKo && e.reading.isNotEmpty ? '${e.reading}  ·  ${e.ko}' : e.ko,
                     style: const TextStyle(
                       fontSize: 12,
                       color: AppColors.khram,

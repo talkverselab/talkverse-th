@@ -181,7 +181,7 @@ class _ChunkSheet extends StatelessWidget {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 2),
                     child: Text(
-                      '${v.reading}  ·  ${v.ko}',
+                      UiLang.isKo ? '${v.reading}  ·  ${v.ko}' : v.ko,
                       style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
