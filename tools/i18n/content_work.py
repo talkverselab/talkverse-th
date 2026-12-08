@@ -9,6 +9,7 @@
 어긋난 줄은 원고에 넣지 않고 알린다.
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -16,7 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / 'data/i18n/content_src'
 WORK = ROOT / 'build/tr_work'
-AREAS = ['dialogues', 'vocab', 'wordsets']
+# 갈래를 바꿔 돌릴 때: TR_AREAS=grammar,course,… (적지 않으면 회화·단어장·낱말 묶음). 합치기는 적은 갈래 파일만 다시 쓴다.
+AREAS = os.environ.get('TR_AREAS', 'dialogues,vocab,wordsets').split(',')
 SIZE = 600
 HAN = re.compile('[가-힣ㄱ-ㅎㅏ-ㅣ]')
 PH = re.compile(r'\{[^{}]*\}')
