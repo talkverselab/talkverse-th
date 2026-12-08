@@ -309,10 +309,10 @@
 "i18n/es.json": "1a8e6daf16d8",
 "i18n/fil.json": "1387da47d93e",
 "i18n/fr.json": "c33147f3502a",
-"i18n/hi.json": "e810fbe5415c",
+"i18n/hi.json": "36ce0863b13e",
 "i18n/id.json": "443c3f26e4b7",
 "i18n/it.json": "161d1004cd90",
-"i18n/ja.json": "696dc7a31095",
+"i18n/ja.json": "912eba426cf9",
 "i18n/kk.json": "c0cd1bedafa4",
 "i18n/km.json": "077d812eb95e",
 "i18n/lo.json": "d1a4e3a6044e",
@@ -327,5 +327,5 @@
 "opi/practice_th.json": "a8446a2328f3",
 "sentences/th_l0_sentences.json": "8bcfb2dec7ed"
 },
-"rev": 27
+"rev": 28
 }
