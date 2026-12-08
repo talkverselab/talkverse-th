@@ -1,5 +1,5 @@
 {
-"Korean keyword -> emoji map for vocab tiles. Longer keyword wins in the app. pools = per-topic fallback emoji (distinct within a pool). words = Thai headword -> emoji (checked first; curated for 중요 1000단어 1·2단계).": "ဗျူဟာမှတ်စု (ဖွံ့ဖြိုးရေးသုံး): ဝေါဟာရကတ်များအတွက် ကိုရီးယားစကားလုံး -> အီမိုဂျီ ဇယား။ အက်ပ်တွင် ပိုရှည်သော စကားလုံးက အနိုင်ရသည်။ pools = ခေါင်းစဉ်အလိုက် အရန်အီမိုဂျီ၊ words = ထိုင်းစကားလုံး -> အီမိုဂျီ။",
+"Korean keyword -> emoji map for vocab tiles. Longer keyword wins in the app. pools = per-topic fallback emoji (distinct within a pool). words = Thai headword -> emoji (checked first; curated for 중요 1000단어 1·2단계).": "ကိုရီးယားစကားလုံး -> အီမိုဂျီ ဇယား (ဝေါဟာရကတ်များအတွက်)။ အက်ပ်တွင် ပိုရှည်သော စကားလုံးက အနိုင်ရသည်။ pools = ခေါင်းစဉ်အလိုက် အရန်အီမိုဂျီ (pool တစ်ခုအတွင်း မထပ်ပါ)။ words = ထိုင်းစကားလုံး -> အီမိုဂျီ (အရင်စစ်သည်; အရေးကြီးစကားလုံး ၁၀၀၀ အဆင့် ၁·၂ အတွက် ရွေးထား)။",
 "표현학습 — 단어장에서 분리한 문장·표현 (topic/part 는 th_topics.json 과 동일 체계)": "ဖော်ပြချက်သင်ယူခြင်း — စကားလုံးစာရင်းမှ ခွဲထုတ်ထားသော စာကြောင်းများ·ဖော်ပြချက်များ (topic/part သည် th_topics.json နှင့် တူညီသော စနစ်)",
 "루트 단어 — 파생어는 앱에서 포함 관계로 계산. pieces=조각 뜻, reject=우연 일치(root|word)": "အမြစ်စကားလုံး — ဆင်းသက်စကားလုံးများကို အက်ပ်တွင် ပါဝင်မှုဆက်နွှယ်ချက်ဖြင့် တွက်သည်။ pieces=အပိုင်းအစ အဓိပ္ပာယ်၊ reject=ကိုက်ညီမှုအမှား (root|word)",
 "물": "ရေ",
