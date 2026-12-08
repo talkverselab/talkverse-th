@@ -67,7 +67,8 @@ class UiLang {
       if (c != null) await p.setString(_key, c);
     }
     chosen = c != null;
-    code = c != null && has(c) ? c : 'ko';
+    // 아직 고르지 않았으면 기기 언어로 시작한다(첫 실행 내려받기 화면이 그 언어로 보이게) — 고르기 화면의 기본 선택과 같다
+    code = c != null && has(c) ? c : (c == null ? guess() : 'ko');
     await _load();
     notifier.value = code;
   }

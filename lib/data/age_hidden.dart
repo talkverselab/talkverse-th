@@ -16,5 +16,8 @@ class AgeHidden {
   /// 낱말(태국어 표제어) — 영어 유래 단어·교육부 기초 단어.
   static const words = {'เซ็กซี่', 'แพศยา'};
 
+  /// 옛 L1 스토리 편(`레벨/편 id`) — 클럽 장면.
+  static const episodes = {'L1/ep4', 'L1/ep6'};
+
   static bool script(String key, int ep) => scripts.contains('$key#$ep');
 }

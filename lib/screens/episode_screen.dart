@@ -1,3 +1,4 @@
+import '../data/age_hidden.dart';
 import 'dart:convert';
 
 import 'package:drift/drift.dart' hide Column;
@@ -61,7 +62,7 @@ class EpisodeCatalog {
             (data['episodes'] as List?) ?? (data['dialogues'] as List?) ?? [];
         _byLevel[level] = [
           for (final e in units.whereType<Map>())
-            if ((e['turns'] as List?)?.isNotEmpty ?? false)
+            if (((e['turns'] as List?)?.isNotEmpty ?? false) && !AgeHidden.episodes.contains('$level/${e['id']}'))
               EpisodeMeta(
                 level,
                 e['id'] as String,

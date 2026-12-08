@@ -114,7 +114,10 @@ class ThaiUniverseApp extends StatelessWidget {
               child: DevNoteOverlay(child: child ?? const SizedBox.shrink()),
             );
           },
-          home: _FirstLang(child: syncFirst ? const SyncScreen(next: MainScreen()) : const MainScreen()),
+          // 첫 실행 차례(전 언어 공통 2026-12-08): 내용 내려받기 → 화면 언어 고르기 → 홈
+          home: syncFirst && !SyncScreen.passed
+              ? const SyncScreen(next: _FirstLang(child: MainScreen()))
+              : const _FirstLang(child: MainScreen()),
         ),
       ),
     );

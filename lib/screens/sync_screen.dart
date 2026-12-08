@@ -11,6 +11,9 @@ class SyncScreen extends StatefulWidget {
   final Widget next;
   const SyncScreen({super.key, required this.next});
 
+  /// 이번 실행에서 내려받기 화면을 지났는가 — 화면 언어를 골라 앱이 다시 그려질 때 또 띄우지 않는다.
+  static bool passed = false;
+
   @override
   State<SyncScreen> createState() => _SyncScreenState();
 }
@@ -28,6 +31,7 @@ class _SyncScreenState extends State<SyncScreen> {
 
   void _go() {
     _left = true;
+    SyncScreen.passed = true;
     Navigator.of(context).pushReplacement(PageRouteBuilder(
       pageBuilder: (_, _, _) => widget.next,
       transitionsBuilder: (_, a, _, child) => FadeTransition(opacity: a, child: child),
@@ -51,7 +55,7 @@ class _SyncScreenState extends State<SyncScreen> {
                 builder: (context, p, _) => Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   Text(tr('태국어유니버스'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: AppColors.kluayMaiDeep)),
                   const SizedBox(height: 28),
-                  Text(tr('그림 준비 중'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.khram)),
+                  Text(tr('그림을 내려받는 중'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.khram)),
                   const SizedBox(height: 8),
                   Text(tr('처음 한 번만 그림을 내려받습니다. 다음부터는 바로 열립니다.'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 13, color: AppColors.khramLight, height: 1.5)),
                   const SizedBox(height: 22),

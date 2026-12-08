@@ -31,6 +31,7 @@ String _find(String ko) {
 }
 
 final _hangul = RegExp('[가-힣]');
+final _lead = RegExp(r'^([^가-힣ㄱ-ㅎA-Za-z0-9\u0E00-\u0E7F]+)(.+)$', dotAll: true);
 final _readingOnly = RegExp(r'''^[가-힣ㄱ-ㅎㅏ-ㅣ\s\d.,!?~…"'“”‘’()\-·/:]+$''');
 
 /// 화면에 그릴 글([Text] 가 부른다, core/tr_text.dart) — 화면 문구 → 학습 자료 뜻풀이 묶음 차례로 옮긴다.
@@ -42,6 +43,15 @@ String showText(String s) {
   if (a != s) return a;
   final c = UiLang.content(s);
   if (c != null) return c;
+  // 이모지·기호를 앞에 붙인 글(「🌹 제목」「💡 메모」)은 앞 기호를 떼고 찾는다
+  final lead = _lead.firstMatch(s);
+  if (lead != null) {
+    final rest = lead[2]!;
+    final r = _find(rest);
+    if (r != rest) return '${lead[1]}$r';
+    final rc = UiLang.content(rest);
+    if (rc != null) return '${lead[1]}$rc';
+  }
   if (UiLang.hasContent && _readingOnly.hasMatch(s)) return '';
   return s;
 }
