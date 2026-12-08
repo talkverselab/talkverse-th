@@ -11,14 +11,14 @@
 - 로그인 화면: 프로필 탭 → 계정 → 로그인. Apple로 로그인 + 이메일 로그인(심사·테스트용).
 - 데모 계정(이메일 로그인): review@talkverse.uk / 비밀번호: <Doppler 에서 복사해 여기 입력>
 - 계정 삭제: 프로필 탭 → 계정 → 계정 삭제(확인 창) → 서버에서 개인정보와 학습 동기화 데이터가 삭제되고 모든 기기에서 로그아웃됩니다.
-[인앱 구입] 자동 갱신 구독 lang_th_1m·lang_th_3m·lang_th_1y, 비소모성 lang_th_life(서비스 운영 기간 동안), 종합 패키지 all_1y(구독)·all_life. 프로필 탭 → 계정 → [이용권 보기] → 상품 선택 → [구매], [이전 구매 복원]. 결제 시트에 기간·자동 갱신·해지 방법·약관·개인정보처리방침이 있습니다. Sandbox 계정으로 시험할 수 있고, 로그인 없이도 구매·복원이 됩니다.
+[인앱 구입] 자동 갱신 구독 lang_th_1m·lang_th_3m·lang_th_1y, 프로+OPI 자동 갱신 구독 lang_th_exam_1m·lang_th_exam_3m·lang_th_exam_1y(시험 연습 메뉴를 엶), 비소모성 lang_th_life(서비스 운영 기간 동안, 시험 연습 포함), 종합 패키지 all_1y(구독)·all_life. 프로필 탭 → 계정 → [이용권 보기] → 상품 선택 → [구매], [이전 구매 복원]. 결제 시트에 기간·자동 갱신·해지 방법·약관·개인정보처리방침이 있습니다. Sandbox 계정으로 시험할 수 있고, 로그인 없이도 구매·복원이 됩니다.
 [마이크·음성 인식] "문장 말하기"에서만 발음을 녹음해 판정합니다(사용자가 버튼을 누를 때만).
 
 [Sign-in] Optional. Every learning feature works without an account; sign-in is only for restoring purchases, sharing the pass across devices and syncing study progress.
 - Where: Profile tab → Account → Sign in (Sign in with Apple, or email sign-in for review/testing).
 - Demo account (email sign-in): review@talkverse.uk / password: <paste from Doppler>
 - Account deletion: Profile tab → Account → Delete account (confirmation) → personal data and synced study data are deleted server-side and all sessions are revoked.
-[IAP] Auto-renewable subscriptions lang_th_1m · lang_th_3m · lang_th_1y, non-consumable lang_th_life (for as long as the service runs), bundle all_1y (subscription) · all_life. Profile tab → Account → [View passes] → choose → [Buy], or [Restore purchases]. The sheet shows period, auto-renewal, how to cancel, Terms and Privacy Policy. Works with a Sandbox account; sign-in is not required.
+[IAP] Auto-renewable subscriptions lang_th_1m · lang_th_3m · lang_th_1y, Pro+OPI auto-renewable subscriptions lang_th_exam_1m · lang_th_exam_3m · lang_th_exam_1y (unlock the speaking-exam practice menu), non-consumable lang_th_life (for as long as the service runs, exam practice included), bundle all_1y (subscription) · all_life. Profile tab → Account → [View passes] → choose → [Buy], or [Restore purchases]. The sheet shows period, auto-renewal, how to cancel, Terms and Privacy Policy. Works with a Sandbox account; sign-in is not required.
 [Microphone / speech recognition] Used only in "Sentence speaking" to check pronunciation, when the user taps record.
 ```
 
@@ -52,5 +52,5 @@
 
 ## 사용자가 할 일(한 번만)
 1. 개발자 포털 → App ID `com.talkverse.thaiUniverse` → **Sign in with Apple** capability 켜기(명령줄 자동 서명으로는 안 켜짐), Services ID 는 "Group with existing primary".
-2. App Store Connect 인앱 구입 비소모성 `com.talkverse.thaiUniverse.lifetime` 등록(가격 확정 — 앱 참고가 ₩14,900), Play Console 일회성 상품 `lang_th`.
+2. App Store Connect·Play Console 상품 등록(사용자): 구독 `lang_th_1m`·`_3m`·`_1y`, `lang_th_exam_1m`·`_3m`·`_1y`, 비소모성 `lang_th_life`, 종합 `all_1y`·`all_life` — 가격은 `~/talkverse/PRICING.md` 앱 할인가(평생 ₩65,000).
 3. 데모 계정 review@talkverse.uk 에 이용권 `th` 부여 — talkverse.uk 세션에 요청.

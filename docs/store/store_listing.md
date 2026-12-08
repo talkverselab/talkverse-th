@@ -13,7 +13,7 @@
 2. **성별 공손 종결사 자동 판** — 학습자 성별을 고르면 회화의 1인칭·종결사(ผม/ฉัน · ครับ/ค่ะ·คะ)가 그 판으로 바뀌고, 음성도 남·여 학습자판이 따로 있다.
 3. **절벽구간 어휘** — 태국 드라마 대사로 잰 빈도 절벽 R1 109 · R2 149 · R3 295 · R4 642어(대사의 80%), R5 2,000위까지 20어 단원 타일. 루트 단어 181개 → 파생어 가족, 영어 유래 단어 음차 규칙.
 4. **한글 독음·성조 표기·로마자** — 모든 문장에 한글 독음(성조 기호 선택), 기본은 숨김(독음 없이 익히기).
-5. **회화** — 태국어 원어민 상황으로 새로 쓴 회화 173편(1,650턴), 문장 끝 어조사(นะ·สิ·เหรอ·ล่ะ…)에 감정 이모지, 낱말을 누르면 단어창.
+5. **회화** — 태국어 원어민 상황으로 새로 쓴 회화 301편(L1~L4), 문장 끝 어조사(นะ·สิ·เหรอ·ล่ะ…)에 감정 이모지, 낱말을 누르면 단어창.
 
 **실측 숫자**: 회화 173편 · 1,650턴 · 절벽 단어 1,878 + 회화 단어 507 · 단어장 1,586 · 문법 초급 16과 · 루트 181 · 자음 44 · 모음 25 · 성조 5.
 
@@ -24,7 +24,7 @@
 ```
 This app is one of a family of language-specific apps by Universal Talking Lab (Talkverse). Each app is built from scratch for one target language for Korean speakers and is NOT a re-skin: the Thai app has its own script & pronunciation module (44 consonants colour-coded by tone class mid/high/low, 25 vowels short/long/complex, 5 tones with pitch curves, IPA and Korean comparison), its own grammar tools (gendered polite particles ผม/ฉัน · ครับ/ค่ะ switched by learner gender, sentence-final particle emotions, tone rules by consonant class), 173 original conversation episodes (1,650 turns) with recorded male/female-learner audio written for this language, and a vocabulary list measured from a Thai TV-drama dialogue corpus (cliff zones R1 109 · R2 149 · R3 295 · R4 642 words = 80% of dialogue). Content, curriculum and UI flows differ between apps; we keep them separate because learners search for and buy one language at a time.
 ```
-(로그인·데모 계정·인앱 구입·계정 삭제 문단은 `review_notes.md` — 인앱 구입은 새 상품 ID `lang_th_1m`·`_3m`·`_1y`(자동 갱신 구독)·`lang_th_life`, `all_1y`·`all_life` 로 바꿔 적는다.)
+(로그인·데모 계정·인앱 구입·계정 삭제 문단은 `review_notes.md` — 인앱 구입은 새 상품 ID `lang_th_1m`·`_3m`·`_1y`(자동 갱신 구독)·`lang_th_life`, 프로+OPI `lang_th_exam_1m`·`_3m`·`_1y`, `all_1y`·`all_life`.)
 
 ## 3. 스크린샷 순서(첫 두 장은 태국어 고유 화면)
 

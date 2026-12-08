@@ -26,7 +26,7 @@ class Entitlement {
         Plan('lang_th_1m', 1, 3900, listKrw: 5500),
         Plan('lang_th_3m', 3, 9000, listKrw: 12900),
         Plan('lang_th_1y', 12, 19900, listKrw: 28500),
-        Plan('lang_th_life', 0, 49000, listKrw: 69900),
+        Plan('lang_th_life', 0, 65000, listKrw: 92900),
         Plan('lang_th_exam_1m', 1, 5900, exam: true),
         Plan('lang_th_exam_3m', 3, 13500, exam: true),
         Plan('lang_th_exam_1y', 12, 29900, exam: true),
