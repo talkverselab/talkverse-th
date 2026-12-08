@@ -471,3 +471,5 @@ GH_TOKEN=$(gh auth token --user talkverselab) gh run list -R talkverselab/talkve
   명령: `npx wrangler d1 execute talkverse-db --remote --command "DELETE FROM audio_lines WHERE lang='th' AND ((episode='r3_culture_c1' AND turn=12) OR (episode='r4_work_c1' AND turn IN (3,7)))"`
   고친 4줄의 메모(note)는 뜻풀이 원본(content_src)에 옛 글로 남아 있어 번역이 비게 된다 — 번역이 한 바퀴 돈 뒤 extract_content 다시 돌려 빠진 줄만 옮긴다.
 - 화면 찍기: `integration_test/review_shots_test.dart` + `tools/pane_shots.py`, 시뮬레이터 잠금 대기 스크립트로 돌리는 중.
+
+- 12-08 21시: 사용자 승인으로 서버 D1 `audio_lines` 의 태국어 옛 녹음 6줄(r3_culture_c1 12, r4_work_c1 3·7 남·여)을 지움. 지운 뒤 두 편의 줄 수가 저장소 목록과 같음(22·24). 위 「남은 것(사용자 결정)」은 끝.
