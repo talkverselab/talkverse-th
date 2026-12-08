@@ -52,7 +52,11 @@ class OpiPractice {
       if (t != null) {
         return t.replaceAllMapped(_ref, (m) {
           final o = option(slots[m.group(1)], ans[m.group(1)]);
-          return o == null ? (ans[m.group(1)] ?? '') : showText(o['ko'] as String);
+          if (o == null) return ans[m.group(1)] ?? '';
+          // 틀이 꼴을 가리키면(`{칸:을}`) 그 꼴의 번역을 쓴다 — 번역 담당이 꼴마다 문장에 맞춰 옮겼다
+          final form = m.group(2) == null ? null : (o['f'] as Map?)?[m.group(2)] as String?;
+          final ft = form == null ? null : UiLang.content(form);
+          return ft ?? showText(o['ko'] as String);
         });
       }
     }
