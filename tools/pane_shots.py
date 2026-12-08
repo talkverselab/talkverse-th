@@ -16,6 +16,6 @@ for line in p.stdout:
     if 'SHOT:' in line:
         name = line.split('SHOT:', 1)[1].strip()
         path = os.path.join(out, name + '.png')
-        subprocess.run(['xcrun', 'simctl', 'io', udid, 'screenshot', '--type=png', path], check=False)
+        subprocess.run(['xcrun', 'simctl', 'io', udid, 'screenshot', '--type=png', *os.environ.get('SHOT_ARGS', '').split(), path], check=False)
         print(f'>>> saved {path}', flush=True)
 sys.exit(p.wait())
