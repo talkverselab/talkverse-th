@@ -93,8 +93,10 @@ void main() {
     expect(list.every((s) => s.level != 'beg'), isTrue);
     expect(list.first.voices, {'A': 'f', 'B': 'm'});
 
-    final ep1 = list.firstWhere((s) => s.id == 'night.romance.rooftop#1@fm');
-    final ep2 = list.firstWhere((s) => s.id == 'night.romance.rooftop#2@fm');
+    // 12+ 숨김(age_hidden.dart): 취한 장면의 둘째 편은 목록에 없다.
+    expect(list.any((s) => s.id == 'night.romance.rooftop#2@fm'), isFalse);
+    final ep1 = svc.byId('home.romance.elevator#1@fm')!;
+    final ep2 = svc.byId(ep1.next)!;
     expect(svc.isUnlocked(ep2), isFalse);
     await svc.markDone(ep1);
     expect(svc.isUnlocked(ep2), isTrue);

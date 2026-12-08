@@ -89,7 +89,7 @@ class _CourseEpisodeScreenState extends State<CourseEpisodeScreen> {
           FilledButton.icon(
             onPressed: _finish,
             icon: const Icon(Icons.check),
-            label: Text(s.next != null ? tr('완료 · 다음 편 열기') : tr('완료하고 닫기')),
+            label: Text(CourseService.instance.byId(s.next) != null ? tr('완료 · 다음 편 열기') : tr('완료하고 닫기')),
           ),
         ],
       ),

@@ -1,3 +1,4 @@
+import '../data/age_hidden.dart';
 import 'dart:convert';
 
 
@@ -249,7 +250,7 @@ class VocabService {
       var i = 0;
       for (final m in (data['standard'] as List? ?? []).whereType<Map>()) {
         final th = '${m['th'] ?? ''}'.trim();
-        if (th.isEmpty) continue;
+        if (th.isEmpty || AgeHidden.words.contains(th)) continue;
         final existing = _byTh[th];
         if (existing != null && existing.isNotEmpty) {
           _obec.add(existing.first);

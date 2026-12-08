@@ -1,3 +1,4 @@
+import '../data/age_hidden.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart' hide Text;
@@ -92,7 +93,8 @@ class _LoanwordScreenState extends State<LoanwordScreen> {
       ];
       _words = [
         for (final w in (data['words'] as List? ?? []).whereType<Map>())
-          _Word(
+          if (!AgeHidden.words.contains('${w['th'] ?? ''}'.trim()))
+            _Word(
             th: '${w['th'] ?? ''}',
             reading: '${w['reading'] ?? ''}',
             en: '${w['en'] ?? ''}',

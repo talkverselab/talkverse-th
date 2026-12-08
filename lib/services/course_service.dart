@@ -1,3 +1,4 @@
+import '../data/age_hidden.dart';
 import 'dart:convert';
 
 
@@ -168,7 +169,10 @@ class CourseService {
     questions = [for (final x in (q['questions'] as List).cast<Map<String, dynamic>>()) CourseQuestion.fromJson(x)];
     driveOrder = [...((q['meta'] as Map)['drive_order'] as List).cast<String>()];
     driveLabels = (q['drives'] as Map).map((k, v) => MapEntry(k as String, (v as Map)['label'] as String));
-    _all = [for (final x in (s['scripts'] as List).cast<Map<String, dynamic>>()) CourseScript.fromJson(x)];
+    _all = [
+      for (final x in (s['scripts'] as List).cast<Map<String, dynamic>>())
+        if (!AgeHidden.script('${x['key']}', (x['ep'] as num?)?.toInt() ?? 0)) CourseScript.fromJson(x),
+    ];
     final p = await Prefs.getInstance();
     final raw = p.getString(_kAnswers);
     if (raw != null) answers = migrate(json.decode(raw) as Map<String, dynamic>);
