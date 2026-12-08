@@ -45,7 +45,21 @@ class OpiPractice {
       });
 
   /// 한국어 틀 채우기 — {칸} = 보기 이름, {칸:꼴} = 그 꼴, 뒤의 [이/가] 는 받침에 맞춰.
-  static String fillKo(String tpl, Map<String, dynamic> slots, Map<String, String> ans) => tpl.replaceAllMapped(_ref, (m) {
+  /// 번역 화면에서는 틀의 번역을 먼저 찾아 그 안의 칸을 보기 이름의 번역으로 채운다(꼴·조사는 한국어에만 있다).
+  static String fillKo(String tpl, Map<String, dynamic> slots, Map<String, String> ans) {
+    if (!UiLang.isKo) {
+      final t = UiLang.content(tpl);
+      if (t != null) {
+        return t.replaceAllMapped(_ref, (m) {
+          final o = option(slots[m.group(1)], ans[m.group(1)]);
+          return o == null ? (ans[m.group(1)] ?? '') : showText(o['ko'] as String);
+        });
+      }
+    }
+    return _fillKo(tpl, slots, ans);
+  }
+
+  static String _fillKo(String tpl, Map<String, dynamic> slots, Map<String, String> ans) => tpl.replaceAllMapped(_ref, (m) {
         final o = option(slots[m.group(1)], ans[m.group(1)]);
         var w = o == null ? (ans[m.group(1)] ?? '') : ((m.group(2) == null ? null : (o['f'] as Map?)?[m.group(2)] as String?) ?? o['ko'] as String);
         final josa = m.group(3);
