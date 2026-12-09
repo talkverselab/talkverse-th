@@ -90,7 +90,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                       SizedBox(height: 4),
                       Text(
-                        tr('Day 1 · 입문'),
+                        tr('1일째 · 입문'),
                         style: TextStyle(
                           color: AppColors.thongBright,
                           fontSize: 13,
