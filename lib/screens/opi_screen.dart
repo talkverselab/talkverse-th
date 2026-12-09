@@ -179,7 +179,7 @@ class _OpiScreenState extends State<OpiScreen> {
             child: ListTile(
               key: ValueKey('opi-topic-${t['id']}'),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-              title: Text(t['title'] as String, style: const TextStyle(color: AppColors.khram, fontSize: 14.5, fontWeight: FontWeight.w800)),
+              title: Text(_cap(showText(t['title'] as String)), style: const TextStyle(color: AppColors.khram, fontSize: 14.5, fontWeight: FontWeight.w800)),
               subtitle: Text((t['q'] as Map)['ko'] as String, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: AppColors.thongDeep, fontSize: 12.5)),
               trailing: locked ? const LockBadge(size: 18) : const Icon(Icons.chevron_right, color: AppColors.thongDeep),
               onTap: () => _open(i),
@@ -270,7 +270,7 @@ class _OpiPracticeScreenState extends State<OpiPracticeScreen> {
     final t = widget.topic;
     return Scaffold(
       backgroundColor: AppColors.cream,
-      appBar: AppBar(title: Text('${tr('실전연습')} · ${t['title']}')),
+      appBar: AppBar(title: Text('${tr('실전연습')} · ${_cap(showText(t['title'] as String))}')),
       body: !_loaded
           ? const Center(child: CircularProgressIndicator(color: AppColors.kluayMai))
           : ListView(padding: EdgeInsets.fromLTRB(16, 8, 16, 24 + bottomInset(context)), children: [
@@ -440,3 +440,6 @@ class _OpiPracticeScreenState extends State<OpiPracticeScreen> {
         ),
       );
 }
+
+/// 주제 제목 첫 글자를 대문자로 — 번역 사전이 같은 낱말(「가족」→ family)을 소문자 뜻풀이로 갖고 있어서(2026-12-10 uk 3차 검토)
+String _cap(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
