@@ -132,7 +132,7 @@ class _SenseCourseScreenState extends State<SenseCourseScreen> {
       final locked = !Entitlement.senseLevelFree(lvNo) && !Entitlement.premium;
       children.add(Padding(
         padding: const EdgeInsets.fromLTRB(2, 18, 2, 8),
-        child: Text('${SenseCourse.label(lv['id'])}  ${lv['title']}',
+        child: Text('${SenseCourse.label(lv['id'])}  ${showText(lv['title'] as String)}',
             style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.khram)),
       ));
       var n = 1;
@@ -171,11 +171,13 @@ class _SenseCourseScreenState extends State<SenseCourseScreen> {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
                 child: Row(children: [
-                  SizedBox(
-                    width: 44,
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(minWidth: 44),   // 번역 화면의 「Reference」가 두 줄로 쪼개지지 않게(2026-12-10)
                     child: Text(isRef(ls) ? tr('참고') : trf('{0}회', [n]),
+                        softWrap: false,
                         style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.kluayMaiDeep)),
                   ),
+                  const SizedBox(width: 8),
                   Expanded(
                     child: Text(ls['title'] as String,
                         style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.khram)),

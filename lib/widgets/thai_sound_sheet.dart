@@ -132,7 +132,8 @@ class _ThaiSoundDetailState extends State<ThaiSoundDetail> {
               const SizedBox(height: 12),
               _section(tr('🗣 이렇게 낸다'), '${t.how}\n${tr('성조 부호')}: ${t.mark}', color),
               const SizedBox(height: 12),
-              _section(tr('🇰🇷 한국어와 비교'), t.kor, color),
+              // 번역 화면: 비교 글은 그 언어 소리에 빗대어 옮겨 두었으므로 「한국어와 비교」 대신 「이렇게 낸다」 제목을 쓴다
+              _section(UiLang.isKo ? tr('🇰🇷 한국어와 비교') : tr('🗣 이렇게 낸다'), t.kor, color),
             ] else if (p != null) ...[
               _section(tr('👄 소리나는 곳 · 입모양'), p.place, color),
               if (p.pos != null) ...[
@@ -159,7 +160,10 @@ class _ThaiSoundDetailState extends State<ThaiSoundDetail> {
                 ],
               ],
               const SizedBox(height: 12),
-              _section(tr('🇰🇷 한국어와 비교'), trf('비슷한 소리: {0}\n\n{1}', [p.korSim, p.korDiff]), color),
+              if (UiLang.isKo)
+                _section(tr('🇰🇷 한국어와 비교'), trf('비슷한 소리: {0}\n\n{1}', [p.korSim, p.korDiff]), color)
+              else if (p.korDiff.isNotEmpty)
+                _section(tr('🗣 이렇게 낸다'), p.korDiff, color),
               if (p.finalNote.isNotEmpty) ...[
                 const SizedBox(height: 12),
                 _section(tr('🔚 받침으로 올 때'), p.finalNote, color),
@@ -176,7 +180,7 @@ class _ThaiSoundDetailState extends State<ThaiSoundDetail> {
   Widget _section(String title, String body, Color color) => _Box(
         title: title,
         color: color,
-        child: Text(body, style: const TextStyle(fontSize: 13.5, height: 1.55, color: AppColors.khram)),
+        child: Text(showText(body), style: const TextStyle(fontSize: 13.5, height: 1.55, color: AppColors.khram)),
       );
 }
 
