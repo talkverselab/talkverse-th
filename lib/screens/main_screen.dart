@@ -49,6 +49,8 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int _index = 0;
 
+  // 같은 위젯을 다시 쓰므로 표시 언어가 바뀌면 KeyedSubtree(언어·뜻풀이 묶음 판)로 새로 그린다 —
+  // 앱 루트의 Navigator 는 GlobalKey 라 언어를 바꿔도 이 화면 상태가 남아 홈 카드가 옛 언어로 남았다(12-09 화면 리뷰).
   static final List<Widget> _screens = [
     HomeScreen(),
     LearnScreen(),
@@ -82,7 +84,7 @@ class _MainScreenState extends State<MainScreen> {
     // 폰(한 화면): 하단 탭 + 내용 전체 화면
     if (!isWide(context)) {
       return Scaffold(
-        body: _screens[_index],
+        body: ValueListenableBuilder<int>(valueListenable: UiLang.contentRev, builder: (_, rev, _) => KeyedSubtree(key: ValueKey('${UiLang.code}/$rev'), child: _screens[_index])),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _index,
           onDestinationSelected: (i) => setState(() => _index = i),
@@ -145,7 +147,7 @@ class _MainScreenState extends State<MainScreen> {
                   ),
                 ),
                 const VerticalDivider(width: 1, color: AppColors.thong),
-                SizedBox(width: left, child: IndexedStack(index: _index, children: _screens)),
+                SizedBox(width: left, child: ValueListenableBuilder<int>(valueListenable: UiLang.contentRev, builder: (_, rev, _) => KeyedSubtree(key: ValueKey('${UiLang.code}/$rev'), child: IndexedStack(index: _index, children: _screens)))),
                 const VerticalDivider(width: 1, color: AppColors.thong),
                 Expanded(
                   child: ClipRect(

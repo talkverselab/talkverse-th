@@ -48,6 +48,10 @@ class UiLang {
   /// 바뀌면 앱 전체를 다시 그린다(embed.dart 가 듣는다).
   static final ValueNotifier<String> notifier = ValueNotifier<String>('ko');
 
+  /// 뜻풀이 묶음을 새로 받아 바꿔 끼울 때마다 1씩 오른다 — 이미 그려진 탭 화면이 듣고 다시 그린다
+  /// (첫 실행에 언어를 고른 뒤 묶음이 늦게 도착하면 홈 카드 제목이 한국어로 남았다, 12-09).
+  static final ValueNotifier<int> contentRev = ValueNotifier<int>(0);
+
   static const _key = 'ui_lang', _oldKey = 'app_lang'; // 옛 값 ko·en·ja·zh(4개 언어 때)
   static Map<String, String> _s = const {};
 
@@ -136,6 +140,7 @@ class UiLang {
     _t = t;
     _content = got;
     _memo.clear();
+    if (!fetch) contentRev.value++;
     if (fetch && want != 'ko') {
       if (want != 'en') _fetchContent('en').ignore();
       _fetchContent(want).ignore();
