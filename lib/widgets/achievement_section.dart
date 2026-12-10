@@ -45,7 +45,7 @@ class AchievementSection extends StatelessWidget {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Row(children: [
                         Expanded(child: Text('${a.emoji} ${tr(a.title)}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.khram))),
-                        Text('${a.unit == '일' ? trf('{0}일', ['${a.done}/${a.total}']) : '${a.done}/${a.total}${tr(a.unit)}'} · ${a.pct}%${a.complete ? ' 🏅' : ''}', style: const TextStyle(fontSize: 12, color: AppColors.thongDeep)),
+                        Text('${a.unit == '일' ? trf('{0}일', ['${a.done}/${a.total}']) : '${a.done}/${a.total}${UiLang.isKo ? '' : ' '}${tr(a.unit)}'} · ${a.pct}%${a.complete ? ' 🏅' : ''}', style: const TextStyle(fontSize: 12, color: AppColors.thongDeep)),
                       ]),
                       const SizedBox(height: 4),
                       ClipRRect(

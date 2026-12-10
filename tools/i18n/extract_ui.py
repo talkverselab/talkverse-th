@@ -89,6 +89,9 @@ def main():
     keys, old = scan(), old_dicts()
     extra = ROOT / 'data/i18n/extra_keys.json'
     more = json.loads(extra.read_text(encoding='utf-8')) if extra.exists() else []
+    # 커리큘럼 단계 제목·설명은 자료 파일에만 있어 tr() 괄호로 안 잡힌다 — 묶음 파일에서 직접 읽는다(2026-12-10 uk: 번역 화면에 한국어로 나옴)
+    cur = json.loads((ROOT / 'assets/curriculum_th.json').read_text(encoding='utf-8'))
+    more = list(more) + [x for st in cur.get('stages', []) for x in (st.get('title', ''), st.get('desc', '')) if HAN.search(x)]
     allk = sorted(set(keys) | {k for d in old.values() for k in d if HAN.search(k)} | set(more))
     out = ROOT / 'data/i18n/ui_src.json'
     out.parent.mkdir(parents=True, exist_ok=True)
