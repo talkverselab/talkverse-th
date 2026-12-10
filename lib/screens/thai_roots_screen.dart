@@ -405,7 +405,7 @@ class RootFamilySheet extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '${root.th}  ${root.reading}',
+                      AppLangPrefs.isKo ? '${root.th}  ${root.reading}' : root.th, // 한글 독음은 한국어 화면만
                       style: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w900,

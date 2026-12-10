@@ -223,7 +223,7 @@ class _ThaiSoundChartScreenState extends State<ThaiSoundChartScreen> {
   }
 
   List<_Item> _toneItems(ThaiPhonetics ph) => [
-        for (final t in ph.tones) _Item(t.sample, _roman ? t.ipa : '${t.name} · ${t.gloss}', _toneColor[t.id]!, t.sample, '${t.name} (${t.th}) · ${t.gloss}', tone: t),
+        for (final t in ph.tones) _Item(t.sample, _roman ? t.ipa : '${showText(t.name)} · ${showText(t.gloss)}', _toneColor[t.id]!, t.sample, '${showText(t.name)} (${t.th}) · ${showText(t.gloss)}', tone: t),
       ];
 }
 

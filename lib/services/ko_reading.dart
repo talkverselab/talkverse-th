@@ -54,8 +54,9 @@ class KoReadingPrefs {
   }
 
   /// 한글 → 한글+성조 → 로마자 → 숨김 → 한글 … 순환.
-  static Future<void> toggle() => set(ReadingStyle
-      .values[(style.value.index + 1) % ReadingStyle.values.length]);
+  static Future<void> toggle() => !AppLangPrefs.isKo
+      ? set(style.value == ReadingStyle.off ? ReadingStyle.roman : ReadingStyle.off) // 번역 화면: 로마자 ↔ 숨김
+      : set(ReadingStyle.values[(style.value.index + 1) % ReadingStyle.values.length]);
 
   /// 켤 때 격려 안내(사용자 지시 2026-11-07) — 앱바 버튼·회화 칩·프로필이 함께 쓴다.
   static void encourage(BuildContext context) {
@@ -71,7 +72,8 @@ class KoReadingPrefs {
     await set(on ? ReadingStyle.ko : ReadingStyle.off);
   }
 
-  static String label(ReadingStyle s) => switch (s) {
+  // 번역 화면은 독음이 늘 로마자로 나온다(KoReadingText) — 단추도 「ABC」(uk 12-10 「한」 단추)
+  static String label(ReadingStyle s) => !AppLangPrefs.isKo ? 'ABC' : switch (s) {
         ReadingStyle.ko => tr('한'),
         ReadingStyle.koTone => tr('한ˊ'),
         ReadingStyle.roman => 'ABC',

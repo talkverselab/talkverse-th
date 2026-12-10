@@ -130,7 +130,7 @@ class _ThaiSoundDetailState extends State<ThaiSoundDetail> {
             if (t != null) ...[
               _Box(title: tr('🎵 음높이'), color: color, child: _ToneCurve(contour: t.contour, color: color)),
               const SizedBox(height: 12),
-              _section(tr('🗣 이렇게 낸다'), '${t.how}\n${tr('성조 부호')}: ${t.mark}', color),
+              _section(tr('🗣 이렇게 낸다'), '${showText(t.how)}\n${tr('성조 부호')}: ${showText(t.mark)}', color),
               const SizedBox(height: 12),
               // 번역 화면: 비교 글은 그 언어 소리에 빗대어 옮겨 두었으므로 「한국어와 비교」 대신 「이렇게 낸다」 제목을 쓴다
               _section(UiLang.isKo ? tr('🇰🇷 한국어와 비교') : tr('🗣 이렇게 낸다'), t.kor, color),

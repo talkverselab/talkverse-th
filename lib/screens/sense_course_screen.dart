@@ -264,7 +264,7 @@ class _SenseLessonScreenState extends State<SenseLessonScreen> {
     return Scaffold(
       backgroundColor: AppColors.cream,
       appBar: AppBar(
-        title: Text('${SenseCourse.label(lv['id'])} · ${isRef ? tr('참고') : trf('{0}회', [n])}  ${ls['title']}', overflow: TextOverflow.ellipsis),
+        title: Text('${SenseCourse.label(lv['id'])} · ${isRef ? tr('참고') : trf('{0}회', [n])}  ${showText(ls['title'] as String)}', overflow: TextOverflow.ellipsis),
         actions: const [KoReadingToggleAction()],
       ),
       body: ListView(
@@ -381,7 +381,12 @@ class _Memorize extends StatelessWidget {
     final jaStyle = thStyle(fontSize: 20, height: 1.45);
     const koStyle = TextStyle(fontSize: 14, color: AppColors.khram, height: 1.45);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      if (video.isNotEmpty) ...[LessonVideo(url: video), const SizedBox(height: 12)],   // 영상 없으면 칸을 안 보임(심사 — 자리표시 금지, 2026-11-22)
+      if (video.isNotEmpty) ...[
+        LessonVideo(url: video),
+        // 영상 자막은 한국어로 박혀 있다 — 번역 화면에 한 줄 안내(uk 12-10, 사용자 결정 전까지)
+        if (!UiLang.isKo) Padding(padding: const EdgeInsets.only(top: 4), child: Text(tr('영상은 한국어로 되어 있어요.'), style: const TextStyle(fontSize: 11.5, color: AppColors.khramLight))),
+        const SizedBox(height: 12),
+      ],   // 영상 없으면 칸을 안 보임(심사 — 자리표시 금지, 2026-11-22)
       Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(color: AppColors.creamDeep, borderRadius: BorderRadius.circular(10)),

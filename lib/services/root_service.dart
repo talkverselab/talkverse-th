@@ -157,20 +157,20 @@ class RootService {
     final curated = _pieces[piece];
     if (curated != null) return curated;
     final r = _byTh[piece];
-    if (r != null) return r.ko.split(',').first.trim();
+    if (r != null) return r.ko; // 뜻 전체 — 화면 언어로 옮긴 뒤 첫 뜻만(pieceLabel)
     final v = VocabService.instance.lookup(piece);
-    if (v != null) return v.ko.split(',').first.trim();
+    if (v != null) return v.ko;
     return null;
   }
 
   /// 조각 뜻 (없으면 [unknownLabel]).
   String pieceLabel(RootPiece p) =>
-      (p.ko == null || p.ko!.isEmpty) ? unknownLabel : p.ko!;
+      (p.ko == null || p.ko!.isEmpty) ? unknownLabel : showText(p.ko!).split(',').first.trim(); // 번역 화면은 뜻풀이 묶음으로(uk 12-10)
 
   /// 분해 공식 — 예: '방 + 물 ⇒ 화장실'. 루트 자체면 뜻만.
   String formula(String word, String root, String ko) {
     final w = word.split('/').first.trim();
-    final first = ko.split(RegExp(r'[,;·]')).first.trim();
+    final first = showText(ko).split(RegExp(r'[,;·]')).first.trim();
     if (w == root) return first;
     final parts = breakdown(w, root);
     if (parts.length < 2) return first;
