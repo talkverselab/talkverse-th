@@ -1,3 +1,10 @@
+# 2026-12-10 저녁 메모 — 영어 네 곳 확인(uk EN_SCREEN_CHECK) 끝, 세션 닫음
+
+- **빌드**: 안드 Zealot 126 https://apps.talkverse.uk/ys3pY/1319 · iOS TestFlight 2612101744 (f407cb4).
+- **고친 것**: 어근 분해식(아니다 + … ⇒ …)·머리 한글 독음, 성조 탭·성조 시트 문구, 언어감각 회차 제목, 영상 아래 「The video is in Korean」(번역 화면만), 독음 단추 번역 화면은 ABC(로마자↔숨김), 영어 1 episode 단수·every month. 홈 메뉴 언어 전환은 KeyedSubtree 로 이미 다시 그려짐(컷 00 확인).
+- **남은 것(uk 12-10 18:50 「토큰 아끼기」로 안 함)**: 고친 뒤 다시 찍기 — `integration_test/en_check_test.dart`(커밋됨)로 `HANGUL:` 줄이 0 인지 확인. 컷 `~/talkverse/READY/shots/th/en_check/` 는 고치기 전 것.
+- `tools/tone_pipeline/tone_loose.json`·`ios/Flutter/AppFrameworkInfo.plist` 미커밋 변경은 이 일과 무관(출처 미확인, 그대로 둠).
+
 # 2026-12-10 메모 — 세션 닫음(uk 「화면 리뷰 끝난 세션은 닫기」)
 
 - **최종 빌드**: 안드 Zealot 125 https://apps.talkverse.uk/ys3pY/1254 · iOS TestFlight 2612101108 (둘 다 18f6e88). 서버 원고 rev 34(script_rev.json).
