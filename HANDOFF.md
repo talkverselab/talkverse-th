@@ -1,11 +1,12 @@
 # 2026-12-10 메모 — 세션 닫음(uk 「화면 리뷰 끝난 세션은 닫기」)
 
-- **최종 빌드**: 안드 Zealot 124 https://apps.talkverse.uk/ys3pY/1207 · iOS TestFlight 2612100151 (둘 다 fe45875). 서버 원고 rev 32(script_rev.json).
-- **화면 리뷰**: uk 3차 통과(`~/talkverse/READY/shots/th/`, REVIEW.md). 3차 지적(소리표 비교 칸·언어감각 제목 번역 7cb52ea, Reference 줄바꿈, OPI 제목 대문자 d37cbd5)은 빌드 124 에 들어 있음 — **확인 컷은 아직 안 찍음**(다시 열면 en 소리표·언어감각·OPI 세 장).
+- **최종 빌드**: 안드 Zealot 125 https://apps.talkverse.uk/ys3pY/1254 · iOS TestFlight 2612101108 (둘 다 18f6e88). 서버 원고 rev 34(script_rev.json).
+- **12-10 낮 추가(uk 재요청)**: 커리큘럼 단계 설명 4문장·문장 단계 응원 5문장·성과 단위(회·편)가 번역 화면에 한국어로 나오던 것 고침 — `extract_ui.py` 가 assets/curriculum_th.json 단계 제목·설명을 직접 읽고, 변수로 넘기는 문구는 data/i18n/extra_keys.json. 자료 파일 전체를 훑어 다른 빠짐 없음 확인. 4차 확인 컷(READY/shots/th/check_4th.jpg) 통과.
+- **화면 리뷰**: uk 3차 통과(`~/talkverse/READY/shots/th/`, REVIEW.md). 3차 지적(소리표 비교 칸·언어감각 제목 번역 7cb52ea, Reference 줄바꿈, OPI 제목 대문자 d37cbd5) — 4차 확인 컷으로 확인함.
 - **번역**: 학습 글 전 갈래 × 20개 언어 빠짐 0(42f0591 · 05bba71). 작업판 `build/tr_work` → `~/.cache/th_tr_work`(지침 EXTRA_BRIEF.md, 검사 check.py). 새 줄이 생기면 `TR_AREAS=… content_work.py split|merge <코드>` → `pack_content.py --upload`.
 - **코스 원문 오류 14줄 고침**(fe45875): 시각(สี่ทุ่ม·ห้าทุ่ม·ตีหนึ่ง)·이름(มิว·มินจี)·오타. 코스는 기기 음성만 써서 음성 재생성 없음.
 - **남은 작은 것**: ① 원문 의심 줄 목록 `~/.cache/th_tr_work/SOURCE_ISSUES_recovered.txt`(회화 해설 메모 섞임 등, 급하지 않음) ② OPI 「조용함」 보기에 「~다」 꼴 없음(번역 화면에서 낱말 뜻이 들어감) ③ `integration_test/review_shots_test.dart` 는 미커밋 화면 찍기 시험(필요하면 커밋) ④ 권한 설정 새 파일은 사용자가 아직 설치 안 함.
-- **다시 열면**: `~/logs/rc/start_th_lab.sh` → CHANGES.md·VI_STANDARD.md 읽기 → 확인 컷 세 장(wait_turn.sh th) → uk 지시 대기.
+- **다시 열면**: `~/logs/rc/start_th_lab.sh` → CHANGES.md·VI_STANDARD.md 읽기 → uk 지시 대기.
 
 # 2026-11-23 메모
 
