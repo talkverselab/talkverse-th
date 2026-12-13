@@ -1,3 +1,13 @@
+# 2026-12-13 메모 — 외부 앱 리뷰(26개 언어) 수정 + L0 상황 지도 (uk RELAY_from_uk_20261213.md)
+
+- **빌드**: 안드 Zealot 127 https://apps.talkverse.uk/ys3pY/1372 (3c1cdde, CI 통과 — Gradle 그대로), PC 백업함. iOS 는 올리지 않음(통합 앱은 uk). 서버 원고 rev 35.
+- **고친 것(high·mid)**: 구매·복원 예외·20초 제한 · 기한 지난 구독 복원으로 안 셈 · 영수증 400 만 버림 · 종합 이용권 칸 합침 · 로그인·탈퇴 시간 제한 · 로그아웃·탈퇴 때 usage_log 비움(공용 원본 복사) · 탈퇴 창 구독 해지 안내 · 결제창 X·「설정」·혜택 줄 기호 풀어 씀 · 환불 문구 스토어 정책 · REQUEST_INSTALL_PACKAGES·FileProvider·앱 안 업데이트 코드 삭제 · iOS 권한 창 영어 기본+ko.lproj · 홈 불꽃·프로필 실제값 · 진행 탭 새 회화 · 이름 없으면 Alex/Stella · 시작 받기 시간 제한·main try · 뒤로 가면 소리·녹음 멈춤 · 듀오 좌우 여백(vi 틀) · 태국어 음성 없음 안내 · ContentStore 해시 확인 · 스토어 개인정보 답 문서에 제품 상호작용.
+- **L0 상황 지도**: 서버 그림 art/map/th/l0_town.jpg → assets/images/map/(종교 건물·국기·글자 없음 확인), 장소 10곳 ko 자리 그대로, 17묶음은 빈도순 묶음 그대로 두고 장소·상황 이름만 붙임(문장·진도 그대로). 새 문구 21개는 Sonnet 번역(my·km·lo·kk·mn 원어민 확인 권장).
+- **해당 없음 1**: Gradle/AGP(이 조합으로 CI 빌드 성공).
+- **남김 7(사용자 결정)**: ① 이메일 로그인 상시 노출(심사 데모 계정용) ② 첫 실행 묻지 않고 내려받기·「나중에」도 계속(사용자 11-04 지시와 충돌) ③ 키 파일 없으면 디버그 키 서명(키·CI 결정) ④ PrivacyInfo.xcprivacy(스토어 답과 함께) ⑤ 스토어 콘솔 개인정보 답 반영 ⑥ 진행 중 화면 PopScope(어느 화면인지) ⑦ ScriptSync 한 번에 바꾸기(원고 구조).
+- **화면 확인 못 함**: 공용 시뮬레이터 F31F852B 가 없어졌고 지금 켜진 CL-iPhone/iPad 는 다른 세션 것일 수 있어 안 씀 → `integration_test/l0_map_check_test.dart`(지도·핀 시트·결제창 컷)로 다음에 찍기.
+- 미커밋 `tools/tone_pipeline/tone_loose.json`·`ios/Flutter/AppFrameworkInfo.plist` 는 이 일과 무관(그대로).
+
 # 2026-12-10 저녁 메모 — 영어 네 곳 확인(uk EN_SCREEN_CHECK) 끝, 세션 닫음
 
 - **빌드**: 안드 Zealot 126 https://apps.talkverse.uk/ys3pY/1319 · iOS TestFlight 2612101744 (f407cb4).
