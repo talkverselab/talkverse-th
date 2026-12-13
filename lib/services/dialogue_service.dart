@@ -109,6 +109,9 @@ class Dialogue {
   /// 이용권 없이 열리는 편(편 파일의 `free` — tools/free_mark.py, 서버 원고로 바꿀 수 있음).
   final bool free;
   final String? art; // 편 대표 장면 그림 URL(나중에 채움)
+  /// 묶음 태그(편 파일의 `series`, 예: 「토크버스 필수 회화」) — 서버 원고에서 오며, 값이 있는 편은 회화 목록 맨 위 줄에 「★ 필수」와 함께 보인다. 편 id 는 코드에 없다(2026-12-14).
+  final String series;
+  bool get essential => series.isNotEmpty;
   const Dialogue({
     required this.id,
     required this.region,
@@ -125,6 +128,7 @@ class Dialogue {
     this.draft = false,
     this.free = false,
     this.art,
+    this.series = '',
   });
   factory Dialogue.fromJson(Map<String, dynamic> j) => Dialogue(
         id: j['id'] as String,
@@ -142,6 +146,7 @@ class Dialogue {
         draft: j['draft'] == true,
         free: j['free'] == true,
         art: j['art'] as String?,
+        series: (j['series'] as String? ?? '').trim(),
       );
   bool get isChat => kind == 'chat';
 
@@ -287,17 +292,29 @@ class DialogueService {
   /// 레벨·주제의 편 목록(편 순서대로).
   List<Dialogue> list({String? region, String? island}) {
     final r = region ?? _level;
-    final out = _byId.values.where((d) => d.region == r && (island == null || d.island == island)).toList();
+    final out = _byId.values.where((d) => !d.essential && d.region == r && (island == null || d.island == island)).toList();
     out.sort((a, b) => a.orderKey.compareTo(b.orderKey));
+    return out;
+  }
+
+  /// 묶음 태그가 달린 편(필수 회화) — 묶음 이름별, 편 id 순. 회화 목록 맨 위 줄에 쓴다. 태그가 없어진 편은 주제 목록으로 내려간다.
+  Map<String, List<Dialogue>> get essentials {
+    final out = <String, List<Dialogue>>{};
+    for (final d in _byId.values.where((d) => d.essential)) {
+      (out[d.series] ??= []).add(d);
+    }
+    for (final l in out.values) {
+      l.sort((a, b) => a.id.compareTo(b.id));
+    }
     return out;
   }
 
   /// 레벨별 주제 목록(편이 있는 주제만, 고정 순서).
   List<String> islandsOf(String region) {
-    final has = _byId.values.where((d) => d.region == region).map((d) => d.island).toSet();
+    final has = _byId.values.where((d) => !d.essential && d.region == region).map((d) => d.island).toSet();
     return islands.where(has.contains).toList();
   }
 
-  int count(String region) => _byId.values.where((d) => d.region == region).length;
+  int count(String region) => _byId.values.where((d) => !d.essential && d.region == region).length;
   int get total => _byId.length;
 }

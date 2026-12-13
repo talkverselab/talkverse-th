@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""토크버스 필수 회화 원고(data/review/tv/tv_th_draft.json) → 앱 편 파일(assets/data/dialogues/R1/<주제>/tv_0N.json).
+  ~/.venvs/th/bin/python tools/newdlg/tv_to_app.py
+· 태그 "series": "토크버스 필수 회화" — 앱은 이 값이 있는 편을 회화 목록 맨 위 줄에 「★ 필수」와 함께 보인다(편 id 는 코드에 없다). 서버 원고에서 값을 빼면 주제 목록으로 내려간다.
+· 학습자(อเล็กซ์) = A({name}). 여자판은 A 줄만 ผม→ฉัน · ครับ→ค่ะ/คะ (상대 남자 인물의 ครับ 은 그대로)."""
+import json, re, sys
+from pathlib import Path
+R = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(R / 'tools'))
+import rd_th, add_lemmas
+META = {'tv_01': ('life', 'short', '🔢', '카페 계산대. 손님들이 직원 민트에게 전화번호를 묻는다.', 'Must-know numbers dialogue: counting 1-10 and reading phone numbers'),
+        'tv_02': ('friends', 'chat', '⏰', '저녁, 카페 앞에서 친구 제이를 기다리며 주고받는 메시지.', 'Must-know time dialogue: โมง · ทุ่ม · บ่าย'),
+        'tv_03': ('friends', 'short', '📅', '친구 프래에게 데이트한 사람을 언제 다시 만나는지 묻는다. 프래는 요일마다 핑계가 있다.', 'Must-know days dialogue: วันจันทร์ to วันอาทิตย์'),
+        'tv_04': ('survival', 'short', '💵', '야시장 노점. 태국 돈이 낯선 A와 아주머니.', 'Must-know money dialogue: บาท · สิบ ร้อย พัน · ยี่สิบ'),
+        'tv_05': ('life', 'short', '🏢', '방을 구하러 온 A와 중개인 눔.', 'Must-know big numbers dialogue: พัน หมื่น แสน ล้าน')}
+Q = r'(ไหม|มั้ย|เหรอ|หรอ|หรือเปล่า|หรือยัง|ล่ะ|อะไร|ที่ไหน|ไหน|ยังไง|เท่าไร|เท่าไหร่|ใคร|เมื่อไหร่|กี่[ก-๙]+)'
+
+
+FIX = [('옴리까 노', '아메리까노'), ('꽤', '깨우'), ('쏫러버리', '싸뜨러버리'), ('버 톤', '버토'), ('완 짯', '완 짠'), ('포핫바디', '프르핫싸버디'), ('포핫', '프르핫'),
+       ('헝 남나', '헝남 나'), ('다우 캐', '다운 캐'), ('카 쑤안 끌랑드안 라', '카 쑤안끌랑 드안 라'), ('카 쑤안끌랑', '카쑤안끌랑')]   # 독음 도구가 틀리게 읽는 낱말(눈으로 확인 2026-12-14)
+LFIX = {'จันทร์': '짠', 'แก้ว': '깨우', 'พฤหัส': '프르핫', 'พฤหัสบดี': '프르핫싸버디', 'ดาวน์': '다운', 'อเมริกาโน่': '아메리까노', 'สตรอว์เบอร์รี': '싸뜨러버리'}
+
+
+def fix(r):
+    for a, b in FIX: r = r.replace(a, b)
+    return r
+
+
+def lem(th):
+    out = add_lemmas.lemmas_of(th.replace('ห้องน้ำหน้าปากซอย', 'ห้องน้ำ หน้า ปากซอย'))
+    return [[a, b, LFIX.get(a, c)] for a, b, c in out]
+
+
+def female(s):
+    s = re.sub(r'(นะ|สิ)ครับ', r'\1คะ', s); s = re.sub(Q + r'ครับ', r'\1คะ', s)
+    return s.replace('ครับ', 'ค่ะ').replace('ผม', 'ฉัน')
+
+
+for e in json.load(open(R / 'data/review/tv/tv_th_draft.json', encoding='utf-8')):
+    island, kind, emoji, scene, goal = META[e['id']]
+    sp = {'อเล็กซ์': 'A'}; names = {'A': '{name}'}
+    for l in e['lines']:
+        if l['sp'] not in sp:
+            sp[l['sp']] = 'BCDE'[len(sp) - 1]; names[sp[l['sp']]] = l['sp']
+    turns = []
+    for i, l in enumerate(e['lines'], 1):
+        th = l['th']; t = {'num': i, 'speaker': sp[l['sp']], 'th': th, 'rd': fix(rd_th.rd(th)), 'ko': l['ko'], 'note': '', 'tags': [], 'new': [], 'lemmas': lem(th)}
+        if sp[l['sp']] == 'A' and female(th) != th:
+            t['th_f'] = female(th); t['rd_f'] = fix(rd_th.rd(t['th_f']))
+        if kind == 'chat': t['ui'] = 'bubble'
+        turns.append(t)
+    ep = {'id': e['id'], 'written_by': 'c', 'region': 'R1', 'island': island, 'kind': kind, 'draft': False, 'purpose': [island], 'domain': [island],
+          'title': e['ko_title'], 'emoji': emoji, 'scene': scene, 'where': '채팅' if kind == 'chat' else '', 'speakers': names,
+          'register': 'chat' if kind == 'chat' else 'polite', 'twist': len(turns), 'twist_type': 'reveal', 'flags': [], 'goal': goal,
+          'expressions': [], 'stats': {}, 'series': '토크버스 필수 회화', 'free': True, 'turns': turns}
+    out = R / 'assets/data/dialogues/R1' / island / f"{e['id']}.json"
+    out.write_text(json.dumps(ep, ensure_ascii=False, indent=1) + '\n', encoding='utf-8'); print(out.relative_to(R), len(turns), names)

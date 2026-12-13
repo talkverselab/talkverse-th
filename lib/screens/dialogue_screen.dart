@@ -37,6 +37,17 @@ class _DialogueHomeScreenState extends State<DialogueHomeScreen> {
     DialogueService.instance.ensureLoaded().then((_) {
       if (mounted) setState(() => _loading = false);
     });
+    DialogueService.instance.revision.addListener(_onRevision); // 서버 원고가 바뀌면(필수 태그 포함) 목록을 다시 그린다
+  }
+
+  void _onRevision() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    DialogueService.instance.revision.removeListener(_onRevision);
+    super.dispose();
   }
 
   @override
@@ -76,6 +87,12 @@ class _DialogueHomeScreenState extends State<DialogueHomeScreen> {
           : ListView(
               padding: EdgeInsets.fromLTRB(16, 8, 16, 24 + bottomInset(context)),
               children: [
+                // 맨 위 줄: 서버 원고에 묶음 태그(series)가 달린 편 — 「★ 필수」(편 id 는 코드에 없다, 2026-12-14)
+                for (final e in svc.essentials.entries) ...[
+                  _EssentialHeader(series: e.key, count: e.value.length),
+                  for (final d in e.value) _EssentialTile(dialogue: d),
+                  const SizedBox(height: 10),
+                ],
                 TodayCut(level: level),
                 const SizedBox(height: 10),
                 for (final lv in DialogueService.levels)
@@ -135,6 +152,61 @@ class TodayCut extends StatelessWidget {
       child: wide
           ? Row(crossAxisAlignment: CrossAxisAlignment.center, children: [Expanded(flex: 5, child: cut), const SizedBox(width: 14), Expanded(flex: 6, child: info)])
           : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [cut, const SizedBox(height: 10), info]),
+    );
+  }
+}
+
+/// 「★ 필수」 뱃지.
+class EssentialBadge extends StatelessWidget {
+  const EssentialBadge({super.key});
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+        decoration: BoxDecoration(color: AppColors.kluayMai, borderRadius: BorderRadius.circular(999)),
+        child: Text('★ ${tr('필수')}', style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w900, color: Colors.white)),
+      );
+}
+
+class _EssentialHeader extends StatelessWidget {
+  final String series;
+  final int count;
+  const _EssentialHeader({required this.series, required this.count});
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(4, 4, 4, 6),
+        child: Row(children: [
+          Flexible(child: Text('★ ${tr(series)}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.kluayMaiDeep))),
+          const SizedBox(width: 8),
+          Text(trf('{0}편', [count]), style: const TextStyle(fontSize: 11, color: AppColors.thongDeep)),
+        ]),
+      );
+}
+
+class _EssentialTile extends StatelessWidget {
+  final Dialogue dialogue;
+  const _EssentialTile({required this.dialogue});
+  @override
+  Widget build(BuildContext context) {
+    final d = dialogue;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      decoration: BoxDecoration(color: AppColors.cream, border: Border.all(color: AppColors.kluayMai, width: 1.4), borderRadius: BorderRadius.circular(14), boxShadow: kCutShadow),
+      child: Material(
+        color: Colors.transparent,
+        child: ListTile(
+          onTap: () async {
+            if (await Entitlement.gate(context, Entitlement.dialogueFree(d)) && context.mounted) openPane(context, (_) => DialogueScreen(dialogue: d));
+          },
+          leading: Text(d.emoji, style: const TextStyle(fontSize: 24)),
+          title: Row(children: [
+            const EssentialBadge(),
+            const SizedBox(width: 6),
+            Expanded(child: Text('${d.title}${DialogueService.instance.isDone(d.id) ? ' ✓' : ''}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.khram))),
+          ]),
+          subtitle: Text('${d.isChat ? '💬 ' : ''}${d.sceneShown}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, color: AppColors.thongDeep, height: 1.3)),
+          trailing: !Entitlement.dialogueOpen(d) ? const LockBadge() : Text(trf('{0}턴', [d.turns.length]), style: const TextStyle(fontSize: 11, color: AppColors.thongDeep)),
+        ),
+      ),
     );
   }
 }
