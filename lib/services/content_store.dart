@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart';
+
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import '../core/embed_env.dart';
@@ -98,9 +100,14 @@ class ContentStore {
         if (curFiles[e.key] == e.value) continue;
         final body = await _get('$_remote${e.key}?v=${e.value}');
         json.decode(body); // 깨진 JSON 은 쓰지 않는다
+        // 목록의 해시와 맞을 때만, 임시 파일에 쓴 뒤 바꿔 넣는다(외부 리뷰 12-13)
+        if (!sha1.convert(utf8.encode(body)).toString().startsWith(e.value)) throw StateError('hash ${e.key}');
+        if (e.key.contains('..')) throw StateError('path ${e.key}');
         final f = File('${root.path}/${e.key}');
         await f.parent.create(recursive: true);
-        await f.writeAsString(body);
+        final tmp = File('${f.path}.tmp');
+        await tmp.writeAsString(body, flush: true);
+        await tmp.rename(f.path);
         n++;
       }
       await root.create(recursive: true);

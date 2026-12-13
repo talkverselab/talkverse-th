@@ -1,3 +1,5 @@
+import '../services/dialogue_service.dart';
+import '../services/achievements.dart';
 import '../widgets/achievement_section.dart';
 import 'episode_screen.dart' show EpisodeCatalog;
 import 'package:flutter/material.dart' hide Text;
@@ -61,6 +63,13 @@ class _ProgressScreenState extends State<ProgressScreen> {
     final doneEps = byEp.values
         .where((ids) => ids.isNotEmpty && ids.every(learnedIds.contains))
         .length;
+    // 새 회화에서 끝까지 들은 편도 완료 편 수에 넣는다
+    var newDone = 0;
+    try {
+      final svc = DialogueService.instance;
+      await svc.ensureLoaded();
+      newDone = svc.all.where((d) => svc.isDone(d.id)).length;
+    } catch (_) {}
 
     // 활동 날짜 (lastReviewed 기준) → 연속 학습·주간
     final activeDates = progress
@@ -70,6 +79,8 @@ class _ProgressScreenState extends State<ProgressScreen> {
           return DateTime(d.year, d.month, d.day);
         })
         .toSet();
+    // 새 회화·언어감각·L0 등에서 적은 공부한 날도 함께(외부 리뷰 12-13 — 옛 이야기 문장만 세던 것)
+    activeDates.addAll(await Achieve.studyDates());
     final today = DateTime.now();
     final todayDate = DateTime(today.year, today.month, today.day);
     var streak = 0;
@@ -89,7 +100,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
     setState(() {
       _turnsTotal = turns.length;
       _learnedTotal = turns.where((t) => learnedIds.contains(t.id)).length;
-      _doneEpisodes = doneEps;
+      _doneEpisodes = doneEps + newDone;
       _streakDays = streak;
       _weekActive = week;
       _levels = levels;

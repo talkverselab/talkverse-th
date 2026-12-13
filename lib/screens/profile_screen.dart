@@ -5,6 +5,7 @@ import '../core/tr_text.dart';
 
 import '../core/theme.dart';
 import '../services/update_service.dart';
+import '../services/achievements.dart';
 import '../widgets/thai_decor.dart';
 import 'about_screen.dart';
 import '../embed.dart' show switchLanguage;
@@ -79,24 +80,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        tr('학습자'),
+                      ValueListenableBuilder<String>(valueListenable: LearnerPrefs.name, builder: (_, n, _) => Text(
+                        n.isNotEmpty ? n : tr('학습자'), // 프로필 이름(외부 리뷰 12-13 — 박아 둔 글자였음)
                         style: TextStyle(
                           color: AppColors.cream,
                           fontSize: 20,
                           fontWeight: FontWeight.w900,
                           letterSpacing: 2,
                         ),
-                      ),
+                      )),
                       SizedBox(height: 4),
-                      Text(
-                        tr('1일째 · 입문'),
-                        style: TextStyle(
-                          color: AppColors.thongBright,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                          letterSpacing: 2,
-                        ),
+                      // 실제 공부한 날 수 — 없으면 그리지 않는다(박아 둔 「1일째 · 입문」 대신)
+                      FutureBuilder<(int, int)>(
+                        future: Achieve.streakNow(),
+                        builder: (_, sn) => (sn.data?.$2 ?? 0) <= 0
+                            ? const SizedBox.shrink()
+                            : Text(
+                                trf('{0}일 공부함', [sn.data!.$2]),
+                                style: TextStyle(
+                                  color: AppColors.thongBright,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  letterSpacing: 2,
+                                ),
+                              ),
                       ),
                     ],
                   ),

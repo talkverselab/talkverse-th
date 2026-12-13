@@ -70,9 +70,24 @@ class Usage {
   }
 }
 
+class UsagePause {
+  static void add(void Function() f) => _Flush.onPause.add(f);
+}
+
 class _Flush with WidgetsBindingObserver {
+  /// 앱이 뒤로 갈 때 부를 멈춤 함수들 — embed.dart 가 소리·녹음 서비스를 넣는다.
+  static final List<void Function()> onPause = [];
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.paused) UsageLog.flush();
+    if (state == AppLifecycleState.paused) {
+      UsageLog.flush();
+      // 뒤로 가면 소리·녹음을 멈춘다(외부 리뷰 12-13 — 이용 기록만 보내고 재생은 계속되던 것)
+      for (final f in onPause) {
+        try {
+          f();
+        } catch (_) {}
+      }
+    }
   }
 }

@@ -53,6 +53,30 @@ class Achieve {
     tick.value++;
   }
 
+  /// 지금 이어진 날 수 — 홈 불꽃 칩·프로필(외부 리뷰 12-13: 「1」로 박혀 있던 것).
+  static Future<(int streak, int days)> streakNow() async {
+    try {
+      final days = {...?(await Prefs.getInstance()).getStringList(_kDays)};
+      return (streakOf(days, DateTime.now()), days.length);
+    } catch (_) {
+      return (0, 0);
+    }
+  }
+
+  /// 공부한 날짜들(진행 탭의 연속·주간 표시).
+  static Future<Set<DateTime>> studyDates() async {
+    try {
+      final out = <DateTime>{};
+      for (final s in [...?(await Prefs.getInstance()).getStringList(_kDays)]) {
+        final d = DateTime.tryParse(s);
+        if (d != null) out.add(DateTime(d.year, d.month, d.day));
+      }
+      return out;
+    } catch (_) {
+      return {};
+    }
+  }
+
   /// 오늘(또는 어제)까지 이어진 날 수.
   static int streakOf(Set<String> days, DateTime now) {
     var d = DateTime(now.year, now.month, now.day);

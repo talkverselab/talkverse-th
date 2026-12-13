@@ -19,7 +19,12 @@ import 'services/script_sync.dart';
 import 'services/dev_notes.dart';
 import 'services/ko_reading.dart';
 import 'services/learner_prefs.dart';
+import 'core/display_feature_inset.dart';
 import 'services/update_service.dart';
+import 'services/tone_recorder.dart';
+import 'services/tts_service.dart';
+import 'services/dialogue_audio.dart';
+import 'services/audio_service.dart';
 import 'widgets/dev_note_overlay.dart';
 import 'services/usage.dart';
 
@@ -53,6 +58,10 @@ Future<void> embedInit({bool standalone = false}) async {
   await DevNotes.instance.load();
   await AuthService.instance.init(); // 실패해도 앱은 뜬다(오프라인)
   Usage.init(); // 화면 열람 기록(기다리지 않음)
+  UsagePause.add(() => AudioService.instance.stop());
+  UsagePause.add(() => DialogueAudio.instance.stop());
+  UsagePause.add(() => TtsService.instance.stop());
+  UsagePause.add(() => ToneRecorder.instance.cancel());
   Purchase.ownStream = standalone; // 통합 앱이면 결제 스트림은 공용 결제가 넘겨준다
   Entitlement.configure(); // 스토어 상품(기다리지 않음) — 가격표 ~/talkverse/PRICING.md
   if (standalone) UpdateService.instance.loadCurrent(); // 앱 버전 표시(단독 앱만)
@@ -111,7 +120,8 @@ class ThaiUniverseApp extends StatelessWidget {
             final mq = MediaQuery.of(context);
             return MediaQuery(
               data: mq.copyWith(textScaler: mq.textScaler.clamp(maxScaleFactor: 1.2)),
-              child: DevNoteOverlay(child: child ?? const SizedBox.shrink()),
+              // 두 화면 기기(듀오)·옆 상태 표시 여백 — 모든 화면 공통(외부 리뷰 12-13, vi 와 같은 틀)
+              child: DisplayFeatureInset(child: DevNoteOverlay(child: child ?? const SizedBox.shrink())),
             );
           },
           // 첫 실행 차례(전 언어 공통 2026-12-08): 내용 내려받기 → 화면 언어 고르기 → 홈

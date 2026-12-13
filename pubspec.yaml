@@ -132,6 +132,8 @@ flutter:
     - assets/data/content_manifest.json
     - assets/data/script_rev.json
     - assets/data/version.json
+    - assets/data/map_places.json
     - assets/audio/
     - assets/images/
     - assets/images/ipa/
+    - assets/images/map/

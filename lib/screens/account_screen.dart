@@ -98,7 +98,7 @@ class _AccountScreenState extends State<AccountScreen> {
                 Text(trf('유료 화면 {0}개 중 {1}개 열람 · {2}%', [u.total, u.viewed, (u.viewed * 100 / u.total).round()]),
                     style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.khram)),
                 const SizedBox(height: 4),
-                Text(trf('유료 화면의 {0}% 이상을 열람하면 환불되지 않습니다', [u.cut]), style: const TextStyle(fontSize: 12, color: AppColors.khramLight)),
+                Text(tr('환불은 구입한 스토어(App Store · Google Play)의 정책에 따릅니다.'), style: const TextStyle(fontSize: 12, color: AppColors.khramLight)),
                 Align(
                   alignment: Alignment.centerLeft,
                   child: TextButton(
@@ -149,7 +149,8 @@ class _AccountScreenState extends State<AccountScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text(tr('계정 삭제')),
-        content: Text(tr('Talkverse 계정과 개인정보를 지우고 모든 기기에서 로그아웃해요. 되돌릴 수 없어요. 이 폰의 학습 기록은 남아요.')),
+        // 구독은 계정 삭제로 해지되지 않는다 — 스토어에서 따로(외부 리뷰 12-13)
+        content: Text('${tr('Talkverse 계정과 개인정보를 지우고 모든 기기에서 로그아웃해요. 되돌릴 수 없어요. 이 폰의 학습 기록은 남아요.')}\n\n${tr('구독은 계정을 지워도 해지되지 않아요. 스토어(App Store · Google Play)에서 따로 해지해 주세요.')}'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr('취소'))),
           TextButton(onPressed: () => Navigator.pop(c, true), child: Text(tr('삭제'), style: const TextStyle(color: Color(0xFFB00020)))),

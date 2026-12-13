@@ -3,6 +3,7 @@ import '../core/tr_text.dart';
 
 import '../core/theme.dart';
 import 'thai_decor.dart';
+import '../services/achievements.dart';
 
 /// Today's Mission 카드 — 현재 진행 중인 레슨 표시 (쩨디 실루엣 + progress).
 class TodayMissionCard extends StatelessWidget {
@@ -179,6 +180,25 @@ class StreakChip extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// 실제 연속 일수로 그리는 불꽃 칩(Achieve.touch 기록). 아직 공부한 날이 없으면 그리지 않는다(외부 리뷰 12-13).
+class LiveStreakChip extends StatelessWidget {
+  const LiveStreakChip({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<int>(
+      valueListenable: Achieve.tick,
+      builder: (_, _, _) => FutureBuilder<(int, int)>(
+        future: Achieve.streakNow(),
+        builder: (_, s) {
+          final n = s.data?.$1 ?? 0;
+          return n <= 0 ? const SizedBox.shrink() : StreakChip(days: n);
+        },
       ),
     );
   }

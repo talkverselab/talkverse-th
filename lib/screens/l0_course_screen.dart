@@ -21,6 +21,7 @@ import '../services/tts_service.dart';
 import '../services/usage.dart';
 import '../widgets/episode_grammar_intro.dart';
 import '../widgets/episode_word_intro.dart';
+import '../widgets/l0_map.dart';
 
 /// L0 자주 쓰는 문장 — 태국 사람이 정말 많이 쓰는 문장을 하루 12개씩(사용자 지시 2026-12-02, 12문장 묶음은 12-03, 모든 언어앱 공통).
 /// 2일차부터는 앞 날 문장을 먼저 복습해야 그날 문장이 열린다. 점수는 없고 달성률(아는 문장 / 전체)과 칭찬만 보인다.
@@ -37,6 +38,8 @@ class L0Data {
 
   /// [day](0부터) 묶음에서 처음 나오는 낱말(`tools/l0_words.py`). 자료에 없으면 빈 목록.
   static List<IntroWord> wordsOf(int day) => day < _words.length ? _words[day] : const [];
+  /// 묶음마다의 장소(map_places.json id)·상황 이름 — L0 상황 지도(12-13).
+  static List<String> places = const [], titles = const [];
 
   static List<List<IntroWord>> parseWords(Map<String, dynamic> j) => [
         for (final st in (j['sets'] as List).cast<Map<String, dynamic>>())
@@ -51,6 +54,9 @@ class L0Data {
     const a = 'assets/data/sentences/th_l0_sentences.json';
     final j = json.decode(await ScriptSync.instance.loadOr(a, () => tvBundle.loadString(a))) as Map<String, dynamic>;
     _words = parseWords(j);
+    final sets = (j['sets'] as List).cast<Map<String, dynamic>>();
+    places = [for (final st in sets) st['place'] as String? ?? ''];
+    titles = [for (final st in sets) st['title'] as String? ?? ''];
     return _days = parse(j, female: _female);
   }
 
@@ -121,6 +127,7 @@ class L0CourseScreen extends StatefulWidget {
 class _L0CourseScreenState extends State<L0CourseScreen> {
   List<List<L0Item>>? _days;
   L0Progress? _p;
+  List<L0Place> _places = const [];
 
   @override
   void initState() {
@@ -131,8 +138,10 @@ class _L0CourseScreenState extends State<L0CourseScreen> {
   Future<void> _load() async {
     final d = await L0Data.load();
     final p = await L0Progress.load();
+    final pl = await L0Place.load();
     if (!mounted) return;
     setState(() {
+      _places = pl;
       _days = d;
       _p = p;
     });
@@ -163,6 +172,7 @@ class _L0CourseScreenState extends State<L0CourseScreen> {
               children: [
                 _meter(days, p),
                 const SizedBox(height: 14),
+                if (_places.isNotEmpty) ...[_map(days, p), const SizedBox(height: 14)],
                 for (var i = 0; i < days.length; i++) _dayTile(i, days[i], p),
               ],
             ),
@@ -195,7 +205,37 @@ class _L0CourseScreenState extends State<L0CourseScreen> {
     );
   }
 
-  Widget _dayTile(int i, List<L0Item> items, L0Progress p) {
+  /// 동네 지도 — 장소 핀을 누르면 그 장소의 묶음 목록(uk 12-13 L0 상황 지도).
+  Widget _map(List<List<L0Item>> days, L0Progress p) {
+    final done = <String, int>{}, total = <String, int>{};
+    for (var i = 0; i < days.length && i < L0Data.places.length; i++) {
+      final pl = L0Data.places[i];
+      if (pl.isEmpty) continue;
+      total[pl] = (total[pl] ?? 0) + 1;
+      if (p.days.contains(i)) done[pl] = (done[pl] ?? 0) + 1;
+    }
+    return L0PlaceMap(
+      places: _places,
+      done: done,
+      total: total,
+      onTap: (place) => showModalBottomSheet<void>(
+        context: context,
+        showDragHandle: true,
+        backgroundColor: AppColors.cream,
+        builder: (c) => SafeArea(
+          child: ListView(shrinkWrap: true, padding: const EdgeInsets.fromLTRB(16, 0, 16, 16), children: [
+            Text('${place.emoji} ${tr(place.name)}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppColors.khram)),
+            const SizedBox(height: 10),
+            for (var i = 0; i < days.length && i < L0Data.places.length; i++)
+              if (L0Data.places[i] == place.id)
+                _dayTile(i, days[i], p, before: () => Navigator.pop(c)),
+          ]),
+        ),
+      ),
+    );
+  }
+
+  Widget _dayTile(int i, List<L0Item> items, L0Progress p, {VoidCallback? before}) {
     final open = p.open(i), done = p.days.contains(i);
     final known = items.where((s) => p.known.contains(s.id)).length;
     return Padding(
@@ -207,10 +247,16 @@ class _L0CourseScreenState extends State<L0CourseScreen> {
           key: ValueKey('l0-day-$i'),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           enabled: open,
-          onTap: open ? () => _openDay(i) : null,
+          onTap: open
+              ? () {
+                  before?.call();
+                  _openDay(i);
+                }
+              : null,
           leading: Icon(done ? Icons.check_circle : (open ? Icons.play_circle_outline : Icons.lock_outline),
               color: done ? AppColors.morakot : (open ? AppColors.khram : AppColors.khramLight)),
-          title: Text(trf('{0}일차', [i + 1]), style: const TextStyle(fontWeight: FontWeight.w700)),
+          title: Text(i < L0Data.titles.length && L0Data.titles[i].isNotEmpty ? '${trf('{0}일차', [i + 1])} · ${tr(L0Data.titles[i])}' : trf('{0}일차', [i + 1]),
+              style: const TextStyle(fontWeight: FontWeight.w700)),
           subtitle: Text(
               open ? '${trf('문장 {0}개', [items.length])} · ${trf('아는 문장 {0}', [known])}${p.needsReview(i) ? ' · ${tr('복습 먼저')}' : ''}' : tr('앞 날을 끝내면 열려요'),
               style: const TextStyle(fontSize: 12)),

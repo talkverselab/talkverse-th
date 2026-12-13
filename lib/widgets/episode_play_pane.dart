@@ -10,6 +10,7 @@ import '../core/thai_font.dart';
 import '../core/theme.dart';
 import '../screens/dialogue_card_screen.dart';
 import '../services/art_service.dart';
+import '../services/tts_service.dart';
 import '../services/content_sync.dart';
 import '../services/dialogue_service.dart';
 import '../services/learner_prefs.dart';
@@ -493,6 +494,7 @@ class _ControlBar extends StatelessWidget {
               subs,
             ])
           : Column(mainAxisSize: MainAxisSize.min, children: [
+              const NoVoiceNote(),
               Row(children: [playBtn, const SizedBox(width: 6), Expanded(child: slider), Text('${index + 1}/$total', style: const TextStyle(fontSize: 11, color: AppColors.thongDeep))]),
               SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(children: [speed, const SizedBox(width: 8), subs])),
             ]),
@@ -619,5 +621,24 @@ class _SceneCard extends StatelessWidget {
         ]),
       );
     });
+  }
+}
+
+/// 이 기기에 태국어 음성이 없을 때의 한 줄 안내 — 소리 없이 넘어가는 것을 고장으로 보지 않게(외부 리뷰 12-13, lo 이식).
+class NoVoiceNote extends StatelessWidget {
+  const NoVoiceNote({super.key});
+  @override
+  Widget build(BuildContext context) {
+    TtsService.instance.probe();
+    return ValueListenableBuilder<bool>(
+      valueListenable: TtsService.instance.voiceReady,
+      builder: (context, ok, _) => ok
+          ? const SizedBox.shrink()
+          : Padding(
+              padding: const EdgeInsets.only(bottom: 4, right: 8),
+              child: Text(tr('이 기기에는 태국어 음성이 없어 일부 소리가 나지 않아요. 글로 읽어 주세요.'),
+                  style: const TextStyle(fontSize: 11.5, color: AppColors.thongDeep)),
+            ),
+    );
   }
 }
