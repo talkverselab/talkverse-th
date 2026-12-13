@@ -1,3 +1,14 @@
+# 2026-12-14 메모 — 토크버스 필수 회화 5편 + 서버 태그 빌드 (uk TV_ESSENTIAL_ROLLOUT_20261214.md)
+
+- **빌드**: 안드 Zealot 128 https://apps.talkverse.uk/ys3pY/1438 (22121aa, CI 통과), PC 백업함. iOS 안 올림. 서버 원고 rev 37(뱃지 문구 맞춤 00bde2c).
+- **5편**: `assets/data/dialogues/R1/<주제>/tv_01~05.json`, 태그 `"series": "토크버스 필수 회화"`, 무료. 원고 `data/review/tv/tv_th_draft.json` → `tools/newdlg/tv_to_app.py`(독음 틀린 낱말은 그 안 FIX 표). 학습자 = อเล็กซ์(A). 검수 모델 1회 반영(답 `data/review/tv/gemini/all_gemini.md`). 1편 12~13줄 「โท」(전화번호의 2)는 검수가 「드물다」 했으나 남김 — 사용자 답 대기.
+- **앱**: `Dialogue.series`·`essential`, `DialogueService.essentials`(편 id 없음) → 회화 목록 맨 위 줄 「★ 필수」(`dialogue_screen.dart`). 태그 달린 편은 주제 목록·편 수에서 빠진다. 태그를 빼면 내려가는지는 실제로 빼 보지 않음(코드만).
+- **화면 컷**: `~/talkverse/READY/th_tv_shots_20261214/`(ko·en), 테스트 `integration_test/tv_essential_test.dart` — `flutter test <대상> -d <TV-iPhone UDID>`, 줄은 `READY/shots/wait_turn.sh th`.
+- **번역 남음(사용자 12-14 「말하기 전에는 번역하지 마」)**: 5편 제목·장면·뜻 20개 언어. 뱃지 두 문구는 vi 묶음 것.
+- **그림**: 1·2·4·5편 30컷 통과(`~/talkverse/READY/th_tv_scene_20261213/`), 3편 7컷은 문법 세션 차례 대기 — 오면 서버에서 붙임(아직 안 붙임).
+- **음성**: 새 회화 53편 GB10 MOSS 올림 끝(12-14 06:48, 조각 891·미달 58). 깨진 8조각 재생성은 uk 가 `~/tts_work/th_moss1213/redo_low.sh` 를 GB10 차례에 검. 필수 5편 음성은 GPU 차례 때(지금 기기 음성).
+- **Gemini**: 사용자 12-14 「베트남어 크롬 앞으로도」 — M6 9226 에 탭만 열어 자동 모드(`GEMINI_CDP_PORT=9226 GEMINI_AUTO=1 GEMINI_RAW=1`). PC 9259 는 구글 로그아웃(켜 둔 채 — 다음에 끌 것).
+
 # 2026-12-13 메모 — 외부 앱 리뷰(26개 언어) 수정 + L0 상황 지도 (uk RELAY_from_uk_20261213.md)
 
 - **빌드**: 안드 Zealot 127 https://apps.talkverse.uk/ys3pY/1372 (3c1cdde, CI 통과 — Gradle 그대로), PC 백업함. iOS 는 올리지 않음(통합 앱은 uk). 서버 원고 rev 35.
