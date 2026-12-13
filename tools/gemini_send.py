@@ -10,7 +10,7 @@ sys.path.insert(0, '/Users/talkverse/Hanja/tools'); import grok_cdp as g
 import websocket
 PORT = os.environ.get('GEMINI_CDP_PORT', '9226'); g.PORT = PORT; g.BASE = 'http://127.0.0.1:' + PORT
 src, dst = sys.argv[1], sys.argv[2]
-ANS = "[...document.querySelectorAll('model-response')].map(e=>e.innerText)"
+ANS = "[...document.querySelectorAll('model-response')].map(e=>{const out=[];e.querySelectorAll('p,li,h1,h2,h3,h4,td,th,pre').forEach(x=>{if(!x.querySelector('p,li'))out.push(x.textContent.trim())});return out.join(String.fromCharCode(10))})"   # zh 12-14: innerText 는 백그라운드 탭에서 첫 단락만 나옴
 BOX = "document.querySelector('rich-textarea .ql-editor, div[contenteditable=true]')"
 BUSY = "!!document.querySelector('button[aria-label*=\"중지\"], button[aria-label*=\"Stop\"]')"
 SEND = "(()=>{const b=document.querySelector('button.send-button, button[aria-label*=\"보내기\"], button[aria-label*=\"Send\"]');if(b)b.click()})()"
