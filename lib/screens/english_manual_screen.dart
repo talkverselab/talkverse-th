@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
+import '../core/ui_lang.dart';
 
 import '../core/theme.dart';
 import '../core/platform.dart';
@@ -339,7 +340,7 @@ class _ConsonantRow extends StatelessWidget {
                     color: AppColors.khramLight,
                   ),
                 ),
-                const Text('→', style: TextStyle(color: AppColors.khramLight)),
+                Text(arrowFwd, style: const TextStyle(color: AppColors.khramLight)),
                 OursText('${c['exampleOurs']}', fontSize: 14),
                 Text(
                   '${c['exampleMeaning']}',
@@ -501,7 +502,7 @@ class _VowelRow extends StatelessWidget {
                     color: AppColors.khramLight,
                   ),
                 ),
-                const Text('→', style: TextStyle(color: AppColors.khramLight)),
+                Text(arrowFwd, style: const TextStyle(color: AppColors.khramLight)),
                 OursText('${v['exampleOurs']}', fontSize: 14),
               ],
             ),
