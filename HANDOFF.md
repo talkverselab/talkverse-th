@@ -511,3 +511,4 @@ GH_TOKEN=$(gh auth token --user talkverselab) gh run list -R talkverselab/talkve
 - 화면 찍기: `integration_test/review_shots_test.dart` + `tools/pane_shots.py`, 시뮬레이터 잠금 대기 스크립트로 돌리는 중.
 
 - 12-08 21시: 사용자 승인으로 서버 D1 `audio_lines` 의 태국어 옛 녹음 6줄(r3_culture_c1 12, r4_work_c1 3·7 남·여)을 지움. 지운 뒤 두 편의 줄 수가 저장소 목록과 같음(22·24). 위 「남은 것(사용자 결정)」은 끝.
+- 12-21 19:09 문법 세션(3090 MOSS, 사용자 「모두 진행해」 12-21): 필수 회화 5/5편 음성 만들어 서버에 올림(후처리 2단계). 작업 폴더 ~/tts_work/_moss3090_1221/th

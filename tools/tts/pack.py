@@ -16,6 +16,18 @@ thai_len = lambda s: len(__import__('re').findall(r'[\u0E00-\u0E7F]', s))
 W = ['npx', '-y', 'wrangler@4']
 
 
+# 음질 후처리(zh·es·ar pack.py 와 같은 단계). 환경변수 TTS_POST=<1|2|3> 로 켠다(없으면 예전과 같음). 12-11 사용자: 새 MOSS 음성은 2단계(문법 세션이 넣음, 12-21).
+POSTS = {
+    1: ('highpass=f=70,afftdn=nr=10:nf=-45,deesser=i=0.5:m=0.5:f=0.5:s=o,equalizer=f=6500:t=q:w=1.2:g=-2,'
+        'acompressor=threshold=-22dB:ratio=2:attack=10:release=120:makeup=1,'),
+    2: ('highpass=f=80,afftdn=nr=16:nf=-42:tn=1,deesser=i=0.7:m=0.6:f=0.45:s=o,equalizer=f=200:t=q:w=1:g=1.5,'
+        'equalizer=f=3500:t=q:w=1.5:g=-2,equalizer=f=6500:t=q:w=1.2:g=-3,acompressor=threshold=-24dB:ratio=2.5:attack=8:release=150:makeup=1.5,'),
+    3: ('highpass=f=90,afftdn=nr=24:nf=-40:tn=1,deesser=i=0.85:m=0.7:f=0.4:s=o,equalizer=f=220:t=q:w=1:g=2,'
+        'equalizer=f=3500:t=q:w=1.5:g=-3,equalizer=f=6500:t=q:w=1.2:g=-4,lowpass=f=10500,acompressor=threshold=-24dB:ratio=3:attack=8:release=150:makeup=2,'),
+}
+POST = int(os.environ.get('TTS_POST', 0))
+
+
 def run(*a):
     subprocess.run(a, check=True, capture_output=True)
 
@@ -40,7 +52,7 @@ def build(wav, ep, num, tag, n, out, tmp, texts=()):
         run('ffmpeg', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', '0.18', gap)
     lst = f'{tmp}/{ep}_{num}_{tag}.txt'; open(lst, 'w').write(''.join(f"file '{x}'\n" for p in parts for x in (p, gap))[:-len(f"file '{gap}'\n")])
     j = f'{tmp}/{ep}_{num}_{tag}_j.wav'; run('ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', j)
-    run('ffmpeg', '-y', '-i', j, '-af', 'apad=pad_dur=0.12,loudnorm=I=-18:TP=-1.5:LRA=11,aresample=44100', '-ac', '1',
+    run('ffmpeg', '-y', '-i', j, '-af', POSTS.get(POST, '') + 'apad=pad_dur=0.12,loudnorm=I=-18:TP=-1.5:LRA=11,aresample=44100', '-ac', '1',
         '-c:a', 'aac', '-b:a', '80k', '-movflags', '+faststart', '-f', 'mp4', '-map_metadata', '-1', out)
     return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out], capture_output=True, text=True).stdout)
 
@@ -86,7 +98,7 @@ def main():
             if x.returncode:
                 sys.exit('D1 실패 ' + ep + x.stderr[-400:] + x.stdout[-300:])
         M = json.load(open(mf, encoding='utf-8')) if os.path.exists(mf) else {}
-        M[ep] = [{k: v for k, v in r.items() if k not in ('f', 'text', 'reading', 'rd', 'ko')} for r in rows]
+        M[ep] = [{**{k: v for k, v in r.items() if k not in ('f', 'text', 'reading', 'rd', 'ko')}, **({'engine': os.environ.get('TTS_ENGINE', 'moss'), 'post': POST} if POST else {})} for r in rows]   # 후처리판은 줄마다 엔진·단계를 적는다(12-11)
         json.dump(M, open(mf, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
         print(ep, len(rows), '줄', sum(r['ms'] for r in rows) // 1000, '초', '올림' if UP else '안 올림', ('뺌 ' + ','.join(skipped)) if skipped else '', flush=True)
 
