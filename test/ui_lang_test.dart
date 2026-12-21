@@ -10,14 +10,17 @@ import 'package:thai_universe/screens/ui_lang_select_screen.dart';
 void main() {
   tearDown(() => UiLang.debugSet('ko', const {}));
 
-  test('화면 언어 목록 — 한국어 + 번역 20개, 가르치는 말(태국어)은 없고 베트남어가 있다', () {
+  test('화면 언어 목록 — 한국어 + 번역 28개(12-13 추가 8개는 끝), 가르치는 말(태국어)은 없고 베트남어가 있다', () {
     final codes = [for (final l in UiLang.langs) l.$1];
-    expect(codes.length, 21);
-    expect(codes.toSet().length, 21);
+    expect(codes.length, 29);
+    expect(codes.toSet().length, 29);
+    expect(codes.skip(21).toList(), ['zh-Hans', 'ru', 'tr', 'pl', 'hu', 'el', 'ar', 'fa']);
+    expect(codes.where(UiLang.isRtl).toList(), ['ar', 'fa']);
+    expect(arrowFwd, '→');
     expect(codes.first, 'ko');
     expect(codes.contains('th'), isFalse);
     expect(codes.contains('vi'), isTrue);
-    expect([UiLang.migrate('zh'), UiLang.migrate('en'), UiLang.migrate('ja'), UiLang.migrate('ko'), UiLang.migrate(null)], ['zh-Hant', 'en', 'ja', null, null]);
+    expect([UiLang.migrate('zh'), UiLang.migrate('en'), UiLang.migrate('ja'), UiLang.migrate('ko'), UiLang.migrate(null)], ['zh-Hans', 'en', 'ja', null, null]);
   });
 
   test('tr — 번역 묶음 → 옛 사전 → 영어 → 한국어 차례, 자리표는 채운다', () {
@@ -31,7 +34,7 @@ void main() {
     expect(tr('문법'), '文法'); // 일본어는 옛 사전이 받친다
   });
 
-  test('번역 묶음 파일 — 20개 언어 모두 있고, 키는 원본에 있는 것만, 자리표가 원문과 같고 한글이 남지 않는다', () {
+  test('번역 묶음 파일 — 28개 언어 모두 있고, 키는 원본에 있는 것만, 자리표가 원문과 같고 한글이 남지 않는다', () {
     final src = ((json.decode(File('data/i18n/ui_src.json').readAsStringSync()) as Map)['s'] as List).cast<String>().toSet();
     final ph = RegExp(r'\{\d+\}'), han = RegExp('[가-힣]');
     List<String> phs(String s) => [for (final m in ph.allMatches(s)) m[0]!]..sort();

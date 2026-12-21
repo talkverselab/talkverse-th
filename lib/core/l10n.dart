@@ -3,7 +3,7 @@ import 'ui_lang.dart';
 
 export 'ui_lang.dart';
 
-/// 앱 표시 언어 — 2026-12-03 부터 [UiLang](21개 언어, 번역 묶음 `i18n/<코드>.json`)이 맡는다.
+/// 앱 표시 언어 — 2026-12-03 부터 [UiLang](29개 언어, 번역 묶음 `i18n/<코드>.json`)이 맡는다.
 /// 여기 [AppLangPrefs] 는 옛 코드가 쓰던 이름을 이어 주는 얇은 껍데기다.
 /// 화면 문구(메뉴·버튼·안내)만 바뀐다. 회화·단어 콘텐츠는 그대로.
 class AppLangPrefs {
@@ -16,11 +16,12 @@ class AppLangPrefs {
 }
 
 /// 앱에 들어 있는 옛 사전(4개 언어 때 것) — 번역 묶음에 없는 문구의 두 번째 자리.
-/// 중국어는 간체 사전뿐이라 번체 묶음이 비어 있는 문구에만 쓴다.
+/// 중국어는 간체 사전뿐이라 번체 묶음이 비어 있는 문구에만 쓴다. 간체(12-13 추가)는 이 사전이 그대로 받친다.
 Map<String, String>? _seedFor(String code) => switch (code) {
       'en' => kDictEn,
       'ja' => kDictJa,
       'zh-Hant' => kDictZh,
+      'zh-Hans' => kDictZh,
       _ => null,
     };
 

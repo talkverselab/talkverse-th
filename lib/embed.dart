@@ -120,8 +120,12 @@ class ThaiUniverseApp extends StatelessWidget {
             final mq = MediaQuery.of(context);
             return MediaQuery(
               data: mq.copyWith(textScaler: mq.textScaler.clamp(maxScaleFactor: 1.2)),
-              // 두 화면 기기(듀오)·옆 상태 표시 여백 — 모든 화면 공통(외부 리뷰 12-13, vi 와 같은 틀)
-              child: DisplayFeatureInset(child: DevNoteOverlay(child: child ?? const SizedBox.shrink())),
+              // 아랍어·페르시아어 화면은 오른쪽에서 왼쪽으로(12-13) — 대화상자·메뉴도 이 아래라 함께 바뀐다
+              child: Directionality(
+                textDirection: UiLang.isRtl(lang) ? TextDirection.rtl : TextDirection.ltr,
+                // 두 화면 기기(듀오)·옆 상태 표시 여백 — 모든 화면 공통(외부 리뷰 12-13, vi 와 같은 틀)
+                child: DisplayFeatureInset(child: DevNoteOverlay(child: child ?? const SizedBox.shrink())),
+              ),
             );
           },
           // 첫 실행 차례(전 언어 공통 2026-12-08): 내용 내려받기 → 화면 언어 고르기 → 홈
