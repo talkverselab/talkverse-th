@@ -24,6 +24,8 @@ sys.path.insert(0, HERE)
 from build_vocab import normalize_reading  # noqa: E402
 
 OUT = os.path.join(ROOT, "assets", "data", "wordsets", "th_obec_basic.json")
+# 교과서 이야기 속 사람 이름 — 학습 낱말이 아니다(2026-12-26)
+PEOPLE = {"กระจิริดสิทธิศักดิ์", "ซาฟียะห์", "ตาเต็ง", "ยูซุป", "สิทธิศักดิ์"}
 
 
 def main():
@@ -47,7 +49,7 @@ def main():
     n_missing = 0
     for g in ("1", "2", "3"):
         for th in words[g]:
-            if th in seen:
+            if th in seen or th in PEOPLE:
                 continue
             seen.add(th)
             base = re.sub(r"\s*\([^)]*\)\s*$", "", th).strip()  # "ขา (น)" → ขา

@@ -358,7 +358,6 @@ class _WordTile extends StatelessWidget {
                 // uk 단어 그림(점토 톤)이 있으면 그림, 없으면 이모지 — 2026-11-02
                 WordArtThumb(
                   word: e.th,
-                  rank: e.rank,
                   size: 48,
                   fallback: Text(emoji, style: const TextStyle(fontSize: 30)),
                 ),
