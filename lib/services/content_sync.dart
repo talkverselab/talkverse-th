@@ -14,7 +14,8 @@ import '../core/embed_env.dart';
 /// - 시작 때 매니페스트 둘(단어 그림 `/art/th/manifest`, 장면 컷 `/art/th/scene/manifest`)을 받아
 ///   기기에 맞는 크기(폰 584·512, 태블릿 1168·512)의 파일 목록을 만들고, 그 목록의 `?v=` 해시로 **그림 버전**을 계산한다.
 /// - 저장된 버전과 다르면(처음 설치 포함) 로딩 화면(`SyncScreen`)에서 바뀐 파일만 내려받는다(같은 `?v=` 는 건너뜀).
-///   「나중에」를 누르면 앱을 먼저 열고 뒤에서 계속 받는다 — 아직 없는 그림은 네트워크로 바로 보인다.
+///   묻기 전에는 받지 않는다. 「나중에」를 누르면 받기를 멈추고 앱을 연다(프로필 설정 「그림 내려받기」에서 이어 받음, 2026-12-25)
+///   — 아직 없는 그림은 네트워크로 바로 보인다.
 /// - 파일은 앱 지원 폴더 `art/<키>` 에 두고, 색인 `art/index.json`(키 → v) 으로 관리한다.
 /// - 그림을 그리는 쪽은 `artProvider(url)` 로 — 기기에 있으면 파일, 없으면 네트워크.
 /// - 회화·단어 DB 버전은 번들 `assets/data/version.json` 의 `db` 번호(SeedLoader 가 비교).
@@ -66,7 +67,20 @@ class ContentSync {
   String get base => _base;
 
   /// 시작 때 한 번. 색인을 읽고 매니페스트를 받아 "받을 게 있는지"를 돌려준다(오프라인이면 false).
-  Future<bool> init({bool large = false, bool female = false}) async {
+  Future<bool> init({bool large = false, bool female = false}) => _initing ??= _init(large, female).whenComplete(() => _initing = null);
+  Future<bool>? _initing;
+
+  /// 받을 목록을 알고 있는가 / 아직 기기에 없는 파일 수.
+  bool get listed => _wantedVersion != null;
+  int get missing => _wanted.entries.where((e) => _index[e.key] != e.value).length;
+
+  /// 설정에서 열 때 — 시작 때 목록을 못 받았으면 다시 받아 본다. 목록이 있으면 true.
+  Future<bool> ensureListed() async {
+    if (!listed) await init(large: _large, female: _female);
+    return listed;
+  }
+
+  Future<bool> _init(bool large, bool female) async {
     _large = large;
     _female = female;
     try {
@@ -89,7 +103,7 @@ class ContentSync {
       progress.value = const SyncProgress('offline', 0, 0, false);
       return false;
     }
-    final missing = _wanted.entries.where((e) => _index[e.key] != e.value).length;
+    final missing = this.missing;
     final stored = prefs.getString(_prefVersion);
     final need = missing > 0 && stored != _wantedVersion;
     progress.value = SyncProgress(need ? 'download' : 'done', _wanted.length - missing, _wanted.length, false);
@@ -189,7 +203,13 @@ class ContentSync {
 
   /// 모자란 파일을 내려받는다(여러 번 불러도 한 번만 돈다). 끝나면 버전을 저장.
   Future<void>? _running;
-  Future<void> download() => _running ??= _download().whenComplete(() => _running = null);
+  /// 멈추는 중([cancel])에 다시 부르면 멈추기를 기다렸다가 이어 받는다.
+  Future<void> download() async {
+    while (_running != null && _cancel) {
+      await _running;
+    }
+    await (_running ??= _download().whenComplete(() => _running = null));
+  }
 
   Future<void> _download() async {
     _cancel = false;
@@ -284,11 +304,12 @@ class ContentSync {
     return await res.transform(utf8.decoder).join().timeout(const Duration(seconds: 15)); // 본문도 시간 제한(외부 리뷰 12-13)
   }
 
-  /// 이번 버전 그림 수·대략 크기(MB) — 로딩 화면 안내용.
+  /// 아직 받지 않은 그림 수·대략 크기(MB) — 받을지 물을 때 보인다.
   (int, int) get estimate {
-    final n = _wanted.length;
-    final cuts = _wanted.keys.where((k) => k.startsWith('scene/')).length;
-    final aud = _wanted.keys.where((k) => k.startsWith('audio/')).length;
+    final keys = [for (final e in _wanted.entries) if (_index[e.key] != e.value) e.key];
+    final n = keys.length;
+    final cuts = keys.where((k) => k.startsWith('scene/')).length;
+    final aud = keys.where((k) => k.startsWith('audio/')).length;
     final mb = (cuts * (_large ? 120 : 44) + aud * 42 + (n - cuts - aud) * 27) ~/ 1024;
     return (n, mb);
   }

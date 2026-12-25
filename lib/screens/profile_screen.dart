@@ -4,6 +4,8 @@ import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 
 import '../core/theme.dart';
+import '../services/content_sync.dart';
+import 'sync_screen.dart';
 import '../services/update_service.dart';
 import '../services/achievements.dart';
 import '../widgets/thai_decor.dart';
@@ -52,6 +54,29 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Future<void> _loadVersion() async {
     await UpdateService.instance.loadCurrent();
     await CourseService.instance.ensureLoaded();
+    if (mounted) setState(() {});
+  }
+
+  /// 「그림 내려받기」 줄의 지금 상태.
+  String _syncState() {
+    final c = ContentSync.instance, p = c.progress.value;
+    if (p.phase == 'download' && p.running) return '${tr('그림을 내려받는 중')} · ${p.done} / ${p.total}';
+    if (!c.listed) return tr('와이파이에서 받기를 권해요.');
+    if (c.missing == 0) return tr('모두 받았어요');
+    final (n, mb) = c.estimate;
+    return trf('그림 {0}장 · 약 {1}MB', [n, mb]);
+  }
+
+  /// 「나중에」로 미룬 그림을 이어 받는다 — 여기서도 누르기 전에는 받지 않는다.
+  Future<void> _openSync() async {
+    final c = ContentSync.instance;
+    final ok = await c.ensureListed();
+    if (!mounted) return;
+    if (!ok || c.missing == 0) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(ok ? tr('모두 받았어요') : tr('목록을 받지 못했어요. 인터넷을 확인해 주세요.'))));
+      return;
+    }
+    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SyncScreen()));
     if (mounted) setState(() {});
   }
 
@@ -120,7 +145,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 letterSpacing: 2,
               )),
           const SizedBox(height: 8),
-          _SettingsGroup(items: [
+          ValueListenableBuilder<SyncProgress>(
+              valueListenable: ContentSync.instance.progress,
+              builder: (context, _, _) => _SettingsGroup(items: [
             // 통합 앱(Talkverse)에서만: 다른 언어 앱으로(2026-11-09)
             if (switchLanguage != null)
               _SettingItem(icon: Icons.swap_horiz, title: tr('다른 언어 배우기'), subtitle: tr('Talkverse 의 다른 언어로 이동'), onTap: switchLanguage!),
@@ -175,7 +202,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 title: tr('언어 / Language'),
                 subtitle: UiLang.nameOf(UiLang.code),
                 onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const UiLangSelectScreen()))),
-          ]),
+            _SettingItem(icon: Icons.download_outlined, title: tr('그림 내려받기'), subtitle: _syncState(), onTap: _openSync),
+          ])),
           const SizedBox(height: 16),
           Text(tr('정보'),
               style: TextStyle(
