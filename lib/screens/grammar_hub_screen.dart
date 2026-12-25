@@ -6,7 +6,6 @@ import '../core/tr_text.dart';
 import '../core/l10n.dart';
 import '../core/platform.dart';
 import '../core/theme.dart';
-import '../services/content_store.dart';
 import '../services/script_sync.dart';
 import '../data/entitlement.dart';
 import '../services/dev_notes.dart';
@@ -35,7 +34,7 @@ class _GrammarHubScreenState extends State<GrammarHubScreen> {
   }
 
   Future<void> _load() async {
-    final raw = await ScriptSync.instance.loadOr('assets/data/grammar/lessons.json', () => ContentStore.instance.loadString('assets/data/grammar/lessons.json'));
+    final raw = await ScriptSync.instance.load('grammar/lessons.json');
     final data = json.decode(raw) as Map<String, dynamic>;
     final list = (data['lessons'] as List?) ?? [];
     if (!mounted) return;

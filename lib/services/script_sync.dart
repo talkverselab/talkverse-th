@@ -103,7 +103,7 @@ class ScriptSync {
   /// 서버에서 받은 덮어쓴 판이 있는 파일인지.
   bool has(String rel) => _over.containsKey(rel);
 
-  /// 문법 파일처럼 서버 원고와 GitHub 무선 갱신(`ContentStore`) 둘 다 받는 파일 — 서버 원고가 있으면 그것, 없으면 [fallback].
+  /// 서버 원고가 있으면 그것, 없으면 [fallback].
   /// (사용자 지시 2026-11-23 「문법 파트는 DB 업데이트하면서 업뎃되게」)
   Future<String> loadOr(String assetPath, Future<String> Function() fallback) async {
     await init();

@@ -23,6 +23,7 @@ dependencies:
   sign_in_with_apple: ^8.2.0
   crypto: ^3.0.8
   in_app_purchase: ^3.3.1
+  in_app_purchase_android: ^0.5.5 # 구독을 바꿀 때 지금 구독 넘기기
   in_app_purchase_storekit: ^0.4.16
   path_provider: ^2.1.4
   video_player: ^2.14.1  # 언어감각 회차 영상(일본어앱과 같은 판, 2026-11-19)
@@ -129,7 +130,6 @@ flutter:
     - assets/data/phrases/
     - assets/data/vocab/
     - assets/data/course/
-    - assets/data/content_manifest.json
     - assets/data/script_rev.json
     - assets/data/version.json
     - assets/data/map_places.json

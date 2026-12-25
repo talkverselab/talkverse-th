@@ -2,7 +2,7 @@ import '../data/age_hidden.dart';
 import 'dart:convert';
 
 
-import 'content_store.dart';
+import 'script_sync.dart';
 import '../core/prefs.dart';
 
 /// 「내 코스」 — 질문 답으로 미리 써 둔 스크립트에 점수를 매겨 재생 목록을 만든다.
@@ -160,12 +160,12 @@ class CourseService {
   int _rev = -1;
 
   Future<void> ensureLoaded() async {
-    // 원격 콘텐츠를 새로 받았으면 다시 읽는다.
-    if (_loaded && _rev == ContentStore.instance.revision.value) return;
-    _rev = ContentStore.instance.revision.value;
-    final cs = ContentStore.instance;
-    final q = json.decode(await cs.loadString('assets/data/course/questions.json')) as Map<String, dynamic>;
-    final s = json.decode(await cs.loadString('assets/data/course/scripts_th.json')) as Map<String, dynamic>;
+    // 서버 원고를 새로 받았으면 다시 읽는다.
+    if (_loaded && _rev == ScriptSync.instance.shownRev) return;
+    _rev = ScriptSync.instance.shownRev;
+    final cs = ScriptSync.instance; // 「내 코스」 대화도 서버 원고로 고친다(12-25, 옛 GitHub 경로 없앰)
+    final q = json.decode(await cs.load('course/questions.json')) as Map<String, dynamic>;
+    final s = json.decode(await cs.load('course/scripts_th.json')) as Map<String, dynamic>;
     questions = [for (final x in (q['questions'] as List).cast<Map<String, dynamic>>()) CourseQuestion.fromJson(x)];
     driveOrder = [...((q['meta'] as Map)['drive_order'] as List).cast<String>()];
     driveLabels = (q['drives'] as Map).map((k, v) => MapEntry(k as String, (v as Map)['label'] as String));

@@ -1,4 +1,4 @@
-"""assets/data/content_manifest.json 생성 — 앱이 APK 없이 받아 갈 콘텐츠 목록과 sha1.
+"""assets/data/content_manifest.json 생성 — **옛 빌드(128 이하)에만** 쓰는 콘텐츠 목록과 sha1. 새 빌드는 서버 원고(tools/script_publish.py)로만 받는다(2026-12-25).
 
 version = 만든 시각(분 단위 정수). 앱은 원격 version 이 자기 것보다 크면 sha1 이 바뀐 파일만 받는다.
 대상 파일을 늘리려면 FILES 에 추가하고, 앱에서 그 파일을 ContentStore.loadString 으로 읽게 할 것.

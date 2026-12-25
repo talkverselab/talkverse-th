@@ -10,7 +10,7 @@ import 'package:path_provider/path_provider.dart';
 import '../core/backend.dart';
 import '../core/platform.dart';
 import '../data/learn_api.dart';
-import 'content_store.dart';
+import 'script_sync.dart';
 import 'update_service.dart';
 import '../core/prefs.dart';
 import '../core/embed_env.dart';
@@ -83,7 +83,7 @@ class DevNotes {
         'screen': currentScreen,
         'context': {
           ..._context.map((k, v) => MapEntry(k, v)),
-          'content_version': ContentStore.instance.activeVersion,
+          'content_version': ScriptSync.instance.shownRev,
           'at': DateTime.now().toIso8601String(),
         },
         'note': note,

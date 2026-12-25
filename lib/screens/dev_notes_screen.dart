@@ -4,7 +4,7 @@ import '../core/tr_text.dart';
 import '../core/l10n.dart';
 import '../core/platform.dart';
 import '../core/theme.dart';
-import '../services/content_store.dart';
+import '../services/script_sync.dart';
 import '../services/dev_notes.dart';
 
 /// 개발자 메모 설정 + 내가 보낸 메모와 처리 결과.
@@ -42,8 +42,8 @@ class _DevNotesScreenState extends State<DevNotesScreen> {
 
   Future<void> _checkContent() async {
     setState(() => _content = tr('확인 중'));
-    await ContentStore.instance.refresh();
-    if (mounted) setState(() => _content = ContentStore.instance.lastResult);
+    await ScriptSync.instance.refresh();
+    if (mounted) setState(() => _content = '');
   }
 
   static const _status = {'open': '📥 접수', 'doing': '🔧 작업 중', 'done': '✅ 반영', 'wontfix': '↩️ 보류'};
@@ -71,7 +71,7 @@ class _DevNotesScreenState extends State<DevNotesScreen> {
               leading: const Icon(Icons.cloud_download_outlined),
               title: Text(tr('콘텐츠 업데이트 확인')),
               subtitle: Text(_content.isEmpty
-                  ? trf('스크립트·문법 문장은 APK 없이 받아요 · 지금 판 {0}', [ContentStore.instance.activeVersion])
+                  ? trf('스크립트·문법 문장은 APK 없이 받아요 · 지금 판 {0}', [ScriptSync.instance.shownRev])
                   : _content),
               onTap: _checkContent,
             ),

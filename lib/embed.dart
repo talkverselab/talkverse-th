@@ -13,7 +13,6 @@ import 'screens/main_screen.dart';
 import 'screens/sync_screen.dart';
 import 'services/auth_service.dart';
 import 'services/cliff_service.dart';
-import 'services/content_store.dart';
 import 'services/content_sync.dart';
 import 'services/script_sync.dart';
 import 'services/dev_notes.dart';
@@ -53,7 +52,6 @@ Future<void> embedInit({bool standalone = false}) async {
   await AppLangPrefs.load();
   await LearnerPrefs.load();
   await ThaiFontPrefs.load();
-  await ContentStore.instance.init();
   CliffService.instance.ensureLoaded(); // 절벽구간 배지 — 기다리지 않음
   await DevNotes.instance.load();
   await AuthService.instance.init(); // 실패해도 앱은 뜬다(오프라인)
@@ -72,8 +70,6 @@ Future<void> embedInit({bool standalone = false}) async {
   } catch (_) {}
   // 그림(장면 컷·단어 그림)·회화 음성 기기 내려받기: 버전이 다르면 로딩 화면에서 받고 시작
   _syncFirst = await ContentSync.instance.init(large: _isTablet(), female: LearnerPrefs.isFemale);
-  // 콘텐츠만 바뀐 수정은 APK 없이 받는다 — 받으면 화면들이 revision 을 듣고 다시 읽는다.
-  ContentStore.instance.refresh();
   DevNotes.instance.flushQueue();
 }
 

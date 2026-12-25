@@ -6,7 +6,6 @@ import '../core/tr_text.dart';
 import '../core/l10n.dart';
 import '../core/platform.dart';
 import '../core/theme.dart';
-import '../services/content_store.dart';
 import '../services/dialogue_service.dart';
 import '../services/ko_reading.dart';
 import '../services/script_sync.dart';
@@ -43,7 +42,7 @@ class EpisodeGrammarIntro extends StatefulWidget {
   static Future<List<GrammarPoint>> points() async {
     if (_points != null) return _points!;
     const a = 'assets/data/grammar/lessons.json';
-    final j = json.decode(await ScriptSync.instance.loadOr(a, () => ContentStore.instance.loadString(a))) as Map<String, dynamic>;
+    final j = json.decode(await ScriptSync.instance.load(a.replaceFirst('assets/data/', ''))) as Map<String, dynamic>;
     return _points = parse(j);
   }
 
