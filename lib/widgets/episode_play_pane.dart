@@ -87,7 +87,7 @@ class _EpisodePlayPaneState extends State<EpisodePlayPane> {
     while (mounted && my == _session && _i < d.turns.length) {
       final t = d.turns[_i];
       _scrollTo(_i);
-      if (DialogueAudio.instance.line(d.id, t.num) != null || _ttsText(t).isNotEmpty) {
+      if (DialogueAudio.instance.turnLine(d.id, t) != null || _ttsText(t).isNotEmpty) {
         await speakTurn(d, t, rate: _rate);
       } else {
         await Future.delayed(const Duration(milliseconds: 900)); // 침묵 턴

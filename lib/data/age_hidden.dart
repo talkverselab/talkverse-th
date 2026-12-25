@@ -5,19 +5,14 @@ class AgeHidden {
   AgeHidden._();
 
   /// 언어감각 대화 `key#ep` (모든 성별 변형).
-  static const scripts = {
-    'night.romance.rooftop#2', // 취해서 한 말
-    'phone.thrill.2am#1', // 취해서 연락
-    'phone.thrill.2am#2', // 앞 편의 이어짐
-    'night.win.exit#1', // 술 취한 손님의 술 강요
-    'night.status.liver#1', // 과음 농담
-  };
+  /// 2026-12-25: 술 대화 다섯 편은 원고에서 술을 빼서 다시 보인다.
+  static const scripts = <String>{};
 
   /// 낱말(태국어 표제어) — 영어 유래 단어·교육부 기초 단어.
-  static const words = {'เซ็กซี่', 'แพศยา'};
+  static const words = {'เซ็กซี่', 'แพศยา', 'ฉิบหาย', 'แดก', 'เสือก', 'ยัย', 'ตีน', 'เมา', 'สารเสพติด'};
 
-  /// 옛 L1 스토리 편(`레벨/편 id`) — 클럽 장면.
-  static const episodes = {'L1/ep4', 'L1/ep6'};
+  /// 옛 L1 스토리 편(`레벨/편 id`). 2026-12-25: 클럽 두 편은 공연장으로 바꿔 다시 보인다.
+  static const episodes = <String>{};
 
   static bool script(String key, int ep) => scripts.contains('$key#$ep');
 }

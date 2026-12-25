@@ -18,6 +18,8 @@ import cliff_analysis as ca  # noqa: E402
 
 # 2026-12-03 사용자 「새 경계로 바꿈」: 12-02 확정 방식의 끝 순위(L0 106 · L1 419 · L2 661 · L3 1139 · L4 1423)를 그대로 쓴다.
 # 순위 = cliff_analysis 의 낱말 순서(회화와 같은 낱말 쪼개기). 내부 키 R1~R5 = L0~L4, L4 밖은 학습 범위 밖(회화에 나오면 conv).
+# 12세 등급·문화 점검으로 뺀 낱말(2026-12-25, 앱은 lib/data/age_hidden.dart)
+OUT = {'ฉิบหาย', 'แดก', 'เสือก', 'ยัย', 'ตีน', 'เมา', 'สารเสพติด'}
 NAMES = {'ฟ้า', 'ต้น', 'สุภา', 'วดี', 'ภรณ์'}
 VP = ROOT / 'tools/vocab_pipeline'
 
@@ -44,7 +46,7 @@ def main():
         if e.get('ko'):
             vocab[e['th']] = {'ko': e['ko'], 'rd': e.get('reading', '')}
     M.update(vocab)
-    drop = {w for w, g in gloss.items() if not g.get('keep')}
+    drop = {w for w, g in gloss.items() if not g.get('keep')} | OUT
     words = []
     for x in rows:
         w, r = x['word'], int(x['rank'])

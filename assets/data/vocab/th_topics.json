@@ -91,11 +91,11 @@
    "id": "core",
    "name": "회화 핵심어휘",
    "emoji": "💬",
-   "count": 577,
+   "count": 573,
    "parts": [
     {
      "name": "빈도 단어",
-     "count": 577
+     "count": 573
     }
    ]
   },
@@ -103,11 +103,11 @@
    "id": "conv",
    "name": "회화 단어",
    "emoji": "🗣️",
-   "count": 1009,
+   "count": 1007,
    "parts": [
     {
      "name": "회화 단어",
-     "count": 1009
+     "count": 1007
     }
    ]
   }

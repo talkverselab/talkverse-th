@@ -310,7 +310,7 @@ class _ToneRoundScreenState extends State<ToneRoundScreen> {
 
   Future<void> _playSentence() async {
     final s = widget.round.sentence;
-    if (!await DialogueAudio.instance.play(s.ep, s.turn)) await TtsService.instance.speak(s.th);
+    if (!await DialogueAudio.instance.play(s.ep, s.turn, scripts: [s.th])) await TtsService.instance.speak(s.th);
   }
 
   @override

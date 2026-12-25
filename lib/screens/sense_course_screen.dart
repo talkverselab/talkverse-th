@@ -365,8 +365,8 @@ List<InlineSpan> markedSpans(String s, TextStyle base) {
 /// 외울 대화 한 줄 듣기 — 생성 음성(편 `sense_L<n>`, 턴 = 줄 번호 1부터, tools/tts/sense_eps.py)이 있으면 그것, 없으면 기기 TTS.
 Future<void> speakSenseLine(Map<String, dynamic> lesson, int i) async {
   final ep = 'sense_${(lesson['id'] as String? ?? '').split('-').first}';
-  if (await DialogueAudio.instance.play(ep, i + 1)) return;
   final s = (lesson['sentences'] as List)[i] as Map<String, dynamic>;
+  if (await DialogueAudio.instance.play(ep, i + 1, scripts: [plainMarked(s['th'] as String)])) return;
   await TtsService.instance.speak(plainMarked(s['th'] as String));
 }
 

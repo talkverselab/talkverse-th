@@ -113,7 +113,7 @@ class L0Progress {
 }
 
 Future<void> l0Speak(L0Item s) async {
-  if (await DialogueAudio.instance.play('l0', s.n)) return;
+  if (await DialogueAudio.instance.play('l0', s.n, scripts: [s.th])) return;
   await TtsService.instance.speakAs(s.th, gender: LearnerPrefs.gender.value);
 }
 

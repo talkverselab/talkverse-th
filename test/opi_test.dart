@@ -68,7 +68,7 @@ void main() {
 
   test('답안 채우기 — 한국어 조사와 여자판', () {
     final intro = topics.first;
-    final ans = {'name': 'Minsu', 'job': '회사원', 'city': '서울', 'hobby': '영화 보기', 'age': '30대', 'char': '밝은 사람'};
+    final ans = {'name': 'Minsu', 'job': '회사원', 'city': 'Seoul', 'hobby': '영화 보기', 'age': '30대', 'char': '밝은 사람'};
     final m = OpiPractice.script(intro, 'basic', ans);
     expect(m.first.th, 'สวัสดีครับ ผมชื่อ Minsu ครับ');
     expect(m.first.ko, '안녕하세요. 제 이름은 Minsu입니다.');
