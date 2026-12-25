@@ -257,11 +257,13 @@ class DialogueService {
     _level = prefs.getString(_prefLevel) ?? 'R1';
     _lastOpened = prefs.getString(_prefLast);
     _done.addAll(prefs.getStringList(_prefDone) ?? const []);
+    await ScriptSync.instance.init();
+    final before = ScriptSync.instance.rev;
     await _readAll();
     _loaded = true;
     // 서버에 더 새 원고가 있으면 뒤에서 받아 다시 읽는다(없거나 실패하면 그대로) — 2026-11-18 일본어앱 113·114 와 같게
     ScriptSync.instance.refresh().then((changed) async {
-      if (!changed) return;
+      if (!changed && ScriptSync.instance.rev == before) return; // 읽는 사이에 받기가 끝났을 수도 있다
       await _readAll();
       revision.value++;
     });

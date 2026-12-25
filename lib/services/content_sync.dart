@@ -98,9 +98,11 @@ class ContentSync {
   }
 
   Future<bool> _fetchManifests(Prefs prefs) async {
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 8);
     try {
-      final w = await _get(wordsManifestUrl);
-      final s = await _get(sceneManifestUrl);
+      // 셋을 한 연결 묶음으로 함께 받는다(차례로 받으면 그만큼 시작이 늦다)
+      final audio = _get(client, audioManifestUrl).then<String?>((v) => v, onError: (Object _) => null);
+      final (w, s) = await (_get(client, wordsManifestUrl), _get(client, sceneManifestUrl)).wait;
       if (w == null || s == null) return false;
       _wanted.clear();
       final wj = json.decode(w) as Map<String, dynamic>;
@@ -112,7 +114,7 @@ class ContentSync {
       _applyScene(s);
       await prefs.setString(_prefScene, s);
       try {
-        final a = await _get(audioManifestUrl);
+        final a = await audio;
         if (a != null && _applyAudio(a)) {
           await prefs.setString(_prefAudio, a);
         } else {
@@ -128,6 +130,8 @@ class ContentSync {
     } catch (e) {
       debugPrint('ContentSync: 매니페스트 실패 $e');
       return false;
+    } finally {
+      client.close(force: true);
     }
   }
 
@@ -269,17 +273,15 @@ class ContentSync {
     return f.existsSync() ? f : null;
   }
 
-  Future<String?> _get(String url) async {
-    final client = HttpClient()..connectionTimeout = const Duration(seconds: 8);
-    try {
-      final req = await client.getUrl(Uri.parse(url));
-      req.headers.set(HttpHeaders.userAgentHeader, _ua);
-      final res = await req.close().timeout(const Duration(seconds: 12));
-      if (res.statusCode != 200) return null;
-      return await res.transform(utf8.decoder).join().timeout(const Duration(seconds: 15)); // 본문도 시간 제한(외부 리뷰 12-13)
-    } finally {
-      client.close(force: true);
+  Future<String?> _get(HttpClient client, String url) async {
+    final req = await client.getUrl(Uri.parse(url));
+    req.headers.set(HttpHeaders.userAgentHeader, _ua);
+    final res = await req.close().timeout(const Duration(seconds: 12));
+    if (res.statusCode != 200) {
+      await res.drain<void>();
+      return null;
     }
+    return await res.transform(utf8.decoder).join().timeout(const Duration(seconds: 15)); // 본문도 시간 제한(외부 리뷰 12-13)
   }
 
   /// 이번 버전 그림 수·대략 크기(MB) — 로딩 화면 안내용.

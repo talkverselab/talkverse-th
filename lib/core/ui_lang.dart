@@ -111,6 +111,17 @@ class UiLang {
     } catch (_) {/* 없으면 태국 글자 그대로 */}
   }
 
+  /// 서버 원고를 새로 받은 뒤 화면 문구·이름표를 다시 읽는다(읽는 동안 지금 것을 비우지 않는다).
+  static Future<void> reload() async {
+    await _loadNames();
+    final want = code;
+    if (want == 'ko') return;
+    try {
+      final s = parse(await ScriptSync.instance.load('i18n/$want.json'));
+      if (want == code) _s = s;
+    } catch (_) {}
+  }
+
   static Future<void> _load() async {
     _s = const {};
     await _loadNames();
