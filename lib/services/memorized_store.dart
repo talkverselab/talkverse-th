@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import '../core/prefs.dart';
+import '../data/renamed_words.dart';
 
 /// 외우기 모드: 전체 보기 / 태국어·독음 가림 / 뜻 가림.
 enum StudyMode { all, hideTh, hideKo }
@@ -15,7 +16,7 @@ class MemorizedStore {
   static Future<void> load() async {
     if (_loaded) return;
     final p = await Prefs.getInstance();
-    _set.addAll(p.getStringList(_key) ?? const []);
+    _set.addAll([for (final w in p.getStringList(_key) ?? const <String>[]) kRenamedWords[w] ?? w]);
     _loaded = true;
     version.value++;
   }

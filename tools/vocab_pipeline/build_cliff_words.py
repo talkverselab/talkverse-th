@@ -20,7 +20,10 @@ import cliff_analysis as ca  # noqa: E402
 # 순위 = cliff_analysis 의 낱말 순서(회화와 같은 낱말 쪼개기). 내부 키 R1~R5 = L0~L4, L4 밖은 학습 범위 밖(회화에 나오면 conv).
 # 12세 등급·문화 점검으로 뺀 낱말(2026-12-25, 앱은 lib/data/age_hidden.dart)
 OUT_CONV = {'ร์อลาร์ม'}  # 잘못 잘린 조각
-OUT = {'ฉิบหาย', 'แดก', 'เสือก', 'ยัย', 'ตีน', 'เมา', 'สารเสพติด'}
+OUT = {'นิ', 'รี', 'เห', 'เดอะ', 'โรคจิต', 'ฉิบหาย', 'แดก', 'เสือก', 'ยัย', 'ตีน', 'เมา', 'สารเสพติด'}
+# 2026-12-26 단어표 고침 — 다시 만든 뒤 tools/vocab_pipeline/fix_readings.py 도 돌린다(읽기)
+RENAME = {'แอ': 'แอป', 'นคะ': 'นะคะ'}
+GLOSS = {'มิ': '~않다(문어 부정)', 'รา': '곰팡이', 'โค': '소(문어)'}
 NAMES = {'ฟ้า', 'ต้น', 'สุภา', 'วดี', 'ภรณ์'}
 VP = ROOT / 'tools/vocab_pipeline'
 
@@ -50,13 +53,13 @@ def main():
     drop = {w for w, g in gloss.items() if not g.get('keep')} | OUT
     words = []
     for x in rows:
-        w, r = x['word'], int(x['rank'])
+        w, r = RENAME.get(x['word'], x['word']), int(x['rank'])
         if w in drop:
             continue
         m = M.get(w) or {'ko': gloss.get(w, {}).get('ko', ''), 'rd': ''}
         if not m['ko'] or m['ko'] in ('(이름)', '(조각)'):  # 사람 이름·낱말 조각은 학습 낱말이 아니다(2026-12-26)
             continue
-        words.append({'r': r, 'w': w, 'rd': m['rd'] or rd_th.rd(w), 'ko': m['ko'].replace('❓', ''), 'g': region(r, cliffs)})
+        words.append({'r': r, 'w': w, 'rd': m['rd'] or rd_th.rd(w), 'ko': GLOSS.get(w) or m['ko'].replace('❓', ''), 'g': region(r, cliffs)})
     top = {x['word'] for x in rows}
     cnt = collections.Counter()
     for f in glob.glob(str(ROOT / 'assets/data/dialogues/R*/*/*.json')):

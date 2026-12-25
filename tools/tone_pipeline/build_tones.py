@@ -112,6 +112,7 @@ def _words(part):
 
 
 RESPELL.update({'พร': ['พอน'], 'ขอพร': ['ขอ', 'พอน'], 'อเล็กซ์': ['อะ', 'เล็ก'], 'เอ็มม่า': ['เอ็ม', 'ม่า'], 'สำเร็จ': ['สำ', 'เหร็ด'], 'กรุงเทพ': ['กรุง', 'เทพ'], 'จมูก': ['จะ', 'หมูก'], 'นู่น': ['นู่น'], 'ขรุขระ': ['ขรุ', 'ขระ']})
+RESPELL.update({w: e['syl'] for w, e in json.load(io.open(os.path.join(ROOT, 'tools/vocab_pipeline/word_respell.json'), encoding='utf-8')).items() if 'syl' in e and THAI.search(w) and ' ' not in w})  # 2026-12-26
 CLUSTER = set('กร กล กว ขร ขล ขว คร คล คว ตร ปร ปล พร พล'.split())
 # 끝의 소리 안 나는 모음(ชาติ = 찻) — 음절 철자를 소리대로
 SYL_FIX = {'ก็': 'ก้อ', 'ไหม': 'มั้ย', 'ชาติ': 'ชาด', 'ภูมิ': 'พูม', 'เหตุ': 'เหด', 'ญาติ': 'ยาด', 'ธาตุ': 'ทาด', 'บัติ': 'บัด', 'วัติ': 'หวัด'}
@@ -315,3 +316,6 @@ if __name__ == '__main__':
         json.dump({x['text']: x.get('rd') or '' for x in items if x.get('text')}, io.open(os.path.join(HERE, 'audio_texts.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
         print('audio texts', len(items))
     main()
+    sys.path.insert(0, os.path.join(ROOT, 'tools/vocab_pipeline'))
+    import fix_readings  # 규칙이 틀리게 읽는 낱말(แก้ว·หวง …)을 덮는다
+    fix_readings.main()

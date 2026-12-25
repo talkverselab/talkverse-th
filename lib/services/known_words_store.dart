@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import '../core/prefs.dart';
+import '../data/renamed_words.dart';
 
 /// "아는 단어" 저장소 — 주제별 단어 타일의 체크박스.
 /// 기본은 모두 체크(학습 대상). 체크를 없앤 단어 = 아는 단어 → 플래시카드에서 제외.
@@ -16,7 +17,7 @@ class KnownWordsStore {
     final p = await Prefs.getInstance();
     _known
       ..clear()
-      ..addAll(p.getStringList(_key) ?? const []);
+      ..addAll([for (final w in p.getStringList(_key) ?? const <String>[]) kRenamedWords[w] ?? w]);
     _loaded = true;
     version.value++;
   }

@@ -25,6 +25,10 @@ WORD_RD = {'บริษัท': '버리쌋', 'เกาหลี': '까올리',
            'หาร': '한', 'พร': '펀', 'ขอพร': '커펀', 'มังกร': '망껀', 'พิธีกร': '피티껀', 'ชาติ': '찻', 'คนต่างชาติ': '콘땅찻', 'พจนานุกรม': '폿짜나누끄롬', 'บริบท': '버리봇',
            'กวี': '까위', 'บทกวี': '봇까위', 'กังวล': '깡원', 'ยืม': '이음', 'ขอยืม': '커이음'}
 
+for _w, _e in json.load(open(ROOT / 'tools/vocab_pipeline/word_respell.json', encoding='utf-8')).items():  # 읽기를 바로잡은 낱말(2026-12-26)
+    if not _e.get('tone'):
+        WORD_RD.setdefault(_w, (_e.get('ko') or ''.join(x[2] for x in _e.get('set', [])) or ''.join(s['ko'] for s in thai_phon.transcribe(_e['syl'], tone=False))).replace(' ', ''))
+
 
 def _trie():
     """newmm 사전에서 드문 2~3글자 낱말을 뺀다 — 안 빼면 บอกว่า 가 บอ+กว่า, จากร้าน 이 จา+กร้าน 으로 잘못 끊긴다.

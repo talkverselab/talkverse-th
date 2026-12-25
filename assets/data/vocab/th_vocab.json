@@ -65,7 +65,7 @@
   {
    "id": "f057ec4a3",
    "th": "เลย",
-   "reading": "르이",
+   "reading": "러이",
    "ko": "전혀(부정 강조), 아주, 지나서",
    "order": 5,
    "topic": "core",
@@ -747,7 +747,7 @@
   {
    "id": "fce369cc7",
    "th": "เคย",
-   "reading": "크이",
+   "reading": "커이",
    "ko": "~한 적이 있다(경험)",
    "order": 67,
    "topic": "core",
@@ -2265,7 +2265,7 @@
   {
    "id": "fb6cedde0",
    "th": "แป๊บ",
-   "reading": "빱",
+   "reading": "뺍",
    "ko": "잠깐만",
    "order": 206,
    "topic": "core",
@@ -2717,7 +2717,7 @@
    "id": "f64bd7cca",
    "th": "ผู้กอง",
    "reading": "푸 껑",
-   "ko": "경위, 대위(경찰, 군 호칭)",
+   "ko": "경감, 대위(경찰, 군 호칭)",
    "order": 247,
    "topic": "core",
    "part": "빈도 단어",
@@ -2923,20 +2923,9 @@
    "level": 3
   },
   {
-   "id": "fbc59a31a",
-   "th": "เดอะ",
-   "reading": "더",
-   "ko": "더(영어 관사 음역)",
-   "order": 266,
-   "topic": "core",
-   "part": "빈도 단어",
-   "rank": 497,
-   "level": 3
-  },
-  {
    "id": "f250c68b7",
    "th": "เฉย",
-   "reading": "츠어이",
+   "reading": "처이",
    "ko": "가만히 있다, 무덤덤하다",
    "order": 267,
    "topic": "core",
@@ -3024,7 +3013,7 @@
   {
    "id": "ff7861c32",
    "th": "เหยื่อ",
-   "reading": "이아",
+   "reading": "으아",
    "ko": "먹이, 희생자, 미끼",
    "order": 275,
    "topic": "core",
@@ -3310,7 +3299,7 @@
   {
    "id": "f33275161",
    "th": "ฤกษ์",
-   "reading": "륵",
+   "reading": "럭",
    "ko": "길시, 좋은 때(점성)",
    "order": 301,
    "topic": "core",
@@ -3321,7 +3310,7 @@
   {
    "id": "f08c7a111",
    "th": "ช่วยด้วย",
-   "reading": "추아이 두아이",
+   "reading": "추어이 두어이",
    "ko": "도와줘요, 살려 줘요",
    "order": 302,
    "topic": "core",
@@ -3816,7 +3805,7 @@
   {
    "id": "f9dbc3aa9",
    "th": "ฝึก",
-   "reading": "픽",
+   "reading": "픅",
    "ko": "연습하다, 훈련하다",
    "order": 350,
    "topic": "core",
@@ -4234,7 +4223,7 @@
   {
    "id": "fe00cd5ec",
    "th": "อยู่เลย",
-   "reading": "유 르이",
+   "reading": "유 러이",
    "ko": "~하고 있는 중이잖아(진행, 상태 강조)",
    "order": 388,
    "topic": "core",
@@ -4421,7 +4410,7 @@
   {
    "id": "ff91d8809",
    "th": "เลิกกัน",
-   "reading": "릭 깐",
+   "reading": "럭 깐",
    "ko": "헤어지다(연인)",
    "order": 405,
    "topic": "core",
@@ -4630,7 +4619,7 @@
   {
    "id": "f3e600306",
    "th": "ซวย",
-   "reading": "수아이",
+   "reading": "쑤어이",
    "ko": "재수 없다, 운이 나쁘다",
    "order": 424,
    "topic": "core",
@@ -5290,7 +5279,7 @@
   {
    "id": "f3f40b914",
    "th": "เห็นด้วย",
-   "reading": "헨 두아이",
+   "reading": "헨 두어이",
    "ko": "동의하다, 찬성하다",
    "order": 484,
    "topic": "core",
@@ -5377,7 +5366,7 @@
   },
   {
    "id": "fc0791868",
-   "th": "นคะ",
+   "th": "นะคะ",
    "reading": "나 카",
    "ko": "~요(นะคะ 여성 공손 어말조사)",
    "order": 492,
@@ -5466,7 +5455,7 @@
   {
    "id": "f943a6a36",
    "th": "ช่วยกัน",
-   "reading": "추아이 깐",
+   "reading": "추어이 깐",
    "ko": "서로 돕다, 같이 하다",
    "order": 500,
    "topic": "core",
@@ -5763,7 +5752,7 @@
   {
    "id": "f19d92b20",
    "th": "หมวย",
-   "reading": "무아이",
+   "reading": "무어이",
    "ko": "중국계 아가씨(호칭)",
    "order": 527,
    "topic": "core",
@@ -6016,7 +6005,7 @@
   {
    "id": "fdd3d0ada",
    "th": "เอาเลย",
-   "reading": "아오 르이",
+   "reading": "아오 러이",
    "ko": "어서 해, 바로 해",
    "order": 550,
    "topic": "core",
@@ -6192,7 +6181,7 @@
   {
    "id": "f17214f7f",
    "th": "สน",
-   "reading": "손",
+   "reading": "쏜",
    "ko": "관심 있다(สนใจ 축약), 소나무",
    "order": 566,
    "topic": "core",
@@ -6489,7 +6478,7 @@
   {
    "id": "c0232822a",
    "th": "ช่วย",
-   "reading": "추아",
+   "reading": "추어이",
    "ko": "돕다 · ~해 주다",
    "order": 593,
    "topic": "conv",
@@ -6654,7 +6643,7 @@
   {
    "id": "cfee8a961",
    "th": "ด้วยกัน",
-   "reading": "두아깐",
+   "reading": "두어이깐",
    "ko": "함께",
    "order": 608,
    "topic": "conv",
@@ -6665,7 +6654,7 @@
   {
    "id": "c61aa1d2a",
    "th": "สวย",
-   "reading": "쑤아",
+   "reading": "쑤어이",
    "ko": "예쁘다",
    "order": 609,
    "topic": "conv",
@@ -6798,7 +6787,7 @@
    "id": "cffbc4a9f",
    "th": "ป้า",
    "reading": "빠",
-   "ko": "이모 · 큰이모",
+   "ko": "큰이모 · 큰고모 · 아주머니",
    "order": 621,
    "topic": "conv",
    "part": "회화 단어",
@@ -6919,7 +6908,7 @@
    "id": "c4591abce",
    "th": "ถูก",
    "reading": "툭",
-   "ko": "싸다",
+   "ko": "맞다 · 싸다 · ~당하다",
    "order": 632,
    "topic": "conv",
    "part": "회화 단어",
@@ -6929,7 +6918,7 @@
   {
    "id": "c6e7ccfe2",
    "th": "เพลง",
-   "reading": "프렝",
+   "reading": "플렝",
    "ko": "노래",
    "order": 633,
    "topic": "conv",
@@ -6962,7 +6951,7 @@
   {
    "id": "c0eb21b25",
    "th": "แก้ว",
-   "reading": "꽤",
+   "reading": "깨우",
    "ko": "컵 · 유리잔",
    "order": 636,
    "topic": "conv",
@@ -7116,7 +7105,7 @@
   {
    "id": "ca09ccefa",
    "th": "ไกล",
-   "reading": "끄라이",
+   "reading": "끌라이",
    "ko": "멀다",
    "order": 650,
    "topic": "conv",
@@ -7479,7 +7468,7 @@
   {
    "id": "cf2654671",
    "th": "กลุ่ม",
-   "reading": "끄룸",
+   "reading": "끌룸",
    "ko": "그룹",
    "order": 683,
    "topic": "conv",
@@ -7534,7 +7523,7 @@
   {
    "id": "c9b09851c",
    "th": "กล่อง",
-   "reading": "끄렁",
+   "reading": "끌렁",
    "ko": "상자",
    "order": 688,
    "topic": "conv",
@@ -7556,7 +7545,7 @@
   {
    "id": "c55180ff4",
    "th": "กลับมา",
-   "reading": "끄랍마",
+   "reading": "끌랍마",
    "ko": "돌아오다",
    "order": 690,
    "topic": "conv",
@@ -7699,7 +7688,7 @@
   {
    "id": "caeba388c",
    "th": "ร้องเพลง",
-   "reading": "렁프렝",
+   "reading": "렁플렝",
    "ko": "노래하다",
    "order": 703,
    "topic": "conv",
@@ -7787,7 +7776,7 @@
   {
    "id": "c78d4f506",
    "th": "ขอพร",
-   "reading": "커프러",
+   "reading": "커펀",
    "ko": "소원 빌다",
    "order": 711,
    "topic": "conv",
@@ -7809,7 +7798,7 @@
   {
    "id": "cb55f2fbb",
    "th": "กลัว",
-   "reading": "끄루아",
+   "reading": "끌루아",
    "ko": "무섭다",
    "order": 713,
    "topic": "conv",
@@ -7964,7 +7953,7 @@
    "id": "c99b191f2",
    "th": "คืน",
    "reading": "큰",
-   "ko": "돌려주다",
+   "ko": "밤 · 돌려주다",
    "order": 727,
    "topic": "conv",
    "part": "회화 단어",
@@ -8029,7 +8018,7 @@
   {
    "id": "c67e9882c",
    "th": "กลับบ้าน",
-   "reading": "끄랍반",
+   "reading": "끌랍반",
    "ko": "집에 가다",
    "order": 733,
    "topic": "conv",
@@ -8260,7 +8249,7 @@
   {
    "id": "ca887c90c",
    "th": "กลับด้าน",
-   "reading": "끄랍단",
+   "reading": "끌랍단",
    "ko": "뒤집다",
    "order": 754,
    "topic": "conv",
@@ -8304,7 +8293,7 @@
   {
    "id": "c7521241c",
    "th": "เลี้ยวซ้าย",
-   "reading": "리아싸이",
+   "reading": "리아우싸이",
    "ko": "좌회전하다",
    "order": 758,
    "topic": "conv",
@@ -8359,7 +8348,7 @@
   {
    "id": "cab5eadde",
    "th": "เหนื่อย",
-   "reading": "느아",
+   "reading": "느아이",
    "ko": "피곤하다",
    "order": 763,
    "topic": "conv",
@@ -8524,7 +8513,7 @@
   {
    "id": "c9e03d043",
    "th": "กลับ",
-   "reading": "끄랍",
+   "reading": "끌랍",
    "ko": "돌아가다",
    "order": 778,
    "topic": "conv",
@@ -8557,7 +8546,7 @@
   {
    "id": "c2a6b63aa",
    "th": "ชนแก้ว",
-   "reading": "촌꽤",
+   "reading": "촌깨우",
    "ko": "건배하다",
    "order": 781,
    "topic": "conv",
@@ -8678,7 +8667,7 @@
   {
    "id": "c851e09d6",
    "th": "รปภ.",
-   "reading": "라뽑.",
+   "reading": "러뻐퍼",
    "ko": "경비원",
    "order": 792,
    "topic": "conv",
@@ -8755,7 +8744,7 @@
   {
    "id": "cc842d22f",
    "th": "แปล",
-   "reading": "쁘래",
+   "reading": "쁠래",
    "ko": "번역하다 · 뜻",
    "order": 799,
    "topic": "conv",
@@ -8832,7 +8821,7 @@
   {
    "id": "c1d6872e5",
    "th": "ปลุก",
-   "reading": "쁘룩",
+   "reading": "쁠룩",
    "ko": "깨우다",
    "order": 806,
    "topic": "conv",
@@ -8864,8 +8853,8 @@
   },
   {
    "id": "cbdbe9cb9",
-   "th": "แอ",
-   "reading": "애",
+   "th": "แอป",
+   "reading": "앱",
    "ko": "앱",
    "order": 809,
    "topic": "conv",
@@ -8964,7 +8953,7 @@
   {
    "id": "c57a4a912",
    "th": "กล้วย",
-   "reading": "끄루아",
+   "reading": "끌루어이",
    "ko": "바나나",
    "order": 818,
    "topic": "conv",
@@ -9019,7 +9008,7 @@
   {
    "id": "ce08d8c36",
    "th": "นิดเดียว",
-   "reading": "닛디아",
+   "reading": "닛디아우",
    "ko": "아주 조금",
    "order": 823,
    "topic": "conv",
@@ -9141,7 +9130,7 @@
    "id": "c5f10970d",
    "th": "เชิญ",
    "reading": "천",
-   "ko": "청하다 · 앉으세요",
+   "ko": "청하다 · 어서 ~하세요",
    "order": 834,
    "topic": "conv",
    "part": "회화 단어",
@@ -9283,7 +9272,7 @@
   {
    "id": "cb1ec2c98",
    "th": "มังกร",
-   "reading": "망끄러",
+   "reading": "망껀",
    "ko": "용",
    "order": 847,
    "topic": "conv",
@@ -9503,7 +9492,7 @@
   {
    "id": "c58c8f506",
    "th": "สุขภาพ",
-   "reading": "쑥팝",
+   "reading": "쑥카팝",
    "ko": "건강",
    "order": 868,
    "topic": "conv",
@@ -9536,7 +9525,7 @@
   {
    "id": "c02699002",
    "th": "ผงชูรส",
-   "reading": "퐁춘써",
+   "reading": "퐁추롯",
    "ko": "조미료",
    "order": 871,
    "topic": "conv",
@@ -9767,7 +9756,7 @@
   {
    "id": "c7da6a5d3",
    "th": "ลูกอม",
-   "reading": "루껌",
+   "reading": "룩옴",
    "ko": "사탕",
    "order": 892,
    "topic": "conv",
@@ -9866,7 +9855,7 @@
   {
    "id": "c08a3f86d",
    "th": "ข้าวเหนียว",
-   "reading": "카우니아",
+   "reading": "카우니아우",
    "ko": "찹쌀밥",
    "order": 901,
    "topic": "conv",
@@ -10152,7 +10141,7 @@
   {
    "id": "c1b759f4d",
    "th": "เลี้ยวขวา",
-   "reading": "리아콰",
+   "reading": "리아우콰",
    "ko": "우회전하다",
    "order": 927,
    "topic": "conv",
@@ -10185,7 +10174,7 @@
   {
    "id": "c08d13a7e",
    "th": "แปลก",
-   "reading": "쁘랙",
+   "reading": "쁠랙",
    "ko": "이상하다",
    "order": 930,
    "topic": "conv",
@@ -10229,7 +10218,7 @@
   {
    "id": "cb7a6bf16",
    "th": "น่ากลัว",
-   "reading": "나끄루아",
+   "reading": "나끌루아",
    "ko": "무섭다",
    "order": 934,
    "topic": "conv",
@@ -10493,7 +10482,7 @@
   {
    "id": "c85a4798e",
    "th": "ล็อบสเตอร์",
-   "reading": "럽쏘",
+   "reading": "럽싸떠",
    "ko": "바닷가재",
    "order": 958,
    "topic": "conv",
@@ -10537,7 +10526,7 @@
   {
    "id": "cf5d1db47",
    "th": "กลับหัว",
-   "reading": "끄랍후아",
+   "reading": "끌랍후아",
    "ko": "거꾸로",
    "order": 962,
    "topic": "conv",
@@ -10592,7 +10581,7 @@
   {
    "id": "c481c2ec6",
    "th": "เอกสาร",
-   "reading": "엑싼",
+   "reading": "엑까싼",
    "ko": "서류",
    "order": 967,
    "topic": "conv",
@@ -10636,7 +10625,7 @@
   {
    "id": "cd844c465",
    "th": "ขโมย",
-   "reading": "코",
+   "reading": "카모이",
    "ko": "훔치다",
    "order": 971,
    "topic": "conv",
@@ -10735,7 +10724,7 @@
   {
    "id": "cfdefd6ad",
    "th": "ปลา",
-   "reading": "쁘라",
+   "reading": "쁠라",
    "ko": "물고기",
    "order": 980,
    "topic": "conv",
@@ -10746,7 +10735,7 @@
   {
    "id": "cf7c5b1f3",
    "th": "พร",
-   "reading": "프러",
+   "reading": "펀",
    "ko": "축복",
    "order": 981,
    "topic": "conv",
@@ -10823,7 +10812,7 @@
   {
    "id": "c539d7cb3",
    "th": "จักรยาน",
-   "reading": "짠얀",
+   "reading": "짝끄라얀",
    "ko": "자전거",
    "order": 988,
    "topic": "conv",
@@ -10845,7 +10834,7 @@
   {
    "id": "c7583becf",
    "th": "พจนานุกรม",
-   "reading": "폿나누끄롬",
+   "reading": "폿짜나누끄롬",
    "ko": "사전",
    "order": 990,
    "topic": "conv",
@@ -10933,7 +10922,7 @@
   {
    "id": "ca8e7ad59",
    "th": "ไอศกรีม",
-   "reading": "아이끄림",
+   "reading": "아이싸끄림",
    "ko": "아이스크림",
    "order": 998,
    "topic": "conv",
@@ -11241,7 +11230,7 @@
   {
    "id": "c1a559682",
    "th": "คลื่น",
-   "reading": "크른",
+   "reading": "클른",
    "ko": "파도",
    "order": 1026,
    "topic": "conv",
@@ -11329,7 +11318,7 @@
   {
    "id": "c32f2c35c",
    "th": "โทรศัพท์",
-   "reading": "톤쌉",
+   "reading": "토라쌉",
    "ko": "전화",
    "order": 1034,
    "topic": "conv",
@@ -11560,7 +11549,7 @@
   {
    "id": "cfec0cf9d",
    "th": "แป๊บเดียว",
-   "reading": "뺍디아",
+   "reading": "뺍디아우",
    "ko": "잠깐",
    "order": 1055,
    "topic": "conv",
@@ -11703,7 +11692,7 @@
   {
    "id": "c38ec26ae",
    "th": "เป่านกหวีด",
-   "reading": "빠우녹윗",
+   "reading": "빠오녹윗",
    "ko": "호루라기를 불다",
    "order": 1068,
    "topic": "conv",
@@ -11748,7 +11737,7 @@
    "id": "c5201faaf",
    "th": "ไอ",
    "reading": "아이",
-   "ko": "기침 · 이(조각)",
+   "ko": "기침, 김(증기)",
    "order": 1072,
    "topic": "conv",
    "part": "회화 단어",
@@ -11824,7 +11813,7 @@
   {
    "id": "c01e71d12",
    "th": "จริง ๆ",
-   "reading": "찡 ๆ ๆ",
+   "reading": "찡 찡",
    "ko": "정말로",
    "order": 1079,
    "topic": "conv",
@@ -12022,7 +12011,7 @@
   {
    "id": "c8265943b",
    "th": "อวยพร",
-   "reading": "우아프러",
+   "reading": "우어이펀",
    "ko": "축복하다",
    "order": 1097,
    "topic": "conv",
@@ -12033,7 +12022,7 @@
   {
    "id": "c9b7ab143",
    "th": "คลาส",
-   "reading": "크랏",
+   "reading": "클랏",
    "ko": "수업",
    "order": 1098,
    "topic": "conv",
@@ -12165,7 +12154,7 @@
   {
    "id": "c5d5532aa",
    "th": "เสื้อคลุม",
-   "reading": "쓰아크룸",
+   "reading": "쓰아클룸",
    "ko": "가운 · 겉옷",
    "order": 1110,
    "topic": "conv",
@@ -12385,7 +12374,7 @@
   {
    "id": "cf11d1dc6",
    "th": "กลัวน้ำ",
-   "reading": "끄루아남",
+   "reading": "끌루아남",
    "ko": "물을 무서워하다",
    "order": 1130,
    "topic": "conv",
@@ -12451,7 +12440,7 @@
   {
    "id": "c4f37d1bd",
    "th": "กลีบดอกไม้",
-   "reading": "끄립덕마이",
+   "reading": "끌립덕마이",
    "ko": "꽃잎",
    "order": 1136,
    "topic": "conv",
@@ -12506,7 +12495,7 @@
   {
    "id": "cc0cdecc8",
    "th": "กังวล",
-   "reading": "깡온",
+   "reading": "깡원",
    "ko": "걱정하다",
    "order": 1141,
    "topic": "conv",
@@ -12528,7 +12517,7 @@
   {
    "id": "ca607981a",
    "th": "พิธีกร",
-   "reading": "피티끄러",
+   "reading": "피티껀",
    "ko": "사회자",
    "order": 1143,
    "topic": "conv",
@@ -12583,7 +12572,7 @@
   {
    "id": "cb56237d3",
    "th": "เกาหลี",
-   "reading": "까우리",
+   "reading": "까올리",
    "ko": "한국",
    "order": 1148,
    "topic": "conv",
@@ -12594,7 +12583,7 @@
   {
    "id": "c06b950b5",
    "th": "ละคร",
-   "reading": "라크러",
+   "reading": "라컨",
    "ko": "드라마 · 연극",
    "order": 1149,
    "topic": "conv",
@@ -12605,7 +12594,7 @@
   {
    "id": "c6dcc1b6b",
    "th": "น่าเกลียด",
-   "reading": "나끄리앗",
+   "reading": "나끌리앗",
    "ko": "추하다",
    "order": 1150,
    "topic": "conv",
@@ -12704,7 +12693,7 @@
   {
    "id": "cb3f0796e",
    "th": "นักมวย",
-   "reading": "낙무아",
+   "reading": "낙무어이",
    "ko": "권투 선수",
    "order": 1159,
    "topic": "conv",
@@ -12760,7 +12749,7 @@
    "id": "cbe568bc4",
    "th": "หลาน",
    "reading": "란",
-   "ko": "손주",
+   "ko": "손주, 조카",
    "order": 1164,
    "topic": "conv",
    "part": "회화 단어",
@@ -12781,7 +12770,7 @@
   {
    "id": "ccce50eac",
    "th": "รวย",
-   "reading": "루아",
+   "reading": "루어이",
    "ko": "부자다",
    "order": 1166,
    "topic": "conv",
@@ -12825,7 +12814,7 @@
   {
    "id": "c698fff53",
    "th": "แฟนคลับ",
-   "reading": "팬크랍",
+   "reading": "팬클랍",
    "ko": "팬클럽",
    "order": 1171,
    "topic": "conv",
@@ -12891,7 +12880,7 @@
   {
    "id": "c3a648cc1",
    "th": "นักษัตร",
-   "reading": "낙싼",
+   "reading": "낙쌋",
    "ko": "띠 · 십이지",
    "order": 1177,
    "topic": "conv",
@@ -12924,7 +12913,7 @@
   {
    "id": "c8ed9621a",
    "th": "ด้วยซ้ำ",
-   "reading": "두아쌈",
+   "reading": "두어이쌈",
    "ko": "심지어",
    "order": 1180,
    "topic": "conv",
@@ -13012,7 +13001,7 @@
   {
    "id": "c0a1142f9",
    "th": "รถบรรทุก",
-   "reading": "롯브론툭",
+   "reading": "롯반툭",
    "ko": "트럭",
    "order": 1188,
    "topic": "conv",
@@ -13474,7 +13463,7 @@
   {
    "id": "c8846f01b",
    "th": "กลุ่มคน",
-   "reading": "끄룸콘",
+   "reading": "끌룸콘",
    "ko": "무리 · 그룹",
    "order": 1230,
    "topic": "conv",
@@ -13661,7 +13650,7 @@
   {
    "id": "cd3b299bc",
    "th": "สเปก",
-   "reading": "쏙",
+   "reading": "싸뻭",
    "ko": "사양 · 스펙",
    "order": 1247,
    "topic": "conv",
@@ -13672,7 +13661,7 @@
   {
    "id": "c584b9b60",
    "th": "ถ่ายเอกสาร",
-   "reading": "타이엑싼",
+   "reading": "타이엑까싼",
    "ko": "서류를 복사하다",
    "order": 1248,
    "topic": "conv",
@@ -13683,7 +13672,7 @@
   {
    "id": "cabdf6423",
    "th": "เครื่องถ่ายเอกสาร",
-   "reading": "크르앙타이엑싼",
+   "reading": "크르앙타이엑까싼",
    "ko": "복사기",
    "order": 1249,
    "topic": "conv",
@@ -13837,7 +13826,7 @@
   {
    "id": "cc021dcc8",
    "th": "นักท่องเที่ยว",
-   "reading": "낙텅티아",
+   "reading": "낙텅티아우",
    "ko": "관광객",
    "order": 1263,
    "topic": "conv",
@@ -13848,7 +13837,7 @@
   {
    "id": "cc000e76e",
    "th": "กลิ่นหอม",
-   "reading": "끄린험",
+   "reading": "끌린험",
    "ko": "좋은 향기",
    "order": 1264,
    "topic": "conv",
@@ -13958,7 +13947,7 @@
   {
    "id": "c066e5a53",
    "th": "โทร",
-   "reading": "톤",
+   "reading": "토",
    "ko": "전화하다",
    "order": 1274,
    "topic": "conv",
@@ -13969,7 +13958,7 @@
   {
    "id": "cf5602770",
    "th": "ปลอดภัย",
-   "reading": "쁘럿파이",
+   "reading": "쁠럿파이",
    "ko": "안전하다",
    "order": 1275,
    "topic": "conv",
@@ -14079,7 +14068,7 @@
   {
    "id": "cb3abc092",
    "th": "เกี่ยวข้อง",
-   "reading": "끼아컹",
+   "reading": "끼아우컹",
    "ko": "관련되다",
    "order": 1285,
    "topic": "conv",
@@ -14178,7 +14167,7 @@
   {
    "id": "c0af7e7f3",
    "th": "เปลี่ยน",
-   "reading": "쁘리안",
+   "reading": "쁠리안",
    "ko": "바꾸다",
    "order": 1294,
    "topic": "conv",
@@ -14277,7 +14266,7 @@
   {
    "id": "cc338e571",
    "th": "กล้อง",
-   "reading": "끄렁",
+   "reading": "끌렁",
    "ko": "카메라",
    "order": 1303,
    "topic": "conv",
@@ -14332,7 +14321,7 @@
   {
    "id": "c82210b05",
    "th": "พัสดุ",
-   "reading": "팟두",
+   "reading": "팟싸두",
    "ko": "택배",
    "order": 1308,
    "topic": "conv",
@@ -14343,7 +14332,7 @@
   {
    "id": "cf21beb70",
    "th": "ญาติ",
-   "reading": "야",
+   "reading": "얏",
    "ko": "친척",
    "order": 1309,
    "topic": "conv",
@@ -14574,7 +14563,7 @@
   {
    "id": "c3104b0a2",
    "th": "หวง",
-   "reading": "옹",
+   "reading": "후앙",
    "ko": "아끼다",
    "order": 1330,
    "topic": "conv",
@@ -14618,7 +14607,7 @@
   {
    "id": "c933c3c5e",
    "th": "ว่างเปล่า",
-   "reading": "왕쁘라우",
+   "reading": "왕쁠라오",
    "ko": "비어 있다",
    "order": 1334,
    "topic": "conv",
@@ -14629,7 +14618,7 @@
   {
    "id": "c0e03139a",
    "th": "กลายเป็น",
-   "reading": "끄라이뻰",
+   "reading": "끌라이뻰",
    "ko": "~이 되다",
    "order": 1335,
    "topic": "conv",
@@ -14662,7 +14651,7 @@
   {
    "id": "c7e302a14",
    "th": "มีม",
-   "reading": "미머",
+   "reading": "밈",
    "ko": "밈",
    "order": 1338,
    "topic": "conv",
@@ -14761,7 +14750,7 @@
   {
    "id": "c4cc5248e",
    "th": "ให้เกียรติ",
-   "reading": "하이끼아",
+   "reading": "하이끼앗",
    "ko": "존중하다",
    "order": 1347,
    "topic": "conv",
@@ -14937,7 +14926,7 @@
   {
    "id": "c1ed67e07",
    "th": "บรรยากาศ",
-   "reading": "브론야깟",
+   "reading": "반야깟",
    "ko": "분위기",
    "order": 1363,
    "topic": "conv",
@@ -15080,7 +15069,7 @@
   {
    "id": "c001ad59f",
    "th": "ผลไม้",
-   "reading": "프러마이",
+   "reading": "폰라마이",
    "ko": "과일",
    "order": 1376,
    "topic": "conv",
@@ -15146,7 +15135,7 @@
   {
    "id": "c93a99aed",
    "th": "เมตร",
-   "reading": "마뗀",
+   "reading": "멧",
    "ko": "미터",
    "order": 1382,
    "topic": "conv",
@@ -15190,7 +15179,7 @@
   {
    "id": "cb37a1a15",
    "th": "เปลี่ยนเป็น",
-   "reading": "쁘리안뻰",
+   "reading": "쁠리안뻰",
    "ko": "~로 바꾸다",
    "order": 1386,
    "topic": "conv",
@@ -15223,7 +15212,7 @@
   {
    "id": "c20cfadf6",
    "th": "ทีเดียว",
-   "reading": "티디아",
+   "reading": "티디아우",
    "ko": "한꺼번에",
    "order": 1389,
    "topic": "conv",
@@ -15245,7 +15234,7 @@
   {
    "id": "c966fa2f3",
    "th": "ฟังเพลง",
-   "reading": "팡프렝",
+   "reading": "팡플렝",
    "ko": "음악을 듣다",
    "order": 1391,
    "topic": "conv",
@@ -15267,7 +15256,7 @@
   {
    "id": "c61fa24eb",
    "th": "เฉย ๆ",
-   "reading": "처이 ๆ ๆ",
+   "reading": "처이 처이",
    "ko": "그냥 그렇게",
    "order": 1393,
    "topic": "conv",
@@ -15476,7 +15465,7 @@
   {
    "id": "cadf0e44d",
    "th": "รหัส",
-   "reading": "러핫",
+   "reading": "라핫",
    "ko": "암호",
    "order": 1412,
    "topic": "conv",
@@ -15531,7 +15520,7 @@
   {
    "id": "cbcab5abf",
    "th": "บัตรเชิญ",
-   "reading": "반천",
+   "reading": "밧천",
    "ko": "초대장",
    "order": 1417,
    "topic": "conv",
@@ -15575,7 +15564,7 @@
   {
    "id": "cbdfba133",
    "th": "โดยเฉพาะ",
-   "reading": "도차퍼",
+   "reading": "도이차퍼",
    "ko": "특히",
    "order": 1421,
    "topic": "conv",
@@ -15784,7 +15773,7 @@
   {
    "id": "c380fb1b4",
    "th": "ขี้เหนียว",
-   "reading": "키니아",
+   "reading": "키니아우",
    "ko": "인색하다",
    "order": 1440,
    "topic": "conv",
@@ -15883,7 +15872,7 @@
   {
    "id": "cdc8fa437",
    "th": "บานปลาย",
-   "reading": "반쁘라이",
+   "reading": "반쁠라이",
    "ko": "확대되다",
    "order": 1449,
    "topic": "conv",
@@ -15993,7 +15982,7 @@
   {
    "id": "ce79b6290",
    "th": "สไลด์",
-   "reading": "써라이",
+   "reading": "싸라이",
    "ko": "슬라이드",
    "order": 1459,
    "topic": "conv",
@@ -16026,7 +16015,7 @@
   {
    "id": "c73121cd7",
    "th": "เกลี้ยง",
-   "reading": "끄리앙",
+   "reading": "끌리앙",
    "ko": "말끔하다",
    "order": 1462,
    "topic": "conv",
@@ -16048,7 +16037,7 @@
   {
    "id": "cc2102ddb",
    "th": "ภูมิใจ",
-   "reading": "피짜이",
+   "reading": "품짜이",
    "ko": "자랑스럽다",
    "order": 1464,
    "topic": "conv",
@@ -16092,7 +16081,7 @@
   {
    "id": "cdb698f53",
    "th": "วงดนตรี",
-   "reading": "옹돈뜨리",
+   "reading": "웡돈뜨리",
    "ko": "밴드",
    "order": 1468,
    "topic": "conv",
@@ -16136,7 +16125,7 @@
   {
    "id": "cc32883aa",
    "th": "ต่างชาติ",
-   "reading": "땅차",
+   "reading": "땅찻",
    "ko": "외국인",
    "order": 1472,
    "topic": "conv",
@@ -16213,7 +16202,7 @@
   {
    "id": "c46221122",
    "th": "ธรรมเนียม",
-   "reading": "타롬니암",
+   "reading": "탐니암",
    "ko": "관습",
    "order": 1479,
    "topic": "conv",
@@ -16235,7 +16224,7 @@
   {
    "id": "c2c0c7a03",
    "th": "กลอง",
-   "reading": "끄렁",
+   "reading": "끌렁",
    "ko": "북",
    "order": 1481,
    "topic": "conv",
@@ -16279,7 +16268,7 @@
   {
    "id": "c7b1f45cd",
    "th": "เพลิง",
-   "reading": "프렁",
+   "reading": "플렁",
    "ko": "불",
    "order": 1485,
    "topic": "conv",
@@ -16466,7 +16455,7 @@
   {
    "id": "c62582cba",
    "th": "หน่วยงาน",
-   "reading": "누아응안",
+   "reading": "누어이응안",
    "ko": "기관",
    "order": 1502,
    "topic": "conv",
@@ -16521,7 +16510,7 @@
   {
    "id": "c69d5817b",
    "th": "บัตรประจำตัว",
-   "reading": "반쁘라짬뚜아",
+   "reading": "밧쁘라짬뚜아",
    "ko": "신분증",
    "order": 1507,
    "topic": "conv",
@@ -16565,7 +16554,7 @@
   {
    "id": "c1db19a31",
    "th": "สคริปต์",
-   "reading": "싸킵",
+   "reading": "싸크립",
    "ko": "대본",
    "order": 1511,
    "topic": "conv",
@@ -16752,7 +16741,7 @@
   {
    "id": "c69ae7f98",
    "th": "บทกวี",
-   "reading": "봇뀌",
+   "reading": "봇까위",
    "ko": "시",
    "order": 1529,
    "topic": "conv",
@@ -16785,7 +16774,7 @@
   {
    "id": "c4fbd2b11",
    "th": "ไปเที่ยว",
-   "reading": "빠이티아",
+   "reading": "빠이티아우",
    "ko": "놀러 가다",
    "order": 1532,
    "topic": "conv",
@@ -16917,7 +16906,7 @@
   {
    "id": "cbcce3fcf",
    "th": "สมัครงาน",
-   "reading": "싸만응안",
+   "reading": "싸막응안",
    "ko": "구직하다",
    "order": 1544,
    "topic": "conv",
@@ -17093,7 +17082,7 @@
   {
    "id": "c3a65ae10",
    "th": "วัฒนธรรม",
-   "reading": "완타롬",
+   "reading": "왓타나탐",
    "ko": "문화",
    "order": 1560,
    "topic": "conv",
@@ -17126,7 +17115,7 @@
   {
    "id": "c95f29ebd",
    "th": "คนต่างชาติ",
-   "reading": "콘땅차",
+   "reading": "콘땅찻",
    "ko": "외국인",
    "order": 1563,
    "topic": "conv",
@@ -17137,7 +17126,7 @@
   {
    "id": "c34b2311e",
    "th": "บริบท",
-   "reading": "브리봇",
+   "reading": "버리봇",
    "ko": "맥락",
    "order": 1564,
    "topic": "conv",
@@ -17192,7 +17181,7 @@
   {
    "id": "c49520d57",
    "th": "กรรมการ",
-   "reading": "끄롬깐",
+   "reading": "깜마깐",
    "ko": "위원",
    "order": 1569,
    "topic": "conv",
@@ -17302,7 +17291,7 @@
   {
    "id": "cf7114096",
    "th": "วน",
-   "reading": "온",
+   "reading": "원",
    "ko": "빙빙 돌다",
    "order": 1579,
    "topic": "conv",

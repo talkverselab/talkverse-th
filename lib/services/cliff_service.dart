@@ -6,6 +6,7 @@ import '../core/tr_text.dart';
 import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../core/embed_env.dart';
+import '../data/renamed_words.dart';
 
 /// 절벽 기준(2026-11-07, 모든 언어앱 공통): 누적 55/60/70/80% 첫 순위 → R1~R4 끝, 80% 밖 R5, R5 는 2,000위에서 끊는다.
 /// 숫자는 태국 드라마 50편 대사(26만 토큰)에서 산출(docs/CONTENT_STATUS.md). 경계는 여기 한 곳에만 둔다.
@@ -43,11 +44,11 @@ class CliffService {
     } catch (_) {}
   }
 
-  int? rankOf(String word) => _rank[word.trim()];
+  int? rankOf(String word) => _rank[kRenamedWords[word.trim()] ?? word.trim()];
 
   /// 'R1'~'R5' · 'C'(2,000위 밖 회화 단어) · null(모름).
   String? regionOf(String word) {
-    final r = _rank[word.trim()];
+    final r = _rank[kRenamedWords[word.trim()] ?? word.trim()];
     if (r != null) return regionOfRank(r);
     return _conv.contains(word.trim()) ? 'C' : null;
   }

@@ -1,4 +1,5 @@
 import '../data/age_hidden.dart';
+import '../data/renamed_words.dart';
 import 'dart:convert';
 
 
@@ -287,7 +288,7 @@ class VocabService {
 
   /// 문장 레마 칩용(2026-11-04): 통합 단어장 → 교육부 표준 단어 순으로 한 항목. 없으면 null.
   VocabEntry? byLemma(String th) {
-    final t = th.trim();
+    final t = kRenamedWords[th.trim()] ?? th.trim();
     final list = _byTh[t];
     if (list != null && list.isNotEmpty) return list.first;
     return _obecByTh[t];
@@ -333,7 +334,7 @@ class VocabService {
 
   /// 청크(단어)가 단어장에 있으면 첫 항목의 뜻/독음.
   VocabEntry? lookup(String th) {
-    final list = byTh(th);
+    final list = byTh(kRenamedWords[th.trim()] ?? th);
     return list.isEmpty ? null : list.first;
   }
 

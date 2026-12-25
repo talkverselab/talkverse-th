@@ -36,7 +36,7 @@
 {
 "th": "ไกล",
 "grade": 1,
-"reading": "",
+"reading": "끌라이",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -561,7 +561,7 @@
 {
 "th": "กลัว",
 "grade": 1,
-"reading": "",
+"reading": "끌루아",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -858,7 +858,7 @@
 {
 "th": "แก้ว",
 "grade": 1,
-"reading": "",
+"reading": "깨우",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -1120,7 +1120,7 @@
 {
 "th": "ช่วย",
 "grade": 1,
-"reading": "",
+"reading": "추어이",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -1390,7 +1390,7 @@
 {
 "th": "เคย",
 "grade": 1,
-"reading": "크이",
+"reading": "커이",
 "ko": "~한 적이 있다(경험)",
 "inVocab": true,
 "rank": 114,
@@ -2998,7 +2998,7 @@
 {
 "th": "แปล",
 "grade": 1,
-"reading": "",
+"reading": "쁠래",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -3025,7 +3025,7 @@
 {
 "th": "ปลา",
 "grade": 1,
-"reading": "",
+"reading": "쁠라",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -4351,7 +4351,7 @@
 {
 "th": "มีด",
 "grade": 1,
-"reading": "",
+"reading": "밋",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -5217,7 +5217,7 @@
 {
 "th": "เลย",
 "grade": 1,
-"reading": "르이",
+"reading": "러이",
 "ko": "전혀(부정 강조), 아주, 지나서",
 "inVocab": true,
 "rank": 9,
@@ -5514,7 +5514,7 @@
 {
 "th": "สวย",
 "grade": 1,
-"reading": "",
+"reading": "쑤어이",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -6425,7 +6425,7 @@
 {
 "th": "เฉย",
 "grade": 2,
-"reading": "츠어이",
+"reading": "처이",
 "ko": "가만히 있다, 무덤덤하다",
 "inVocab": true,
 "rank": 498,
@@ -9377,7 +9377,7 @@
 {
 "th": "รวย",
 "grade": 2,
-"reading": "",
+"reading": "루어이",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -11915,7 +11915,7 @@
 {
 "th": "ลูกเขย",
 "grade": 2,
-"reading": "룩 크이",
+"reading": "룩 커이",
 "ko": "사위",
 "inVocab": false,
 "rank": 0,
@@ -12914,7 +12914,7 @@
 {
 "th": "กล้วย",
 "grade": 2,
-"reading": "",
+"reading": "끌루어이",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -12950,7 +12950,7 @@
 {
 "th": "กลอง",
 "grade": 2,
-"reading": "",
+"reading": "끌렁",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -12986,7 +12986,7 @@
 {
 "th": "กล่อง",
 "grade": 2,
-"reading": "",
+"reading": "끌렁",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -13022,7 +13022,7 @@
 {
 "th": "กลับ",
 "grade": 2,
-"reading": "",
+"reading": "끌랍",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -13031,7 +13031,7 @@
 {
 "th": "ขโมย",
 "grade": 2,
-"reading": "",
+"reading": "카모이",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -13310,7 +13310,7 @@
 {
 "th": "กลุ่ม",
 "grade": 2,
-"reading": "",
+"reading": "끌룸",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -13823,7 +13823,7 @@
 {
 "th": "คลื่น",
 "grade": 2,
-"reading": "",
+"reading": "클른",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -13967,7 +13967,7 @@
 {
 "th": "เปลี่ยน",
 "grade": 2,
-"reading": "",
+"reading": "쁠리안",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -14039,7 +14039,7 @@
 {
 "th": "แปลก",
 "grade": 2,
-"reading": "",
+"reading": "쁠랙",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -14561,7 +14561,7 @@
 {
 "th": "ทรพี",
 "grade": 2,
-"reading": "쏘 라 피",
+"reading": "터 라 피",
 "ko": "국자",
 "inVocab": false,
 "rank": 0,
@@ -14615,7 +14615,7 @@
 {
 "th": "พัฒนา",
 "grade": 2,
-"reading": "",
+"reading": "팟타나",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -14840,7 +14840,7 @@
 {
 "th": "ญาติ",
 "grade": 2,
-"reading": "",
+"reading": "얏",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -14903,7 +14903,7 @@
 {
 "th": "เพลง",
 "grade": 2,
-"reading": "",
+"reading": "플렝",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -15020,7 +15020,7 @@
 {
 "th": "ภรรยา",
 "grade": 2,
-"reading": "",
+"reading": "판라야",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -15218,7 +15218,7 @@
 {
 "th": "หน่วย",
 "grade": 2,
-"reading": "누아이",
+"reading": "누어이",
 "ko": "단위, 부대",
 "inVocab": false,
 "rank": 0,
@@ -15497,7 +15497,7 @@
 {
 "th": "สมบัติ",
 "grade": 2,
-"reading": "",
+"reading": "쏨밧",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -15623,7 +15623,7 @@
 {
 "th": "เหนื่อย",
 "grade": 2,
-"reading": "",
+"reading": "느아이",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -16253,7 +16253,7 @@
 {
 "th": "ไอศกรีม",
 "grade": 2,
-"reading": "",
+"reading": "아이싸끄림",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -17226,7 +17226,7 @@
 {
 "th": "ข้าวเหนียว",
 "grade": 3,
-"reading": "",
+"reading": "카우니아우",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -17388,7 +17388,7 @@
 {
 "th": "โฆษณา",
 "grade": 3,
-"reading": "",
+"reading": "콧싸나",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -17658,7 +17658,7 @@
 {
 "th": "จรลี",
 "grade": 3,
-"reading": "쩐 라 리",
+"reading": "쩌 라 리",
 "ko": "가다, 떠나다 (문어)",
 "inVocab": false,
 "rank": 0,
@@ -18433,7 +18433,7 @@
 "th": "ทิม",
 "grade": 3,
 "reading": "팀",
-"ko": "팀(인명), 긴 건물",
+"ko": "긴 건물",
 "inVocab": false,
 "rank": 0,
 "level": 0
@@ -19008,7 +19008,7 @@
 {
 "th": "ธรรมชาติ",
 "grade": 3,
-"reading": "",
+"reading": "탐마찻",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -19647,7 +19647,7 @@
 {
 "th": "บรรยากาศ",
 "grade": 3,
-"reading": "",
+"reading": "반야깟",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -20007,7 +20007,7 @@
 {
 "th": "ปลุก",
 "grade": 3,
-"reading": "",
+"reading": "쁠룩",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -21663,7 +21663,7 @@
 {
 "th": "ร้องเพลง",
 "grade": 3,
-"reading": "",
+"reading": "렁플렝",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -22338,7 +22338,7 @@
 {
 "th": "ละคร",
 "grade": 3,
-"reading": "",
+"reading": "라컨",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -22563,7 +22563,7 @@
 {
 "th": "วัฒนธรรม",
 "grade": 3,
-"reading": "",
+"reading": "왓타나탐",
 "ko": "",
 "inVocab": false,
 "rank": 0,
@@ -22752,7 +22752,7 @@
 {
 "th": "ฤกษ์",
 "grade": 3,
-"reading": "륵",
+"reading": "럭",
 "ko": "길시, 좋은 때(점성)",
 "inVocab": true,
 "rank": 553,
