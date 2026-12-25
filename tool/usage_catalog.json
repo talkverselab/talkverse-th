@@ -1,5 +1,5 @@
 {
- "build": 114,
+ "build": 129,
  "pages": [
   {
    "page": "r0_culture_a1",
@@ -407,6 +407,21 @@
    "title": "경찰 보고 놀라다"
   },
   {
+   "page": "tv_02",
+   "tier": "free",
+   "title": "시간 필수 다이얼로그 · 오 분만!"
+  },
+  {
+   "page": "tv_03",
+   "tier": "free",
+   "title": "요일 필수 다이얼로그 · 금요일에 만나요"
+  },
+  {
+   "page": "tv_06",
+   "tier": "free",
+   "title": "별명 필수 다이얼로그 · 별명이 뭐예요?"
+  },
+  {
    "page": "r1_life_a1",
    "tier": "free",
    "title": "에어컨이 고장… 애인이?"
@@ -465,6 +480,26 @@
    "page": "r1_life_n15",
    "tier": "pro",
    "title": "나이 물어보다가"
+  },
+  {
+   "page": "tv_01",
+   "tier": "free",
+   "title": "숫자 필수 다이얼로그 · 번호 좀 주세요"
+  },
+  {
+   "page": "tv_05",
+   "tier": "free",
+   "title": "큰 숫자 필수 다이얼로그 · 삼백만이요?"
+  },
+  {
+   "page": "tv_07",
+   "tier": "free",
+   "title": "호칭 필수 다이얼로그 · '피'라고 불러 봐"
+  },
+  {
+   "page": "tv_09",
+   "tier": "free",
+   "title": "시제 필수 다이얼로그 · 밥 먹었어요?"
   },
   {
    "page": "r1_love_a1",
@@ -645,6 +680,21 @@
    "page": "r1_survival_s5",
    "tier": "pro",
    "title": "길 묻다가"
+  },
+  {
+   "page": "tv_04",
+   "tier": "free",
+   "title": "돈 필수 다이얼로그 · 오십 달러요?"
+  },
+  {
+   "page": "tv_08",
+   "tier": "free",
+   "title": "분류사 필수 다이얼로그 · 개 두 명?"
+  },
+  {
+   "page": "tv_10",
+   "tier": "free",
+   "title": "성조 필수 다이얼로그 · 가깝다고요, 멀다고요?"
   },
   {
    "page": "r1_travel_a1",
@@ -1854,7 +1904,7 @@
   {
    "page": "opi/korea",
    "tier": "exam",
-   "title": "OPI 한국 소개"
+   "title": "OPI 내 나라 소개"
   }
  ]
 }
