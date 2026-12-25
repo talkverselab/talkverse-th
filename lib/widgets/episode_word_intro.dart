@@ -49,7 +49,7 @@ class EpisodeWordIntro extends StatefulWidget {
         if (!cumulative && isL0(rank)) continue;
         final e = VocabService.instance.byLemma(base);
         if (e == null || e.ko.isEmpty) continue;
-        out.add(IntroWord(base, e.reading.isNotEmpty ? e.reading : l.reading, e.ko, await ArtService.instance.urlFor(base)));
+        out.add(IntroWord(base, e.reading.isNotEmpty ? e.reading : l.reading, l.ko.isNotEmpty ? l.ko : e.ko, await ArtService.instance.urlFor(base)));
       }
     }
     return out;

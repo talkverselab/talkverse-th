@@ -99,7 +99,7 @@ class _RootChip extends StatelessWidget {
 }
 
 /// 단어 상세 하단 시트.
-Future<void> showVocabSheet(BuildContext context, VocabEntry entry) {
+Future<void> showVocabSheet(BuildContext context, VocabEntry entry, {String here = ''}) {
   return showModalBottomSheet(
     context: context,
     backgroundColor: AppColors.cream,
@@ -113,7 +113,7 @@ Future<void> showVocabSheet(BuildContext context, VocabEntry entry) {
       maxChildSize: 0.92,
       builder: (context, controller) => SingleChildScrollView(
         controller: controller,
-        child: VocabDetail(entry: entry),
+        child: VocabDetail(entry: entry, here: here),
       ),
     ),
   );
@@ -121,7 +121,8 @@ Future<void> showVocabSheet(BuildContext context, VocabEntry entry) {
 
 class VocabDetail extends StatelessWidget {
   final VocabEntry entry;
-  const VocabDetail({super.key, required this.entry});
+  final String here; // 누른 문장에서의 뜻(단어장의 첫 뜻과 다를 때만)
+  const VocabDetail({super.key, required this.entry, this.here = ''});
 
   @override
   Widget build(BuildContext context) {
@@ -186,6 +187,15 @@ class VocabDetail extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 6),
+            if (here.isNotEmpty)
+              Text(
+                trf('이 문장에서: {0}', [showText(here)]),
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.kluayMaiDeep,
+                ),
+              ),
             Text(
               e.ko,
               style: const TextStyle(

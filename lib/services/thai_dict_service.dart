@@ -18,15 +18,16 @@ class ThaiWordInfo {
   });
 }
 
-/// 상위 빈도 단어 사전 + 최장일치 분절.
+/// 상위 빈도 단어 사전 + 낱말 분절.
 ///
-/// 태국어는 띄어쓰기가 없으므로, 빈도 상위 단어 사전을 기준으로
-/// 최장일치(longest-match) 분절을 수행한다.
+/// 태국어는 띄어쓰기가 없으므로 낱말 목록(th_seg_words.txt)을 기준으로 자른다.
 class ThaiDictService {
   ThaiDictService._();
   static final ThaiDictService instance = ThaiDictService._();
 
   final Map<String, ThaiWordInfo> _words = {};
+  final Set<String> _seg = {}; // 자를 때 쓰는 낱말(tools/vocab_pipeline/build_seg_words.py)
+  final Set<String> _glossed = {}; // 그 가운데 단어장·교육부 낱말에 뜻이 있는 것
   int _maxLen = 1;
   bool _loaded = false;
 
@@ -50,10 +51,22 @@ class ThaiDictService {
           tier: '${row[3]}',
           domain: '${row[4]}',
         );
-        if (word.length > _maxLen) _maxLen = word.length;
       }
     } catch (_) {
       // 사전 없이도 동작 (분절 없이 통짜 토큰)
+    }
+    try {
+      final raw = await tvBundle.loadString('assets/data/wordsets/th_seg_words.txt');
+      for (final line in raw.split('\n')) {
+        final w = line.replaceAll('*', '').trim();
+        if (w.length < 2) continue;
+        _seg.add(w);
+        if (line.contains('*')) _glossed.add(w);
+      }
+    } catch (_) {}
+    if (_seg.isEmpty) _seg.addAll(_words.keys);
+    for (final w in _seg) {
+      if (w.length > _maxLen) _maxLen = w.length;
     }
     _loaded = true;
   }
@@ -64,51 +77,105 @@ class ThaiDictService {
   static bool isThai(String s) =>
       s.isNotEmpty && s.runes.every(isThaiCode);
 
-  /// 최장일치 분절. [{text, compound}] 반환.
-  /// compound=true 는 사전에 있는 단어(탭 가능 청크).
+  /// [i] 자리에서 글자를 갈라도 되는지 — 앞 자음에 붙는 모음·성조 앞이나 앞모음 뒤는 안 된다.
+  static bool _canCut(String s, int i) {
+    if (i <= 0 || i >= s.length) return true;
+    final c = s.codeUnitAt(i), p = s.codeUnitAt(i - 1);
+    if (c >= 0x0E30 && c <= 0x0E3A || c == 0x0E45 || c >= 0x0E47 && c <= 0x0E4E) return false;
+    return !(p >= 0x0E40 && p <= 0x0E44);
+  }
+
+  /// 낱말 분절. [{text, compound}] 반환. compound=true 는 눌러 볼 수 있는 낱말(빈도 사전이나 단어장에 있는 것).
+  /// 모르는 글자가 가장 적고, 그다음 낱말 수가 가장 적은 쪽으로 자른다. 앞에서부터 가장 긴 것만 집으면
+  /// หมา 의 มา, ข้าว 의 ข้า 처럼 낱말 속 조각이 눌려 엉뚱한 뜻이 나온다(2026-12-26).
   List<Map<String, dynamic>> segment(String text) {
     final tokens = <Map<String, dynamic>>[];
-    final chars = text.split('');
-    var i = 0;
-    final pending = StringBuffer(); // 미등재 태국 문자 누적
+    for (var i = 0; i < text.length;) {
+      final thai = isThaiCode(text.codeUnitAt(i));
+      var j = i + 1;
+      while (j < text.length && isThaiCode(text.codeUnitAt(j)) == thai) {
+        j++;
+      }
+      final run = text.substring(i, j);
+      thai ? _cut(run, tokens) : tokens.add({'text': run, 'compound': false});
+      i = j;
+    }
+    return tokens;
+  }
 
-    void flushPending() {
-      if (pending.isNotEmpty) {
-        tokens.add({'text': pending.toString(), 'compound': false});
-        pending.clear();
+  /// 가장 좋은 자르기 — (모르는 덩이 수, 자리마다 다음 자리, 자리마다 아는 낱말인지).
+  (int, List<int>, List<bool>) _plan(String s) {
+    final n = s.length;
+    final cost = List<int>.filled(n + 1, 1 << 30), next = List<int>.filled(n + 1, n), known = List<bool>.filled(n + 1, false);
+    cost[n] = 0;
+    for (var i = n - 1; i >= 0; i--) {
+      if (!_canCut(s, i)) continue;
+      for (var j = i + 1; j <= n && j - i <= _maxLen; j++) {
+        if (!_canCut(s, j) || j - i < 2 || !_seg.contains(s.substring(i, j))) continue;
+        if (cost[j] + 1 <= cost[i]) {
+          cost[i] = cost[j] + 1;
+          next[i] = j;
+          known[i] = true;
+        }
+      }
+      // 모르는 글자 한 덩이(자음 + 붙은 모음·성조)
+      var j = i + 1;
+      while (!_canCut(s, j)) {
+        j++;
+      }
+      if (cost[j] + 1000 < cost[i]) {
+        cost[i] = cost[j] + 1000;
+        next[i] = j;
+        known[i] = false;
       }
     }
+    return (cost[0] ~/ 1000, next, known);
+  }
 
-    while (i < chars.length) {
-      final code = chars[i].codeUnitAt(0);
-      if (!isThaiCode(code)) {
-        flushPending();
-        // 비태국 문자 연속 구간을 하나의 토큰으로
-        final start = i;
-        while (i < chars.length && !isThaiCode(chars[i].codeUnitAt(0))) {
-          i++;
-        }
-        tokens.add({'text': chars.sublist(start, i).join(), 'compound': false});
+  /// 태국 글자 구간들에서 낱말로 풀리지 않는 덩이 수.
+  int _unknown(String text) {
+    var n = 0;
+    for (final m in _thaiRun.allMatches(text)) {
+      n += _plan(m[0]!).$1;
+    }
+    return n;
+  }
+
+  static final _thaiRun = RegExp('[\u0E00-\u0E7F]+');
+
+  void _cut(String s, List<Map<String, dynamic>> out) {
+    final (_, next, known) = _plan(s);
+    final n = s.length;
+    final pending = StringBuffer();
+    void flush() {
+      if (pending.isEmpty) return;
+      out.add({'text': pending.toString(), 'compound': false});
+      pending.clear();
+    }
+
+    for (var i = 0; i < n; i = next[i]) {
+      final w = s.substring(i, next[i]);
+      if (!known[i]) {
+        pending.write(w);
         continue;
       }
-      var matched = false;
-      final maxLen = _maxLen.clamp(1, chars.length - i);
-      for (var len = maxLen; len >= 2; len--) {
-        final cand = chars.sublist(i, i + len).join();
-        if (_words.containsKey(cand)) {
-          flushPending();
-          tokens.add({'text': cand, 'compound': true});
-          i += len;
-          matched = true;
-          break;
-        }
-      }
-      if (!matched) {
-        pending.write(chars[i]);
-        i++;
-      }
+      flush();
+      out.add({'text': w, 'compound': _words.containsKey(w) || _glossed.contains(w)});
     }
-    flushPending();
-    return tokens;
+    flush();
+  }
+
+  /// [text] 에서 낱말 [word] 가 낱말로 서 있는 첫 자리([from] 부터). 다른 낱말 속 글자면 건너뛰고, 없으면 -1.
+  int wordIndex(String text, String word, [int from = 0]) {
+    if (word.isEmpty) return -1;
+    if (_seg.isEmpty) return text.indexOf(word, from); // 목록을 못 읽었을 때
+    final all = _unknown(text);
+    for (var i = text.indexOf(word, from); i >= 0; i = text.indexOf(word, i + 1)) {
+      final end = i + word.length;
+      if (!_canCut(text, i) || !_canCut(text, end)) continue;
+      // 이 자리를 떼어 내도 앞뒤가 낱말로 풀리면 낱말이다(หมา 의 มา 를 떼면 ห 가 남는다)
+      if (_unknown(text.substring(0, i)) + _unknown(word) + _unknown(text.substring(end)) <= all) return i;
+    }
+    return -1;
   }
 }

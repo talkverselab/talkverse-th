@@ -4,7 +4,7 @@
   python3 tools/i18n/extract_content.py
 
 · 갈래 차례 = 배우는 차례(L0 문장 → 문법 → … → 회화). 앞 갈래에 나온 문장은 뒤 갈래에서 뺀다.
-· 한글 독음(rd·read·reading 등)·도구 메모(_meta)·낱말 칩(lemmas)·제외 사유(x)는 뽑지 않는다.
+· 한글 독음(rd·read·reading 등)·도구 메모(_meta)·낱말 칩(lemmas, 넷째 칸의 뜻만 뽑음)·제외 사유(x)는 뽑지 않는다.
 · 항목 = {"ko": 한국어, "th": 같은 칸의 태국어(있으면 — 번역할 때 뜻을 잡는 데 쓴다)}.
 · 번역 원고 data/i18n/content_tr/<코드>/<갈래>.json {한국어: 번역} → tools/i18n/pack_content.py 가 서버 묶음으로.
 """
@@ -25,6 +25,8 @@ AREAS = ['sentences', 'grammar', 'alphabet', 'tones', 'tone_drill.json', 'phrase
 def walk(o, out, key=''):
     if isinstance(o, dict):
         ctx = next((o[k] for k in CTX if isinstance(o.get(k), str) and TH.search(o[k]) and not HAN.search(o[k])), '')
+        for l in o.get('lemmas') or []:  # 칩 넷째 칸 = 이 문장에서의 뜻
+            if len(l) > 3 and HAN.search(l[3]): out.append((l[3], l[0]))
         for k, v in o.items():
             if k in SKIP: continue
             if isinstance(v, str):

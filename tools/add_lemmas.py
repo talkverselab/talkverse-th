@@ -27,6 +27,26 @@ def lemmas_of(text):
     return out
 
 
+_FX = json.load(open(ROOT / 'tools/lemma_fixes.json', encoding='utf-8'))
+FIX, WORDS = _FX['fixes'], _FX['words']
+
+
+def fix_lemmas(key, text, lem):
+    """고침 표 덮기 — 잘못 잘린 칩은 바른 낱말로 바꾸거나 빼고, 이 문장에서의 뜻이 단어장 첫 뜻과 다르면 넷째 칸에 적는다."""
+    fx = FIX.get(key, {})
+    cut, sense = fx.get('cut', {}), fx.get('sense', {})
+    out, nth = [], Counter()
+    for l in lem:
+        w = l[0]
+        if w in cut:
+            w = cut[w]
+            if not w or w in SKIP or w not in text or any(o[0] == w for o in out): continue
+        nth[w] += 1
+        ko = sense.get(w) or sense.get(f'{w}@{nth[w]}') or (WORDS[w][1] if w in WORDS else '')
+        out.append([w, w, WORDS[w][0] if w in WORDS else l[2] if w == l[0] else rd_th.rd(w)] + ([ko] if ko else []))
+    return out
+
+
 def load_db():
     db = set()
     v = json.load(open(ROOT / 'assets/data/vocab/th_vocab.json', encoding='utf-8'))
@@ -44,14 +64,16 @@ def load_db():
 
 
 def main():
-    files = sys.argv[1:] or sorted(glob.glob(str(ROOT / 'assets/data/dialogues/R*/*/*.json')))
+    only = '--fixes' in sys.argv  # 칩을 새로 만들지 않고 고침 표만 덮는다
+    files = [a for a in sys.argv[1:] if a != '--fixes'] or sorted(glob.glob(str(ROOT / 'assets/data/dialogues/R*/*/*.json')))
     db = load_db()
     miss = Counter(); ex = {}; tot = hit = 0
     for f in files:
-        d = json.load(open(f, encoding='utf-8')); ch = False
+        raw = open(f, encoding='utf-8').read(); d = json.loads(raw); ch = False
         for t in d['turns']:
-            out = lemmas_of(t['th'])
-            for s, b, r in out:
+            if only and not t.get('lemmas'): continue
+            out = fix_lemmas(f"{d['id']}#{t['num']}", t['th'], [l[:3] for l in t['lemmas']] if only else lemmas_of(t['th']))
+            for s, b, r, *_ in out:
                 tot += 1
                 if b in db: hit += 1
                 else:
@@ -59,7 +81,7 @@ def main():
             if t.get('lemmas') != out:
                 t['lemmas'] = out; ch = True
         if ch:
-            open(f, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
+            open(f, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + ('\n' if raw.endswith('\n') else ''))
     outp = ROOT / 'data/review/write/missing_lemmas.csv'
     outp.parent.mkdir(parents=True, exist_ok=True)
     with open(outp, 'w', encoding='utf-8', newline='') as fo:

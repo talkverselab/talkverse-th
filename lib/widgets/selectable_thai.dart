@@ -133,9 +133,9 @@ class _ChunkSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final info = ThaiDictService.instance.lookup(chunk);
-    final vocab = VocabService.instance.isLoaded
-        ? VocabService.instance.byTh(chunk)
-        : const <VocabEntry>[];
+    final vs = VocabService.instance;
+    final own = vs.isLoaded ? vs.byTh(chunk) : const <VocabEntry>[];
+    final vocab = own.isNotEmpty ? own : [if (vs.isLoaded) ?vs.byLemma(chunk)]; // 단어장에 없으면 교육부 낱말
     final sentences = ChunkIndexService.instance
         .search(chunk)
         .where((h) => h.chunk == chunk)

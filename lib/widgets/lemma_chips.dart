@@ -18,7 +18,7 @@ class LemmaChips extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final seen = <String>{};
-    final lemmas = [for (final l in turn.lemmas) if (seen.add(l.base)) l];
+    final lemmas = [for (final l in turn.lemmas) if (seen.add('${l.base}|${l.ko}')) l];
     if (lemmas.isEmpty) return const SizedBox.shrink();
     return FutureBuilder<void>(
       key: ValueKey('${turn.num}:${turn.th}'),
@@ -39,9 +39,10 @@ class LemmaChips extends StatelessWidget {
             for (final l in lemmas)
               _Chip(
                 label: l.base,
-                gloss: found[l.base]?.ko,
+                gloss: l.ko.isNotEmpty ? l.ko : found[l.base]?.ko,
+                whole: l.ko.isNotEmpty,
                 compact: compact,
-                onTap: found[l.base] == null ? null : () => showVocabSheet(context, found[l.base]!),
+                onTap: found[l.base] == null ? null : () => showVocabSheet(context, found[l.base]!, here: l.ko),
               ),
             if (loaded && found.isEmpty)
               Padding(padding: const EdgeInsets.only(top: 2), child: Text(tr('단어장에 없는 말'), style: const TextStyle(fontSize: 10, color: AppColors.thongDeep))),
@@ -55,9 +56,10 @@ class LemmaChips extends StatelessWidget {
 class _Chip extends StatelessWidget {
   final String label;
   final String? gloss;
+  final bool whole; // 이 문장에서의 뜻은 자르지 않는다
   final bool compact;
   final VoidCallback? onTap;
-  const _Chip({required this.label, this.gloss, this.compact = false, this.onTap});
+  const _Chip({required this.label, this.gloss, this.whole = false, this.compact = false, this.onTap});
   @override
   Widget build(BuildContext context) {
     final on = onTap != null;
@@ -75,7 +77,7 @@ class _Chip extends StatelessWidget {
           Text(label, style: TextStyle(fontSize: compact ? 12 : 13.5, fontWeight: FontWeight.w800, color: on ? AppColors.khram : AppColors.thongDeep, fontFamily: ThaiFontPrefs.family, fontFamilyFallback: AppTheme.fontFallback)),
           if (gloss != null && gloss!.isNotEmpty) ...[
             const SizedBox(width: 5),
-            Text(gloss!.split(RegExp(r'[,;·/]')).first.trim(), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: compact ? 10 : 11, color: AppColors.khramLight)),
+            Text(whole ? showText(gloss!) : firstMeaning(gloss!), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: compact ? 10 : 11, color: AppColors.khramLight)),
           ],
         ]),
       ),

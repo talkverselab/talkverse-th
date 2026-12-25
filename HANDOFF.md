@@ -534,3 +534,9 @@ GH_TOKEN=$(gh auth token --user talkverselab) gh run list -R talkverselab/talkve
 
 - 12-08 21시: 사용자 승인으로 서버 D1 `audio_lines` 의 태국어 옛 녹음 6줄(r3_culture_c1 12, r4_work_c1 3·7 남·여)을 지움. 지운 뒤 두 편의 줄 수가 저장소 목록과 같음(22·24). 위 「남은 것(사용자 결정)」은 끝.
 - 12-21 19:09 문법 세션(3090 MOSS, 사용자 「모두 진행해」 12-21): 필수 회화 5/5편 음성 만들어 서버에 올림(후처리 2단계). 작업 폴더 ~/tts_work/_moss3090_1221/th
+
+## 2026-12-26 단어를 누르면 나오는 뜻(uk WORDCHECK2)
+- 회화 칩은 `tools/add_lemmas.py` 가 만들고 `tools/lemma_fixes.json`(잘못 잘린 칩·이 문장에서의 뜻)이 덮는다. 회화 문장을 바꾸면 그 줄의 고침이 맞는지 본다. 표만 다시 덮기 = `--fixes`.
+- 칩 넷째 칸 = 이 문장에서의 뜻. 서버(rev 46)에는 있으나 화면에 보이는 것은 다음 빌드부터. 칩·단어장이 바뀌면 `tools/vocab_pipeline/build_seg_words.py` 를 다시 돌린다.
+- 뜻을 짧게 보일 때는 `firstMeaning()`(옮긴 뒤 자름)을 쓴다. 먼저 자르면 외국어 화면에서 뜻이 사라진다.
+- 안 본 것: 문장 화면(L1~L3)·구절의 낱말은 자르는 방식만 고쳤고 문장마다 읽지 않음. 루트 조각 뜻 211개의 번역.

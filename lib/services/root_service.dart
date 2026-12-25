@@ -165,12 +165,12 @@ class RootService {
 
   /// 조각 뜻 (없으면 [unknownLabel]).
   String pieceLabel(RootPiece p) =>
-      (p.ko == null || p.ko!.isEmpty) ? unknownLabel : showText(p.ko!).split(',').first.trim(); // 번역 화면은 뜻풀이 묶음으로(uk 12-10)
+      (p.ko == null || p.ko!.isEmpty) ? unknownLabel : firstMeaning(p.ko!); // 번역 화면은 뜻풀이 묶음으로(uk 12-10)
 
   /// 분해 공식 — 예: '방 + 물 ⇒ 화장실'. 루트 자체면 뜻만.
   String formula(String word, String root, String ko) {
     final w = word.split('/').first.trim();
-    final first = showText(ko).split(RegExp(r'[,;·]')).first.trim();
+    final first = firstMeaning(ko);
     if (w == root) return first;
     final parts = breakdown(w, root);
     if (parts.length < 2) return first;
@@ -281,7 +281,10 @@ class RootService {
         for (final r in _roots) {
           if (found.contains(r)) continue;
           if (v == r.th) continue;
-          if (containsAtBoundary(v, r.th)) found.add(r);
+          if (!containsAtBoundary(v, r.th) || _reject.contains('${r.th}|$v')) continue;
+          // 가족 화면(familyOf)과 같은 잣대 — 나머지가 낱말이 못 되는 파편이면 철자만 겹친 것
+          if (breakdown(v, r.th).any((p) => !p.isRoot && isFragment(p.th))) continue;
+          found.add(r);
         }
       }
       // 다른 루트에 완전히 포함된 짧은 루트 제거 (รองเท้า 있으면 เท้า 제외)

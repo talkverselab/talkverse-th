@@ -56,6 +56,20 @@ String showText(String s) {
   return s;
 }
 
+/// 뜻이 여럿인 풀이의 첫 뜻 — 전체를 옮긴 뒤 자른다. 먼저 자르면 조각은 번역 묶음에 없거나 다른 낱말의 뜻과 글자가 같아
+/// 뜻이 사라지거나 엉뚱한 뜻이 나온다. 괄호 안의 쉼표에서는 자르지 않는다.
+String firstMeaning(String ko) {
+  final s = showText(ko);
+  var depth = 0;
+  for (var i = 0; i < s.length; i++) {
+    final c = s[i];
+    if (c == '(' || c == '（') depth++;
+    if (c == ')' || c == '）') depth--;
+    if (depth <= 0 && i > 0 && ',;·/、，；၊'.contains(c)) return s.substring(0, i).trim();
+  }
+  return s.trim();
+}
+
 /// 뜻·제목을 다른 글과 이어 붙일 때 — 조각마다 옮긴 뒤 잇는다. 이어 붙인 글은 번역 묶음에 없어 한국어가 그대로 나온다.
 /// 옮긴 뒤 빈 조각(한글 독음)은 구분 기호까지 뺀다.
 String showJoin(List<String> parts, [String sep = ' · ']) => parts.map(showText).where((s) => s.isNotEmpty).join(sep);

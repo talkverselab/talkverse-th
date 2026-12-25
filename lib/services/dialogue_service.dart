@@ -19,7 +19,8 @@ import '../core/ui_lang.dart';
 /// 문장 내용어 한 개: 표면형·기본형(태국어는 어형 변화가 없어 보통 표면형과 같음)·한글 독음. `tools/add_lemmas.py` 가 채운다.
 class Lemma {
   final String surface, base, reading;
-  const Lemma(this.surface, this.base, this.reading);
+  final String ko; // 이 문장에서의 뜻 — 단어장의 첫 뜻과 다를 때만 있다(tools/lemma_fixes.json)
+  const Lemma(this.surface, this.base, this.reading, [this.ko = '']);
 }
 
 class DialogueTurn {
@@ -75,7 +76,7 @@ class DialogueTurn {
         thF: j['th_f'] as String?,
         rdF: j['rd_f'] as String?,
         koF: j['ko_f'] as String?,
-        lemmas: [for (final l in (j['lemmas'] as List? ?? const [])) if (l is List && l.length >= 2) Lemma('${l[0]}', '${l[1]}', l.length > 2 ? '${l[2]}' : '')],
+        lemmas: [for (final l in (j['lemmas'] as List? ?? const [])) if (l is List && l.length >= 2) Lemma('${l[0]}', '${l[1]}', l.length > 2 ? '${l[2]}' : '', l.length > 3 ? '${l[3]}' : '')],
       );
 
   /// 본문만 바꾼 복사(음성판 본문 표시용).

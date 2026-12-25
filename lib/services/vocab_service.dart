@@ -220,6 +220,7 @@ class VocabService {
     } catch (_) {
       // 에셋 없이도 동작
     }
+    await _loadCliff();
     await _loadObec();
     await _loadExpressions();
     _loaded = true;
@@ -286,15 +287,29 @@ class VocabService {
   /// 태국어 표제어 완전일치 항목들.
   List<VocabEntry> byTh(String th) => _byTh[th.trim()] ?? const [];
 
-  /// 문장 레마 칩용(2026-11-04): 통합 단어장 → 교육부 표준 단어 순으로 한 항목. 없으면 null.
+  /// 문장 레마 칩용(2026-11-04): 통합 단어장 → 절벽 단어표 → 교육부 표준 단어 순으로 한 항목. 없으면 null.
   VocabEntry? byLemma(String th) {
     final t = kRenamedWords[th.trim()] ?? th.trim();
     final list = _byTh[t];
     if (list != null && list.isNotEmpty) return list.first;
-    return _obecByTh[t];
+    return _cliffByTh[t] ?? _obecByTh[t];
   }
 
   final Map<String, VocabEntry> _obecByTh = {};
+  final Map<String, VocabEntry> _cliffByTh = {}; // 단어장에 없는 자주 쓰는 낱말(절벽 단어표) — ผม 이 교육부 뜻 「머리카락」으로만 나오던 것(2026-12-26)
+
+  Future<void> _loadCliff() async {
+    try {
+      final data = json.decode(await tvBundle.loadString('assets/data/wordsets/th_cliff_words.json')) as Map<String, dynamic>;
+      for (final m in [...data['words'] as List, ...data['conv'] as List].cast<Map>()) {
+        final th = '${m['w']}', ko = '${m['ko'] ?? ''}'.trim();
+        if (ko.isEmpty || _byTh.containsKey(th) || AgeHidden.words.contains(th)) continue;
+        _cliffByTh[th] ??= VocabEntry(id: 'w$th', th: th, reading: '${m['rd'] ?? ''}', readingRaw: '', ko: ko, src: 'cliff', order: 90000 + _cliffByTh.length, rank: (m['r'] as num?)?.toInt() ?? 0);
+      }
+    } catch (_) {
+      // 에셋 없이도 동작
+    }
+  }
 
   bool hasTh(String th) => _byTh.containsKey(th.trim());
 
