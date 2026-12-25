@@ -201,7 +201,7 @@ class _EssentialTile extends StatelessWidget {
           title: Row(children: [
             const EssentialBadge(),
             const SizedBox(width: 6),
-            Expanded(child: Text('${d.title}${DialogueService.instance.isDone(d.id) ? ' ✓' : ''}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.khram))),
+            Expanded(child: Text('${showText(d.title)}${DialogueService.instance.isDone(d.id) ? ' ✓' : ''}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.khram))),
           ]),
           subtitle: Text('${d.isChat ? '💬 ' : ''}${d.sceneShown}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, color: AppColors.thongDeep, height: 1.3)),
           trailing: !Entitlement.dialogueOpen(d) ? const LockBadge() : Text(trf('{0}턴', [d.turns.length]), style: const TextStyle(fontSize: 11, color: AppColors.thongDeep)),
@@ -287,7 +287,7 @@ class DialogueListScreen extends StatelessWidget {
                   if (await Entitlement.gate(context, Entitlement.dialogueFree(d)) && context.mounted) openPane(context, (_) => DialogueScreen(dialogue: d));
                 },
                 leading: Text(d.emoji, style: const TextStyle(fontSize: 24)),
-                title: Text('${d.title}${svc.isDone(d.id) ? ' ✓' : ''}', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.khram)),
+                title: Text('${showText(d.title)}${svc.isDone(d.id) ? ' ✓' : ''}', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.khram)),
                 subtitle: Text('${d.isChat ? '💬 ' : ''}${d.sceneShown}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, color: AppColors.thongDeep, height: 1.3)),
                 trailing: !Entitlement.dialogueOpen(d)
                     ? const LockBadge()

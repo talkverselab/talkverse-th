@@ -289,7 +289,7 @@ class _OptionTile extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                '${letter.acrophonic} · ${letter.meaning}',
+                showJoin([letter.acrophonic, letter.meaning]),
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w800,

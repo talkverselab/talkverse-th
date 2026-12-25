@@ -84,8 +84,8 @@ class _RootChip extends StatelessWidget {
         ),
         child: Text(
           isSelf
-              ? '★ ${root.th} ${root.reading} · ${root.ko}'
-              : '${root.th} ${root.reading} · ${root.ko}',
+              ? '★ ${root.th} ${showJoin([root.reading, root.ko])}'
+              : '${root.th} ${showJoin([root.reading, root.ko])}',
           style: TextStyle(
             fontSize: fontSize,
             fontWeight: FontWeight.w700,

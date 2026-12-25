@@ -216,7 +216,7 @@ class _LoanwordScreenState extends State<LoanwordScreen> {
                         for (final g in _groups)
                           _Chip(
                             label:
-                                '${g.emoji} ${g.name} ${_words.where((w) => w.group == g.id).length}',
+                                '${g.emoji} ${showText(g.name)} ${_words.where((w) => w.group == g.id).length}',
                             selected: _group == g.id,
                             color: g.id == 'exception'
                                 ? const Color(0xFFC62828)
@@ -530,7 +530,7 @@ class _WordRow extends StatelessWidget {
                         fontWeight: FontWeight.w700),
                   ),
                   Text(
-                    w.note.isEmpty ? w.ko : '${w.ko}  ·  ${w.note}',
+                    w.note.isEmpty ? w.ko : showJoin([w.ko, w.note], '  ·  '),
                     style: const TextStyle(
                       fontSize: 12,
                       color: AppColors.khramLight,

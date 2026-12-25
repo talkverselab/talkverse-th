@@ -181,7 +181,7 @@ class _LoanwordQuizScreenState extends State<LoanwordQuizScreen> {
         Text('${tr(q.spelling ? '표기' : '뜻')} · ${_i + 1} / $n', style: const TextStyle(fontSize: 12, color: AppColors.khramLight)),
         const SizedBox(height: 14),
         Text(
-          q.spelling ? (w.en.isEmpty ? w.ko : '${w.en} · ${w.ko}') : w.th,
+          q.spelling ? (w.en.isEmpty ? w.ko : showJoin([w.en, w.ko])) : w.th,
           key: const ValueKey('lq-stem'),
           style: q.spelling
               ? const TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: AppColors.khram)

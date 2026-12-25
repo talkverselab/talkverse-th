@@ -177,7 +177,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                                 style: const TextStyle(fontSize: 22)),
                             const SizedBox(height: 4),
                             Text(
-                              '${i + 1}. ${meta.title}',
+                              '${i + 1}. ${showText(meta.title)}',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(

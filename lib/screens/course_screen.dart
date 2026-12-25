@@ -147,7 +147,7 @@ class _CourseScreenState extends State<CourseScreen> {
               },
               leading: Text(s.emoji, style: const TextStyle(fontSize: 26)),
               title: Text(
-                s.seriesLen > 1 ? '${s.title}  ·  ${trf('제{0}편', [s.ep])}' : s.title,
+                s.seriesLen > 1 ? '${showText(s.title)}  ·  ${trf('제{0}편', [s.ep])}' : s.title,
                 style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.khram, fontSize: 14.5),
               ),
               subtitle: Text('${'🌶' * s.heat}  ${s.hook}',

@@ -210,7 +210,7 @@ class _ToneCard extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Text('${tone.nameKo} ',
+                        Text('${showText(tone.nameKo)} ',
                             style: const TextStyle(
                                 fontWeight: FontWeight.w800, fontSize: 15)),
                         Text(tone.thai,
@@ -223,7 +223,7 @@ class _ToneCard extends StatelessWidget {
                         style: const TextStyle(
                             fontSize: 12, color: Colors.black54, height: 1.3)),
                     const SizedBox(height: 3),
-                    Text(trf('뜻: {0}', [tone.meaning]),
+                    Text(trf('뜻: {0}', [showText(tone.meaning)]),
                         style: TextStyle(
                             fontSize: 12,
                             color: color,

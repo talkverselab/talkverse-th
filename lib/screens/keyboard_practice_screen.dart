@@ -379,7 +379,7 @@ class _KeyboardPracticeScreenState extends State<KeyboardPracticeScreen> {
     final correct = _correctLen;
     final course = _courses[_courseIdx];
     return ThaiCard(
-      title: '${course.name} · ${_targetIdx + 1}/${course.targets.length}',
+      title: '${showText(course.name)} · ${_targetIdx + 1}/${course.targets.length}',
       emblemText: 'พิมพ์',
       accent: AppColors.morakot,
       child: Column(

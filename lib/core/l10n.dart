@@ -56,6 +56,10 @@ String showText(String s) {
   return s;
 }
 
+/// 뜻·제목을 다른 글과 이어 붙일 때 — 조각마다 옮긴 뒤 잇는다. 이어 붙인 글은 번역 묶음에 없어 한국어가 그대로 나온다.
+/// 옮긴 뒤 빈 조각(한글 독음)은 구분 기호까지 뺀다.
+String showJoin(List<String> parts, [String sep = ' · ']) => parts.map(showText).where((s) => s.isNotEmpty).join(sep);
+
 /// UI 문구 — 고른 언어의 번역 묶음 → 옛 사전 → 없으면 한국어 그대로.
 String tr(String ko) => _find(ko);
 

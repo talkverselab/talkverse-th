@@ -1381,7 +1381,7 @@ class _ResultScreenState extends State<_ResultScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              trf('{0} {1} 결과', [meta.emoji, meta.title]),
+              trf('{0} {1} 결과', [meta.emoji, showText(meta.title)]),
               style: const TextStyle(
                   color: AppColors.khram,
                   fontSize: 16,

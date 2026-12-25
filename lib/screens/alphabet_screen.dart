@@ -333,7 +333,7 @@ void _showConsonantDetail(BuildContext context, ThaiConsonant c, Color color) {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        '${c.roman} · ${c.meaning}',
+                        showJoin([c.roman, c.meaning]),
                         style: const TextStyle(color: Colors.black54),
                       ),
                       const SizedBox(height: 8),
@@ -596,7 +596,7 @@ class _VowelCard extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              trf('독음 {0}', [v.ko]),
+              trf('독음 {0}', [showText(v.ko)]),
               style: const TextStyle(fontSize: 11.5, color: Colors.black54),
             ),
           ],
@@ -632,7 +632,7 @@ void _showVowelDetail(BuildContext context, ThaiVowel v) {
           const SizedBox(height: 12),
           _DetailRow(tr('독음'), v.ko),
           _DetailRow(tr('길이'), v.isLong ? tr('장모음 (길게)') : tr('단모음 (짧게)')),
-          _DetailRow(tr('예시'), '${v.example}  ·  ${v.exampleKo}'),
+          _DetailRow(tr('예시'), showJoin([v.example, v.exampleKo], '  ·  ')),
         ],
       ),
     ),

@@ -203,7 +203,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    '${card.acrophonic} · ${card.meaning}',
+                    showJoin([card.acrophonic, card.meaning]),
                     style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
@@ -213,7 +213,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '${card.roman} · ${card.ko}',
+                    showJoin([card.roman, card.ko]),
                     style: const TextStyle(
                       fontSize: 13,
                       color: AppColors.khramLight,
