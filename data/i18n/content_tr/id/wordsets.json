@@ -13,7 +13,7 @@
 "입": "mulut",
 "이모, 외삼촌(엄마 동생)": "bibi, paman (adik ibu)",
 "도망치다": "melarikan diri",
-"피아노": "periode, rentang",
+"피아노": "piano",
 "기간, 구간": "laki-laki, pria, tepi",
 "남성, 남자, 가장자리": "ini lho (lisan)",
 "이거 말이야(구어)": "bisa, mampu",
@@ -1374,7 +1374,7 @@
 "저축, 저금통": "tabungan, celengan",
 "쓸다, 비질하다": "menyapu, menyapu lantai",
 "덮다, 씌우다": "menutupi, menudungi",
-"대마": "rami",
+"대마": "ganja",
 "여름, 더운 계절": "musim panas, musim yang panas",
 "새장, 우리": "sangkar, kandang",
 "때, 시간": "waktu, saat",
@@ -2145,5 +2145,11 @@
 "화합하다, 단결하다": "bersatu, rukun",
 "관찰하다, 알아차리다": "mengamati, menyadari",
 "온갖, 각종": "berbagai macam, segala jenis",
-"자제하다, 삼가다": "menahan diri, menghindari"
+"자제하다, 삼가다": "menahan diri, menghindari",
+"재단(단체)": "yayasan",
+"손님(초대한 손님)": "tamu",
+"단계(순서·등급)": "tahap",
+"다음(차례)": "berikutnya",
+"문장(글)": "kalimat",
+"테마(주제)": "tema"
 }

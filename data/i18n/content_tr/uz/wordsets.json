@@ -1139,7 +1139,7 @@
 "해변, 모래사장": "plyaj, qumloq",
 "칠판": "doska",
 "조심하다, 주의하다": "ehtiyot bo‘lmoq, diqqatli bo‘lmoq",
-"거위": "qozlar",
+"거위": "g‘oz",
 "고무줄놀이": "rezina o‘yini",
 "둥지": "uya",
 "물통, 보온병": "suv idishi, termos",
@@ -2145,5 +2145,11 @@
 "화합하다, 단결하다": "ahil bo‘lmoq, birlashmoq",
 "관찰하다, 알아차리다": "kuzatmoq, payqamoq",
 "온갖, 각종": "turli, har xil",
-"자제하다, 삼가다": "o‘zini tiymoq, tiyilmoq"
+"자제하다, 삼가다": "o‘zini tiymoq, tiyilmoq",
+"재단(단체)": "jamg‘arma, fond",
+"손님(초대한 손님)": "mehmon",
+"단계(순서·등급)": "bosqich",
+"다음(차례)": "keyingi",
+"문장(글)": "gap",
+"테마(주제)": "mavzu"
 }

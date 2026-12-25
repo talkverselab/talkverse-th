@@ -325,7 +325,7 @@
 "th": "ขวด",
 "grade": 1,
 "reading": "쿠엇",
-"ko": "병",
+"ko": "병(담는 병)",
 "inVocab": false,
 "rank": 0,
 "level": 0
@@ -7191,7 +7191,7 @@
 "th": "แขก",
 "grade": 2,
 "reading": "캑",
-"ko": "손님, 인도계 사람",
+"ko": "손님(초대한 손님)",
 "inVocab": false,
 "rank": 0,
 "level": 0
@@ -14571,7 +14571,7 @@
 "th": "ประโยค",
 "grade": 2,
 "reading": "쁘라 욕",
-"ko": "문장",
+"ko": "문장(글)",
 "inVocab": false,
 "rank": 0,
 "level": 0

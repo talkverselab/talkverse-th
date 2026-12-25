@@ -29,7 +29,36 @@ def plain(rows):
     return [r['ko'].rstrip('ˋˆˊˇ') for r in rows]
 
 
+def split_gloss():
+    """글자가 같은 다른 말의 번역이 붙지 않게 가른 뜻(gloss_split.json)을 뜻이 적힌 자료 모두에 넣는다(2026-12-26, uk HOMOGRAPH)."""
+    split = json.loads((Path(__file__).parent / 'gloss_split.json').read_text(encoding='utf-8'))
+    n = set()
+
+    def walk(o):
+        if isinstance(o, dict):
+            w = o.get('w') or o.get('th')
+            if isinstance(w, str) and w in split and isinstance(o.get('ko'), str) and o['ko'].strip() and o['ko'] != split[w]:
+                o['ko'] = split[w]
+                n.add(w)
+            for v in o.values(): walk(v)
+        elif isinstance(o, list):
+            for v in o: walk(v)
+
+    for f in ('wordsets/th_cliff_words.json', 'vocab/th_vocab.json', 'wordsets/th_obec_basic.json', 'wordsets/th_loanwords.json', 'vocab/th_roots.json', 'tone_drill.json'):
+        p = A / f
+        raw = p.read_text(encoding='utf-8')
+        d = json.loads(raw)
+        for kw in (dict(indent=0), dict(indent=1), dict(indent=2), dict(separators=(',', ':')), {}):
+            if json.dumps(d, ensure_ascii=False, **kw) == raw.rstrip('\n'): break
+        else:
+            raise SystemExit(f'모르는 꼴 {f}')
+        walk(d)
+        p.write_text(json.dumps(d, ensure_ascii=False, **kw) + ('\n' if raw.endswith('\n') else ''), encoding='utf-8')
+    print('뜻을 가른 낱말', len(n))
+
+
 def main():
+    split_gloss()
     fix = json.loads((Path(__file__).parent / 'word_respell.json').read_text(encoding='utf-8'))
     n = {}
 

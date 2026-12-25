@@ -40,4 +40,27 @@ void main() {
     expect(shown, isNotEmpty);
     expect(shown.intersection({'กู', 'มึง', 'ห่า', 'ไอ้', 'ตูด', 'ตีน'}), isEmpty);
   });
+
+  test('가른 뜻(병·타다·친구 …)이 단어표에 들어 있고, 20개 언어에 번역이 있고, 화면 문구와 겹치지 않는다', () {
+    final split = (_j('tools/vocab_pipeline/gloss_split.json')).cast<String, String>();
+    final ui = (_j('data/i18n/ui_src.json')['s'] as List).toSet();
+    final rows = [
+      ...(_j('assets/data/wordsets/th_cliff_words.json')['words'] as List).map((e) => (e['w'], e['ko'])),
+      ...(_j('assets/data/vocab/th_vocab.json')['entries'] as List).map((e) => (e['th'], e['ko'])),
+    ];
+    for (final (w, ko) in rows) {
+      if (split.containsKey(w)) expect(ko, split[w], reason: '$w');
+    }
+    for (final ko in split.values) {
+      expect(ui.contains(ko), isFalse, reason: ko);
+    }
+    final langs = Directory('data/i18n/content_tr').listSync().whereType<Directory>().toList();
+    expect(langs.length, 20);
+    for (final d in langs) {
+      final all = <String, dynamic>{for (final f in d.listSync().whereType<File>().where((f) => f.path.endsWith('.json'))) ..._j(f.path)};
+      for (final ko in split.values) {
+        expect(all[ko], isNotEmpty, reason: '${d.path} $ko');
+      }
+    }
+  });
 }
