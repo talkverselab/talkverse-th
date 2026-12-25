@@ -1,5 +1,10 @@
 # 2026-12-14 메모 — 토크버스 필수 회화 5편 + 서버 태그 빌드 (uk TV_ESSENTIAL_ROLLOUT_20261214.md)
 
+## 12-25 이어서 할 일
+- **필수 회화 1~5편 줄 풀이**: 12-29 06:00(Fable 한도 해제) 뒤 Fable 에이전트로 쓴다. 다른 모델로 바꾸지 않는다. 할 일 목록 `data/review/tv/tv_01_05_fix_notes.md`, 결과 자리 `~/.cache/th_tr_work/tv0105_notes.json`(아직 없음) → 원고에 넣고 `tv_to_app.py` → 새 문장 20개 언어 번역.
+- **녹음 재개 때 함께 바꿀 대사 후보(음성이 있어 그대로 둠, 까닭은 같은 메모)**: tv_01 11·14줄(전화번호, 사용자 결정), 12~13줄(โท, 사용자 결정) · tv_02 14줄(아침 시각) · tv_03 2·4줄(요일 색 ต้อง), 첫머리(วันนี้วันอะไร·พรุ่งนี้) · tv_04 13~14줄(지폐) · tv_05 3~4줄(ค่าส่วนกลาง).
+- **조연 이름 122편(ed9f862)**: 커밋만 됨. 서버 올림은 사용자 답을 받은 뒤 `tools/script_publish.py --publish`, 올리면 script_rev.json 커밋하고 uk 에 rev 알림. 올리기 전 서버 목록 사본 `~/.cache/th_tr_work/server_backup_names1225/`.
+
 - **빌드**: 안드 Zealot 128 https://apps.talkverse.uk/ys3pY/1438 (22121aa, CI 통과), PC 백업함. iOS 안 올림. 서버 원고 rev 37(뱃지 문구 맞춤 00bde2c).
 - **5편**: `assets/data/dialogues/R1/<주제>/tv_01~05.json`, 태그 `"series": "토크버스 필수 회화"`, 무료. 원고 `data/review/tv/tv_th_draft.json` → `tools/newdlg/tv_to_app.py`(독음 틀린 낱말은 그 안 FIX 표). 학습자 = อเล็กซ์(A). 검수 모델 1회 반영(답 `data/review/tv/gemini/all_gemini.md`). 1편 12~13줄 「โท」(전화번호의 2)는 검수가 「드물다」 했으나 남김 — 사용자 답 대기.
 - **앱**: `Dialogue.series`·`essential`, `DialogueService.essentials`(편 id 없음) → 회화 목록 맨 위 줄 「★ 필수」(`dialogue_screen.dart`). 태그 달린 편은 주제 목록·편 수에서 빠진다. 태그를 빼면 내려가는지는 실제로 빼 보지 않음(코드만).
