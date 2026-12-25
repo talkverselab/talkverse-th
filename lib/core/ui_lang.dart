@@ -94,8 +94,26 @@ class UiLang {
     notifier.value = code;
   }
 
+  // ── 회화 이름표(사용자 지시 2026-12-25: 화면 언어에서 읽을 수 없는 글자로 남기지 않는다) ──
+  // `i18n/speaker_names.json` = {태국어 이름: {latn, ko, ja, zh-Hant, my, km, lo, hi, kk, mn}}. 로마자를 쓰는 언어는 latn.
+  // 새 이름표는 tools/newdlg/name_speakers.py 에 넣고 이 표에도 적는다(test/ui_lang_test.dart 가 빠진 이름을 잡는다).
+  static Map<String, dynamic> _names = const {};
+
+  /// 태국어 이름표 → 화면 언어 글자. 표에 없으면 그대로.
+  static String speaker(String th) {
+    final e = _names[th];
+    return e is Map ? (e[code] ?? e['latn'] ?? th) as String : th;
+  }
+
+  static Future<void> _loadNames() async {
+    try {
+      _names = json.decode(await ScriptSync.instance.load('i18n/speaker_names.json')) as Map<String, dynamic>;
+    } catch (_) {/* 없으면 태국 글자 그대로 */}
+  }
+
   static Future<void> _load() async {
     _s = const {};
+    await _loadNames();
     if (code == 'ko') return;
     try {
       _s = parse(await ScriptSync.instance.load('i18n/$code.json'));
@@ -218,6 +236,10 @@ class UiLang {
 
   /// 고른 언어 묶음에서 찾는다. 없으면 null.
   static String? lookup(String ko) => _s[ko];
+
+  /// 시험용 — 묶음을 직접 넣는다.
+  @visibleForTesting
+  static void debugNames(Map<String, dynamic> names) => _names = names;
 
   /// 시험용 — 묶음을 직접 넣는다.
   @visibleForTesting

@@ -9,6 +9,8 @@
 만든 뒤 `check_plan.py` 로 검사하고, 어색한 곳만 손으로 고친다."""
 import json, os, re, sys
 import ttslib as L
+sys.path.insert(0, L.R + '/tools/newdlg')
+from name_speakers import role_of
 R = L.R
 CAST = {'ฟ้า': 'fah', 'ต้น': 'ton', 'พี่หัวหน้า': 'huana', 'หัวหน้า': 'huana', 'เพื่อนร่วมงาน': 'colleague', 'เพื่อนร่วมงานอีกคน': 'man_y',
         'พนักงาน': 'staff', 'พนักงานโรงแรม': 'staff', 'เจ้าหน้าที่': 'staff', 'เภสัช': 'staff', 'แม่ค้า': 'vendor', 'ป้าแม่ค้า': 'vendor', 'พี่วิน': 'win', 'คนขับ': 'win', 'คนขับรถ': 'win', 'ไรเดอร์': 'win', 'คนขับเรือ': 'win',
@@ -86,7 +88,7 @@ def main():
         cast = {}
         for k, v in d['speakers'].items():
             if k == 'A': continue
-            cast[k] = CAST.get(v)
+            cast[k] = CAST.get(v) or CAST.get(role_of(ep, v))
             if cast[k] is None:
                 cast[k] = 'man_m'; print('  목소리 모름', ep, k, v, '→ man_m')
         turns = {}

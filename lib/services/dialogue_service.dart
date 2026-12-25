@@ -9,6 +9,7 @@ import 'content_sync.dart';
 import 'learner_prefs.dart';
 import '../core/embed_env.dart';
 import '../core/prefs.dart';
+import '../core/ui_lang.dart';
 
 /// 새 회화(R0~R4, 주제별 JSON) 로더 — 2026-11-03 (일본어앱 이식).
 ///
@@ -168,7 +169,7 @@ class Dialogue {
   String speakerName(String sp) {
     final raw = speakers[sp] ?? sp;
     if (raw.contains('{name}')) return LearnerPrefs.name.value.isNotEmpty ? LearnerPrefs.name.value : '나';
-    return raw.replaceAll(RegExp(r'[{}]'), '');
+    return UiLang.speaker(raw.replaceAll(RegExp(r'[{}]'), ''));
   }
 
   /// 편 순서 키: survival → a → b → c, 번호 순.

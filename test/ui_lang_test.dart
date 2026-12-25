@@ -48,6 +48,26 @@ void main() {
     expect(UiLang.parse(File('assets/data/i18n/en.json').readAsStringSync()).length, greaterThan(900));
   });
 
+  test('회화 이름표 — 모든 화면 언어에 읽을 수 있는 이름이 있고 태국 글자·역할 이름만 남은 것이 없다', () {
+    final names = json.decode(File('assets/data/i18n/speaker_names.json').readAsStringSync()) as Map<String, dynamic>;
+    UiLang.debugNames(names);
+    final thai = RegExp('[\u0E00-\u0E7F]'), han = RegExp('[가-힣]');
+    final labels = <String>{
+      for (final f in Directory('assets/data/dialogues').listSync(recursive: true).whereType<File>().where((f) => RegExp(r'/R\d/.*\.json$').hasMatch(f.path)))
+        ...((json.decode(f.readAsStringSync()) as Map)['speakers'] as Map).values.cast<String>(),
+    }..remove('{name}');
+    expect(labels.length, greaterThan(50));
+    for (final (code, _, _) in UiLang.langs) {
+      UiLang.debugSet(code, const {});
+      for (final l in labels) {
+        final v = UiLang.speaker(l);
+        expect(v.isNotEmpty && !thai.hasMatch(v), isTrue, reason: '$code $l → $v');
+        expect(han.hasMatch(v), code == 'ko', reason: '$code $l → $v');
+      }
+    }
+    UiLang.debugNames(const {});
+  });
+
   testWidgets('화면 언어 고르기 — 고르고 OK 를 누르면 저장되고 onDone 을 부른다', (t) async {
     SharedPreferences.setMockInitialValues({});
     var done = false;

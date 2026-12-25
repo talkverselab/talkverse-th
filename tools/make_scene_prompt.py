@@ -10,6 +10,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools/newdlg'))
+from name_speakers import role_of
 OUT = ROOT / 'data/review'
 CHAR = ("첨부한 캐릭터 시트(6인)의 인물만 등장합니다(점토·펠트 인형 톤, 둥근 얼굴, 따뜻한 조명, 파스텔 배경). "
         "1번 ฟ้า = 골든 탠 피부·긴 흑발 웨이브·환한 미소, 크림 니트(장면에 따라 흰 바이저·테니스 차림). "
@@ -62,7 +64,7 @@ def main():
         if a.startswith('--'):
             continue
         ep = json.load(open(a, encoding='utf-8'))
-        who = ep.get('speakers', {})
+        who = {k: role_of(ep['id'], v) for k, v in ep.get('speakers', {}).items()}   # 그림 배역표는 옛 역할 이름으로 찾는다
         a_role = A_FEMALE if FEMALE else A_MALE
         b_role = role(who.get('B', '상대'))
         turns = ep['turns']
