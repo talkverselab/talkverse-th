@@ -123,12 +123,18 @@ class UiLang {
   }
 
   static Future<void> _load() async {
-    _s = const {};
+    // 다 읽은 다음 한꺼번에 바꾼다 — 먼저 비우면 그사이 한국어가 비친다
+    final want = code;
     await _loadNames();
-    if (code == 'ko') return;
-    try {
-      _s = parse(await ScriptSync.instance.load('i18n/$code.json'));
-    } catch (_) {/* 묶음이 없으면 한국어 그대로 */}
+    var s = const <String, String>{};
+    if (want != 'ko') {
+      try {
+        s = parse(await ScriptSync.instance.load('i18n/$want.json'));
+      } catch (_) {/* 묶음이 없으면 한국어 그대로 */}
+    }
+    if (want != code) return; // 읽는 사이 언어가 바뀜 — 새 언어 쪽이 바꾼다
+    _s = s;
+    if (want == 'ko') return;
     await _loadContent(fetch: true);
   }
 

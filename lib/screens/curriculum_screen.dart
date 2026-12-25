@@ -34,6 +34,7 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
   @override
   void initState() {
     super.initState();
+    DialogueService.instance.revision.addListener(_onRevision); // 늦게 온 서버 원고
     _svc.ensureLoaded().then((_) {
       if (!mounted) return;
       setState(() {
@@ -42,6 +43,16 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
         _picking = _st.level != null && _st.course == null;
       });
     });
+  }
+
+  void _onRevision() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    DialogueService.instance.revision.removeListener(_onRevision);
+    super.dispose();
   }
 
   Future<void> _setLevel(String lv) async {
