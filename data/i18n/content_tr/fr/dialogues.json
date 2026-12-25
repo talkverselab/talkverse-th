@@ -6619,10 +6619,8 @@
 "볼게요. 하나… 열! 열 개 다 찼네요. 한 잔은 무료로 드려요.": "Voyons voir. Un… dix ! Les dix y sont. Une boisson vous est offerte.",
 "고마워요. 그럼 딸기 스무디 주세요.": "Merci. Alors un smoothie à la fraise, s’il vous plaît.",
 "적립해 드릴게요. 전화번호 좀 주세요.": "Je vous ajoute les points. Votre numéro de téléphone, s’il vous plaît.",
-"081-234-5678이요.": "C’est le 081-234-5678.",
 "081, 토-3-4… 맞죠?": "081, tho-3-4… c’est bien ça ?",
 "토? …아, 2요.": "Tho ? …Ah, 2.",
-"네. 그리고 이건 민트 번호예요. 098-765-4321.": "Oui. Et voici le numéro de Mint. 098-765-4321.",
 "네? 정말요?": "Hein ? Vraiment ?",
 "정말이에요. 민트 십 분 뒤에 퇴근해요.": "Vraiment. Mint finit le travail dans dix minutes.",
 "큰 숫자 필수 다이얼로그 · 삼백만이요?": "Dialogue essentiel : les grands nombres · Trois millions ?",
@@ -6849,5 +6847,13 @@
 "네. 남자는 똑같이 สวัสดีครับ, 여자는 สวัสดีเจ้า라고 해요.": "Oui. Les hommes disent สวัสดีครับ, comme d'habitude, et les femmes disent สวัสดีเจ้า.",
 "เจ้า = 북부에서 여자가 쓰는 끝말 · เหมือนเดิม = 그대로": "เจ้า = particule finale employée par les femmes dans le Nord · เหมือนเดิม = comme d'habitude",
 "안녕하세요. 정말 고맙습니다.": "Bonjour. Merci beaucoup.",
-"ยินดีจ้าดนัก = 정말 고맙습니다(북부 말)": "ยินดีจ้าดนัก = merci beaucoup (parler du Nord)"
+"ยินดีจ้าดนัก = 정말 고맙습니다(북부 말)": "ยินดีจ้าดนัก = merci beaucoup (parler du Nord)",
+"월요일은 안 돼. 월요일은 눈 뜨는 것만으로도 힘들어.": "Lundi, pas possible. Le lundi, rien que me réveiller, ça me fatigue déjà.",
+"ไม่ไหว = 못 하겠어, 무리야 · แค่ตื่นก็เหนื่อยแล้ว = 일어나기만 해도 벌써 피곤해": "ไม่ไหว = je n'en peux plus, c'est trop dur · แค่ตื่นก็เหนื่อยแล้ว = rien que se réveiller, c'est déjà fatigant",
+"화요일은 분홍색 날이잖아. 분홍은 좀 너무 달달해.": "Mardi, c'est le jour du rose, tu sais. Le rose, c'est un peu trop mignon.",
+"วันสีชมพู = 분홍색 날(태국에는 요일마다 색이 있다는 풍습이 있고 화요일은 분홍이다)": "วันสีชมพู = jour du rose (en Thaïlande, la coutume associe une couleur à chaque jour de la semaine, et le mardi est rose)",
+"081-234-56… 끝 두 자리는 제가 직접 누를게요.": "081-234-56… Les deux derniers chiffres, je les tape moi-même, si vous permettez.",
+"ศูนย์ = 0(전화번호는 한 자리씩 읽는다) · สองตัวท้าย = 끝 두 자리 · ขอกดเอง = 제가 직접 누를게요": "ศูนย์ = 0 (les numéros de téléphone se lisent chiffre par chiffre) · สองตัวท้าย = les deux derniers chiffres · ขอกดเอง = je les tape moi-même, si vous permettez",
+"네. 그리고 이건 민트 번호예요. 098-765-43… 끝 두 자리는 이따 민트가 직접 알려 드릴게요.": "D'accord. Et voici mon numéro. 098-765-43… Les deux derniers chiffres, je vous les dirai moi-même tout à l'heure.",
+"เดี๋ยว…บอกเอง = 이따 직접 알려 줄게요": "เดี๋ยว…บอกเอง = je vous le dirai moi-même tout à l'heure"
 }

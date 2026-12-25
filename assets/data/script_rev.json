@@ -84,7 +84,7 @@
 "dialogues/R1/friends/r1_friends_n34.json": "4843889baea1",
 "dialogues/R1/friends/r1_friends_n35.json": "dca0fae1a661",
 "dialogues/R1/friends/tv_02.json": "91db6898fa27",
-"dialogues/R1/friends/tv_03.json": "5db06c58d2c3",
+"dialogues/R1/friends/tv_03.json": "db69a441000f",
 "dialogues/R1/friends/tv_06.json": "aeb95d5b3097",
 "dialogues/R1/life/r1_life_a1.json": "e16387427f81",
 "dialogues/R1/life/r1_life_a2.json": "716edd0a98c1",
@@ -98,7 +98,7 @@
 "dialogues/R1/life/r1_life_n13.json": "c9f1d03dc08c",
 "dialogues/R1/life/r1_life_n14.json": "55ccd600f2a2",
 "dialogues/R1/life/r1_life_n15.json": "9b2f57c8bcd0",
-"dialogues/R1/life/tv_01.json": "b6ab7cb7aeff",
+"dialogues/R1/life/tv_01.json": "2eb299dc0ebb",
 "dialogues/R1/life/tv_05.json": "fd076085720e",
 "dialogues/R1/life/tv_07.json": "065271c591ef",
 "dialogues/R1/life/tv_09.json": "2e3a6cf2589b",
@@ -340,5 +340,5 @@
 "opi/practice_th.json": "fe86a7d31ced",
 "sentences/th_l0_sentences.json": "ac7326d14a26"
 },
-"rev": 41
+"rev": 42
 }

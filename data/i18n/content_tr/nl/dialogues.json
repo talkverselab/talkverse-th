@@ -6615,10 +6615,8 @@
 "볼게요. 하나… 열! 열 개 다 찼네요. 한 잔은 무료로 드려요.": "Even kijken. Eén… tien! Alle tien zijn vol. U krijgt één drankje gratis.",
 "고마워요. 그럼 딸기 스무디 주세요.": "Dank u. Dan graag een aardbeiensmoothie.",
 "적립해 드릴게요. 전화번호 좀 주세요.": "Ik schrijf de punten voor u bij. Mag ik uw telefoonnummer?",
-"081-234-5678이요.": "081-234-5678.",
 "081, 토-3-4… 맞죠?": "081, tho-3-4… klopt dat?",
 "토? …아, 2요.": "Tho? …O, 2.",
-"네. 그리고 이건 민트 번호예요. 098-765-4321.": "Ja. En dit is het nummer van Mint. 098-765-4321.",
 "네? 정말요?": "Hè? Echt waar?",
 "정말이에요. 민트 십 분 뒤에 퇴근해요.": "Echt waar. Mint is over tien minuten klaar met werken.",
 "큰 숫자 필수 다이얼로그 · 삼백만이요?": "Belangrijke dialoog: grote getallen · Drie miljoen?",
@@ -6845,5 +6843,13 @@
 "네. 남자는 똑같이 สวัสดีครับ, 여자는 สวัสดีเจ้า라고 해요.": "Ja, hoor. Mannen zeggen gewoon สวัสดีครับ, vrouwen zeggen สวัสดีเจ้า.",
 "เจ้า = 북부에서 여자가 쓰는 끝말 · เหมือนเดิม = 그대로": "เจ้า = beleefd zinseinde van vrouwen in het noorden · เหมือนเดิม = net als anders",
 "안녕하세요. 정말 고맙습니다.": "Hallo. Heel erg bedankt.",
-"ยินดีจ้าดนัก = 정말 고맙습니다(북부 말)": "ยินดีจ้าดนัก = heel erg bedankt (Noord-Thais)"
+"ยินดีจ้าดนัก = 정말 고맙습니다(북부 말)": "ยินดีจ้าดนัก = heel erg bedankt (Noord-Thais)",
+"월요일은 안 돼. 월요일은 눈 뜨는 것만으로도 힘들어.": "Maandag gaat echt niet. Op maandag is alleen al wakker worden vermoeiend.",
+"ไม่ไหว = 못 하겠어, 무리야 · แค่ตื่นก็เหนื่อยแล้ว = 일어나기만 해도 벌써 피곤해": "ไม่ไหว = ik trek het niet, het gaat echt niet · แค่ตื่นก็เหนื่อยแล้ว = alleen al van het wakker worden ben ik moe",
+"화요일은 분홍색 날이잖아. 분홍은 좀 너무 달달해.": "Dinsdag is toch de roze dag. Roze is een beetje te zoet.",
+"วันสีชมพู = 분홍색 날(태국에는 요일마다 색이 있다는 풍습이 있고 화요일은 분홍이다)": "วันสีชมพู = roze dag (in Thailand heeft elke dag van de week traditioneel een eigen kleur en dinsdag is roze)",
+"081-234-56… 끝 두 자리는 제가 직접 누를게요.": "081-234-56… de laatste twee cijfers toets ik zelf wel in.",
+"ศูนย์ = 0(전화번호는 한 자리씩 읽는다) · สองตัวท้าย = 끝 두 자리 · ขอกดเอง = 제가 직접 누를게요": "ศูนย์ = 0 (telefoonnummers lees je cijfer voor cijfer) · สองตัวท้าย = de laatste twee cijfers · ขอกดเอง = ik toets het zelf wel in",
+"네. 그리고 이건 민트 번호예요. 098-765-43… 끝 두 자리는 이따 민트가 직접 알려 드릴게요.": "Oké. En dit is het nummer van Mint. 098-765-43… de laatste twee cijfers vertelt Mint u zo zelf.",
+"เดี๋ยว…บอกเอง = 이따 직접 알려 줄게요": "เดี๋ยว…บอกเอง = ik vertel het je zo zelf"
 }

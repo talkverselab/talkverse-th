@@ -6619,10 +6619,8 @@
 "볼게요. 하나… 열! 열 개 다 찼네요. 한 잔은 무료로 드려요.": "Saya tengok, ya. Satu… sepuluh! Dah cukup sepuluh cop. Satu cawan percuma untuk encik.",
 "고마워요. 그럼 딸기 스무디 주세요.": "Terima kasih. Kalau macam tu, minta smoothie strawberi.",
 "적립해 드릴게요. 전화번호 좀 주세요.": "Saya kumpulkan mata untuk encik, ya. Minta nombor telefon.",
-"081-234-5678이요.": "081-234-5678.",
 "081, 토-3-4… 맞죠?": "081, tho-3-4… betul?",
 "토? …아, 2요.": "Tho? …Oh, dua.",
-"네. 그리고 이건 민트 번호예요. 098-765-4321.": "Ya. Dan ini nombor Mint. 098-765-4321.",
 "네? 정말요?": "Hah? Betul ke?",
 "정말이에요. 민트 십 분 뒤에 퇴근해요.": "Betul. Sepuluh minit lagi Mint habis kerja.",
 "큰 숫자 필수 다이얼로그 · 삼백만이요?": "Dialog Wajib Nombor Besar · Tiga Juta?",
@@ -6849,5 +6847,13 @@
 "네. 남자는 똑같이 สวัสดีครับ, 여자는 สวัสดีเจ้า라고 해요.": "Boleh. Lelaki tetap menyebut สวัสดีครับ, perempuan pula menyebut สวัสดีเจ้า.",
 "เจ้า = 북부에서 여자가 쓰는 끝말 · เหมือนเดิม = 그대로": "เจ้า = kata penutup yang digunakan oleh perempuan di utara · เหมือนเดิม = tetap sama",
 "안녕하세요. 정말 고맙습니다.": "Helo. Terima kasih banyak-banyak.",
-"ยินดีจ้าดนัก = 정말 고맙습니다(북부 말)": "ยินดีจ้าดนัก = terima kasih banyak-banyak (dialek utara)"
+"ยินดีจ้าดนัก = 정말 고맙습니다(북부 말)": "ยินดีจ้าดนัก = terima kasih banyak-banyak (dialek utara)",
+"월요일은 안 돼. 월요일은 눈 뜨는 것만으로도 힘들어.": "Hari Isnin tak boleh. Hari Isnin, bangun tidur saja pun dah penat.",
+"ไม่ไหว = 못 하겠어, 무리야 · แค่ตื่นก็เหนื่อยแล้ว = 일어나기만 해도 벌써 피곤해": "ไม่ไหว = tak larat, tak sanggup · แค่ตื่นก็เหนื่อยแล้ว = baru bangun pun dah penat",
+"화요일은 분홍색 날이잖아. 분홍은 좀 너무 달달해.": "Hari Selasa kan hari warna merah jambu. Merah jambu tu manis sangat pula.",
+"วันสีชมพู = 분홍색 날(태국에는 요일마다 색이 있다는 풍습이 있고 화요일은 분홍이다)": "วันสีชมพู = hari warna merah jambu (di Thailand ada adat yang setiap hari ada warnanya, dan hari Selasa ialah merah jambu)",
+"081-234-56… 끝 두 자리는 제가 직접 누를게요.": "081-234-56… Dua angka terakhir biar saya tekan sendiri, ya.",
+"ศูนย์ = 0(전화번호는 한 자리씩 읽는다) · สองตัวท้าย = 끝 두 자리 · ขอกดเอง = 제가 직접 누를게요": "ศูนย์ = 0 (nombor telefon dibaca satu angka demi satu angka) · สองตัวท้าย = dua angka terakhir · ขอกดเอง = biar saya tekan sendiri",
+"네. 그리고 이건 민트 번호예요. 098-765-43… 끝 두 자리는 이따 민트가 직접 알려 드릴게요.": "Baik. Ini pula nombor Mint, ya. 098-765-43… Dua angka terakhir nanti Mint beritahu sendiri.",
+"เดี๋ยว…บอกเอง = 이따 직접 알려 줄게요": "เดี๋ยว…บอกเอง = nanti saya beritahu sendiri"
 }

@@ -6619,10 +6619,8 @@
 "볼게요. 하나… 열! 열 개 다 찼네요. 한 잔은 무료로 드려요.": "Để em xem nhé. Một, hai, ba, bốn, năm, sáu, bảy, tám, chín, mười! Đủ mười tem rồi. Tặng anh một ly miễn phí ạ.",
 "고마워요. 그럼 딸기 스무디 주세요.": "Cảm ơn. Vậy cho tôi một ly sinh tố dâu.",
 "적립해 드릴게요. 전화번호 좀 주세요.": "Em tích điểm cho anh nhé. Cho em xin số điện thoại ạ.",
-"081-234-5678이요.": "081-234-5678.",
 "081, 토-3-4… 맞죠?": "081, tho-3-4… đúng không ạ?",
 "토? …아, 2요.": "Tho? …À, số hai.",
-"네. 그리고 이건 민트 번호예요. 098-765-4321.": "Vâng. Còn đây là số của Mint ạ. 098-765-4321.",
 "네? 정말요?": "Hả? Thật à?",
 "정말이에요. 민트 십 분 뒤에 퇴근해요.": "Thật ạ. Mười phút nữa Mint tan làm.",
 "큰 숫자 필수 다이얼로그 · 삼백만이요?": "Hội thoại thiết yếu về số lớn · Ba triệu á?",
@@ -6849,5 +6847,13 @@
 "네. 남자는 똑같이 สวัสดีครับ, 여자는 สวัสดีเจ้า라고 해요.": "Được ạ. Nam thì vẫn nói สวัสดีครับ như bình thường, còn nữ thì nói สวัสดีเจ้า.",
 "เจ้า = 북부에서 여자가 쓰는 끝말 · เหมือนเดิม = 그대로": "เจ้า = từ cuối câu phụ nữ miền Bắc Thái Lan dùng · เหมือนเดิม = vẫn như cũ",
 "안녕하세요. 정말 고맙습니다.": "Xin chào. Cảm ơn rất nhiều ạ.",
-"ยินดีจ้าดนัก = 정말 고맙습니다(북부 말)": "ยินดีจ้าดนัก = cảm ơn rất nhiều (tiếng miền Bắc Thái Lan)"
+"ยินดีจ้าดนัก = 정말 고맙습니다(북부 말)": "ยินดีจ้าดนัก = cảm ơn rất nhiều (tiếng miền Bắc Thái Lan)",
+"월요일은 안 돼. 월요일은 눈 뜨는 것만으로도 힘들어.": "Thứ Hai thì chịu thôi. Thứ Hai chỉ mở mắt dậy thôi đã thấy mệt rồi.",
+"ไม่ไหว = 못 하겠어, 무리야 · แค่ตื่นก็เหนื่อยแล้ว = 일어나기만 해도 벌써 피곤해": "ไม่ไหว = không nổi, chịu thôi · แค่ตื่นก็เหนื่อยแล้ว = chỉ thức dậy thôi đã mệt rồi",
+"화요일은 분홍색 날이잖아. 분홍은 좀 너무 달달해.": "Thứ Ba là ngày màu hồng mà. Màu hồng thì hơi ngọt ngào quá.",
+"วันสีชมพู = 분홍색 날(태국에는 요일마다 색이 있다는 풍습이 있고 화요일은 분홍이다)": "วันสีชมพู = ngày màu hồng (ở Thái Lan có phong tục mỗi ngày trong tuần mang một màu, thứ Ba là màu hồng)",
+"081-234-56… 끝 두 자리는 제가 직접 누를게요.": "081-234-56… Hai số cuối cho tôi tự bấm nhé.",
+"ศูนย์ = 0(전화번호는 한 자리씩 읽는다) · สองตัวท้าย = 끝 두 자리 · ขอกดเอง = 제가 직접 누를게요": "ศูนย์ = 0 (số điện thoại được đọc từng chữ số) · สองตัวท้าย = hai số cuối · ขอกดเอง = cho tôi tự bấm nhé",
+"네. 그리고 이건 민트 번호예요. 098-765-43… 끝 두 자리는 이따 민트가 직접 알려 드릴게요.": "Vâng. Còn đây là số của Mint ạ. 098-765-43… Hai số cuối lát nữa Mint sẽ tự nói cho bạn nhé.",
+"เดี๋ยว…บอกเอง = 이따 직접 알려 줄게요": "เดี๋ยว…บอกเอง = lát nữa sẽ tự nói cho bạn"
 }

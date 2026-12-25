@@ -6619,10 +6619,8 @@
 "볼게요. 하나… 열! 열 개 다 찼네요. 한 잔은 무료로 드려요.": "Lassen Sie mal sehen. Eins … zehn! Alle zehn sind voll. Ein Getränk ist gratis.",
 "고마워요. 그럼 딸기 스무디 주세요.": "Danke. Dann einen Erdbeer-Smoothie, bitte.",
 "적립해 드릴게요. 전화번호 좀 주세요.": "Ich schreibe Ihnen die Punkte gut. Ihre Telefonnummer, bitte.",
-"081-234-5678이요.": "081-234-5678.",
 "081, 토-3-4… 맞죠?": "081, tho-3-4 … richtig?",
 "토? …아, 2요.": "Tho? … Ach so, 2.",
-"네. 그리고 이건 민트 번호예요. 098-765-4321.": "Ja. Und das hier ist Mints Nummer. 098-765-4321.",
 "네? 정말요?": "Wie bitte? Wirklich?",
 "정말이에요. 민트 십 분 뒤에 퇴근해요.": "Wirklich. Mint hat in zehn Minuten Feierabend.",
 "큰 숫자 필수 다이얼로그 · 삼백만이요?": "Wichtiger Dialog: Große Zahlen · Drei Millionen?",
@@ -6849,5 +6847,13 @@
 "네. 남자는 똑같이 สวัสดีครับ, 여자는 สวัสดีเจ้า라고 해요.": "Gern. Männer sagen ganz normal สวัสดีครับ, Frauen sagen สวัสดีเจ้า.",
 "เจ้า = 북부에서 여자가 쓰는 끝말 · เหมือนเดิม = 그대로": "เจ้า = Endpartikel, die Frauen im Norden verwenden · เหมือนเดิม = wie gehabt",
 "안녕하세요. 정말 고맙습니다.": "Guten Tag. Vielen herzlichen Dank.",
-"ยินดีจ้าดนัก = 정말 고맙습니다(북부 말)": "ยินดีจ้าดนัก = vielen herzlichen Dank (Nordthailändisch)"
+"ยินดีจ้าดนัก = 정말 고맙습니다(북부 말)": "ยินดีจ้าดนัก = vielen herzlichen Dank (Nordthailändisch)",
+"월요일은 안 돼. 월요일은 눈 뜨는 것만으로도 힘들어.": "Montag geht gar nicht. Montags ist schon das Aufwachen anstrengend.",
+"ไม่ไหว = 못 하겠어, 무리야 · แค่ตื่นก็เหนื่อยแล้ว = 일어나기만 해도 벌써 피곤해": "ไม่ไหว = ich schaffe das nicht, das geht nicht · แค่ตื่นก็เหนื่อยแล้ว = schon vom Aufwachen müde",
+"화요일은 분홍색 날이잖아. 분홍은 좀 너무 달달해.": "Dienstag ist doch der rosa Tag. Rosa ist mir ein bisschen zu süß.",
+"วันสีชมพู = 분홍색 날(태국에는 요일마다 색이 있다는 풍습이 있고 화요일은 분홍이다)": "วันสีชมพู = rosa Tag (in Thailand hat traditionell jeder Wochentag eine Farbe, der Dienstag ist rosa)",
+"081-234-56… 끝 두 자리는 제가 직접 누를게요.": "081-234-56… Die letzten zwei Ziffern tippe ich selbst ein.",
+"ศูนย์ = 0(전화번호는 한 자리씩 읽는다) · สองตัวท้าย = 끝 두 자리 · ขอกดเอง = 제가 직접 누를게요": "ศูนย์ = null (Telefonnummern liest man Ziffer für Ziffer) · สองตัวท้าย = die letzten zwei Ziffern · ขอกดเอง = ich tippe es selbst ein",
+"네. 그리고 이건 민트 번호예요. 098-765-43… 끝 두 자리는 이따 민트가 직접 알려 드릴게요.": "Ja. Und das hier ist Mints Nummer: 098-765-43… Die letzten zwei Ziffern sagt Mint Ihnen gleich selbst.",
+"เดี๋ยว…บอกเอง = 이따 직접 알려 줄게요": "เดี๋ยว…บอกเอง = ich sage es Ihnen gleich selbst"
 }
