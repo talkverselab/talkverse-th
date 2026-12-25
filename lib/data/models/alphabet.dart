@@ -1,3 +1,8 @@
+import '../../core/l10n.dart';
+
+/// 「ㄲ (k)」 — 한국어가 아닌 화면에서는 한글 자모를 떼고 괄호 안만 보인다.
+String jamoOff(String s) => UiLang.isKo ? s : (RegExp(r'^[ㄱ-ㅎ] \((.+)\)$').firstMatch(s)?.group(1) ?? s);
+
 /// 태국어 자음 한 글자.
 ///
 /// 태국어 자음은 고(สูง)/중(กลาง)/저(ต่ำ) 3분류로 나뉘며, 이 분류가
@@ -11,6 +16,7 @@ class ThaiConsonant {
   final String finalSound; // 종성 음가 (예: ㄱ k), 없으면 '-'
   final String cls; // 'mid' | 'high' | 'low'
   final String ko; // 한국어 근사음
+  final String ipa; // 발음 기호 — 한국어가 아닌 화면에서 ko 대신 보인다
   final String audio;
 
   const ThaiConsonant({
@@ -22,8 +28,12 @@ class ThaiConsonant {
     required this.finalSound,
     required this.cls,
     required this.ko,
+    this.ipa = '',
     this.audio = '',
   });
+
+  /// 화면에 보일 소리 — 한글 표기는 번역 묶음을 거치면 다른 말(「여」→ 여성)이 붙는다.
+  String get sound => UiLang.isKo ? ko : ipa;
 
   bool get isMid => cls == 'mid';
   bool get isHigh => cls == 'high';
@@ -38,6 +48,7 @@ class ThaiConsonant {
         finalSound: j['final'] as String? ?? '-',
         cls: j['cls'] as String? ?? 'low',
         ko: j['ko'] as String? ?? '',
+        ipa: j['ipa'] as String? ?? '',
         audio: j['audio'] as String? ?? '',
       );
 }
@@ -47,6 +58,7 @@ class ThaiVowel {
   final String form; // 표기형 (– 는 자음 자리). 예: –ะ
   final String roman; // 로마자 (예: a)
   final String ko; // 한국어 근사음
+  final String ipa; // 발음 기호 — 한국어가 아닌 화면에서 ko 대신 보인다
   final String length; // 'short' | 'long'
   final String example; // 예시 단어 (태국어)
   final String exampleKo; // 예시 뜻
@@ -56,11 +68,14 @@ class ThaiVowel {
     required this.form,
     required this.roman,
     required this.ko,
+    this.ipa = '',
     required this.length,
     required this.example,
     required this.exampleKo,
     this.audio = '',
   });
+
+  String get sound => UiLang.isKo ? ko : ipa;
 
   bool get isLong => length == 'long';
 
@@ -68,6 +83,7 @@ class ThaiVowel {
         form: j['form'] as String? ?? '',
         roman: j['roman'] as String? ?? '',
         ko: j['ko'] as String? ?? '',
+        ipa: j['ipa'] as String? ?? '',
         length: j['length'] as String? ?? 'short',
         example: j['example'] as String? ?? '',
         exampleKo: j['exampleKo'] as String? ?? '',

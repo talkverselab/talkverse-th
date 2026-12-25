@@ -42,7 +42,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
         roman: m['roman'] as String? ?? '',
         meaning: m['meaning'] as String? ?? '',
         cls: m['cls'] as String? ?? '',
-        ko: m['ko'] as String? ?? '',
+        ko: (UiLang.isKo ? m['ko'] : m['ipa']) as String? ?? '',
       ));
     }
     cards.shuffle();

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:thai_universe/core/l10n.dart';
+import 'package:thai_universe/data/models/alphabet.dart';
 import 'package:thai_universe/screens/alphabet_screen.dart';
 
 /// 낱말과 뜻을 한 글로 이어 붙인 자리 — 화면 언어로 나온다(2026-12-26, 라오어앱 9a50b2b 와 같은 문제).
@@ -32,5 +33,20 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('${v['example']}  ·  EXAMPLE'), findsOneWidget);
     expect(find.textContaining(v['exampleKo'] as String), findsNothing);
+  });
+
+  test('글자 소리 — 한국어가 아닌 화면은 발음 기호로 나오고 한글이 남지 않는다', () {
+    final d = json.decode(File('assets/data/alphabet/th_alphabet.json').readAsStringSync()) as Map;
+    final cons = [for (final c in d['consonants'] as List) ThaiConsonant.fromJson((c as Map).cast())];
+    final vowels = [for (final v in d['vowels'] as List) ThaiVowel.fromJson((v as Map).cast())];
+    String of(String ch) => cons.firstWhere((c) => c.char == ch).sound;
+    expect([of('ย'), of('ล')], ['여', '러']);
+    UiLang.debugSet('en', const {'여': 'Female', '어': 'words'});
+    expect([of('ญ'), of('ย'), of('ร'), of('ล'), of('ฬ'), of('อ')], ['jɔː', 'jɔː', 'rɔː', 'lɔː', 'lɔː', 'ʔɔː']);
+    final han = RegExp('[가-힣ㄱ-ㅎ]');
+    for (final s in [...cons.map((c) => c.sound), ...vowels.map((v) => v.sound)]) {
+      expect(s.isNotEmpty && !han.hasMatch(s), isTrue, reason: s);
+    }
+    expect([jamoOff('ㄲ (k)'), jamoOff('ŋ (ng)'), jamoOff('f')], ['k', 'ŋ (ng)', 'f']);
   });
 }

@@ -321,7 +321,7 @@
 "i18n/es.json": "e859c7b25af7",
 "i18n/fil.json": "eb968efb9722",
 "i18n/fr.json": "b377636fac6a",
-"i18n/hi.json": "de72b6bed23d",
+"i18n/hi.json": "417c19b6f153",
 "i18n/id.json": "053ce6de77a8",
 "i18n/it.json": "a2c56cd0a410",
 "i18n/ja.json": "59d395fa2fee",
@@ -340,5 +340,5 @@
 "opi/practice_th.json": "fe86a7d31ced",
 "sentences/th_l0_sentences.json": "ac7326d14a26"
 },
-"rev": 44
+"rev": 45
 }
