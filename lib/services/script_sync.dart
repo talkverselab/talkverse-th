@@ -40,6 +40,7 @@ class ScriptSync {
 
   Directory? _dir;
   Future<void>? _init;
+  bool _ready = false;
   int baseRev = 0;
   Map<String, String> _base = {};
 
@@ -60,7 +61,10 @@ class ScriptSync {
 
   /// 기기 상태만 읽는다(네트워크 없음). 여러 번 불러도 한 번만 — 읽는 중이면 그것이 끝나기를 기다린다
   /// (먼저 돌아가면 받아 둔 원고 대신 앱 안 옛 원고를 읽거나 서버 확인이 빠진다, 2026-12-25).
-  Future<void> init() => _init ??= _readState();
+  Future<void> init() async {
+    if (_ready) return; // 다 읽은 뒤에는 바로 돌아온다
+    await (_init ??= _readState().whenComplete(() => _ready = true));
+  }
 
   Future<void> _readState() async {
     try {

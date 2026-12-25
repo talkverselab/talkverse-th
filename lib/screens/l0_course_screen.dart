@@ -48,7 +48,10 @@ class L0Data {
 
   /// 하루치 묶음 목록. 말끝·1인칭은 학습자 성별 판(여자판이 따로 있는 문장만 바뀐다).
   static Future<List<List<L0Item>>> load() async {
-    if (_days != null && _female == LearnerPrefs.isFemale) return _days!;
+    await ScriptSync.instance.init();
+    final rev = ScriptSync.instance.shownRev; // 서버 원고가 늦게 와도 다시 읽는다
+    if (_days != null && _female == LearnerPrefs.isFemale && _rev == rev) return _days!;
+    _rev = rev;
     _female = LearnerPrefs.isFemale;
     // 서버 원고가 있으면 그것(심사·새 빌드 없이 문장을 고침), 없으면 앱 안 것.
     const a = 'assets/data/sentences/th_l0_sentences.json';
@@ -61,6 +64,7 @@ class L0Data {
   }
 
   static bool _female = false;
+  static int _rev = -1;
 
   static List<List<L0Item>> parse(Map<String, dynamic> j, {required bool female}) => [
         for (final st in (j['sets'] as List).cast<Map<String, dynamic>>())

@@ -37,10 +37,14 @@ class EpisodeGrammarIntro extends StatefulWidget {
 
   static const max = 5;
   static List<GrammarPoint>? _points;
+  static int _rev = -1;
   static final _thai = RegExp(r'[฀-๿]+');
 
   static Future<List<GrammarPoint>> points() async {
-    if (_points != null) return _points!;
+    await ScriptSync.instance.init();
+    final rev = ScriptSync.instance.shownRev; // 서버 원고가 늦게 와도 다시 읽는다
+    if (_points != null && _rev == rev) return _points!;
+    _rev = rev;
     const a = 'assets/data/grammar/lessons.json';
     final j = json.decode(await ScriptSync.instance.load(a.replaceFirst('assets/data/', ''))) as Map<String, dynamic>;
     return _points = parse(j);

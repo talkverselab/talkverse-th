@@ -49,6 +49,7 @@ class ContentSync {
   static const audioManifestUrl = 'https://auth.talkverse.uk/art/th/audio/manifest';
   static const _prefAudio = 'art_audio_manifest_v1';
   static const _prefVersion = 'art_version_v1';
+  static const _prefLater = 'art_later_v1'; // 「나중에」를 고른 그림 버전 — 그 버전은 켤 때 다시 묻지 않는다
   static const _prefScene = 'art_scene_manifest_v1';
   static const _concurrency = 6;
   static const _ua = 'talkverse-th/0.2';
@@ -61,7 +62,7 @@ class ContentSync {
   String? _wantedVersion;
   bool _large = false;
   bool _female = false;
-  bool _cancel = false;
+  final Set<String> _all = {}; // 이번 버전의 전부(남·여 음성 모두) — 버전 번호는 이것으로 만든다(성별을 바꿔도 그대로)
   Map<String, Map<int, Map<String, AudioLine>>> audioIndex = {}; // 편id → {턴 → {m|f → 음성}}
   Map<String, Map<int, String>> sceneIndex = {}; // 편id → {컷 → 키(?v 포함)} — ArtService 가 네트워크 전에 본다
   String get base => _base;
@@ -105,9 +106,10 @@ class ContentSync {
     }
     final missing = this.missing;
     final stored = prefs.getString(_prefVersion);
-    final need = missing > 0 && stored != _wantedVersion;
+    // 「나중에」를 고른 버전은 다시 묻지 않는다(그림이 새로 나오면 버전이 바뀌어 한 번 묻는다). 이어 받기는 프로필 설정에서.
+    final need = missing > 0 && stored != _wantedVersion && prefs.getString(_prefLater) != _wantedVersion;
     progress.value = SyncProgress(need ? 'download' : 'done', _wanted.length - missing, _wanted.length, false);
-    if (!need && stored != _wantedVersion) await prefs.setString(_prefVersion, _wantedVersion!);
+    if (missing == 0 && stored != _wantedVersion) await prefs.setString(_prefVersion, _wantedVersion!);
     return need;
   }
 
@@ -119,6 +121,7 @@ class ContentSync {
       final (w, s) = await (_get(client, wordsManifestUrl), _get(client, sceneManifestUrl)).wait;
       if (w == null || s == null) return false;
       _wanted.clear();
+      _all.clear();
       final wj = json.decode(w) as Map<String, dynamic>;
       _base = (wj['base'] as String? ?? _base).replaceAll(RegExp(r'/$'), '');
       for (final it in (wj['items'] as List? ?? const [])) {
@@ -138,7 +141,7 @@ class ContentSync {
       } catch (e) {
         debugPrint('ContentSync: 음성 매니페스트 없음 $e');
       }
-      final keys = _wanted.entries.map((e) => '${e.key}@${e.value}').toList()..sort();
+      final keys = _all.toList()..sort();
       _wantedVersion = sha1.convert(utf8.encode(keys.join('\n'))).toString().substring(0, 16);
       return true;
     } catch (e) {
@@ -184,6 +187,7 @@ class ContentSync {
         String s(String f) => m[f] is String ? m[f] as String : '';
         idx.putIfAbsent(ep, () => {}).putIfAbsent(turn, () => {})[voice] =
             AudioLine(k, (m['ms'] as num?)?.toInt() ?? 0, s('text'), s('reading'), s('rd'), s('ko'));
+        _all.add(k);
         if (voice == mine) _put(k);
       }
       audioIndex = idx;
@@ -195,6 +199,7 @@ class ContentSync {
   }
 
   void _put(String keyWithV) {
+    _all.add(keyWithV);
     final i = keyWithV.indexOf('?v=');
     final key = i < 0 ? keyWithV : keyWithV.substring(0, i);
     final v = i < 0 ? '0' : keyWithV.substring(i + 3);
@@ -203,23 +208,34 @@ class ContentSync {
 
   /// 모자란 파일을 내려받는다(여러 번 불러도 한 번만 돈다). 끝나면 버전을 저장.
   Future<void>? _running;
-  /// 멈추는 중([cancel])에 다시 부르면 멈추기를 기다렸다가 이어 받는다.
+  /// 멈추는 중([cancel])에 다시 부르면 멈추기를 기다렸다가 이어 받는다. 기다리는 사이 또 멈추면 받지 않는다.
   Future<void> download() async {
-    while (_running != null && _cancel) {
+    final gen = _gen;
+    while (_running != null && _runGen != _gen) {
       await _running;
     }
-    await (_running ??= _download().whenComplete(() => _running = null));
+    if (gen != _gen) return;
+    if (_running == null) {
+      _runGen = gen;
+      _running = _download(gen).whenComplete(() => _running = null);
+    }
+    await _running;
   }
 
-  Future<void> _download() async {
-    _cancel = false;
+  int _gen = 0; // 멈출 때마다 오른다 — 받기는 시작할 때의 번호와 같을 때만 이어 간다
+  int _runGen = 0;
+
+  /// 지금 받는 중인가(멈추는 중이면 false).
+  bool get active => _running != null && _runGen == _gen;
+
+  Future<void> _download(int gen) async {
     final todo = _wanted.entries.where((e) => _index[e.key] != e.value).toList();
     var done = _wanted.length - todo.length;
     progress.value = SyncProgress('download', done, _wanted.length, true);
     final q = List.of(todo);
     var since = 0;
     Future<void> worker() async {
-      while (q.isNotEmpty && !_cancel) {
+      while (q.isNotEmpty && gen == _gen) {
         final e = q.removeAt(0);
         if (await _fetchFile(e.key, e.value)) {
           _index[e.key] = e.value;
@@ -242,7 +258,14 @@ class ContentSync {
     progress.value = SyncProgress(left == 0 ? 'done' : 'download', _wanted.length - left, _wanted.length, false);
   }
 
-  void cancel() => _cancel = true;
+  /// 받기를 멈춘다(지금 받던 파일 몇 개만 마저 끝난다).
+  void cancel() => _gen++;
+
+  /// 「나중에」 — 멈추고, 이 버전은 켤 때 다시 묻지 않는다.
+  Future<void> later() async {
+    cancel();
+    if (_wantedVersion != null) await (await Prefs.getInstance()).setString(_prefLater, _wantedVersion!);
+  }
 
   Future<bool> _fetchFile(String key, String v) async {
     try {
@@ -310,7 +333,8 @@ class ContentSync {
     final n = keys.length;
     final cuts = keys.where((k) => k.startsWith('scene/')).length;
     final aud = keys.where((k) => k.startsWith('audio/')).length;
-    final mb = (cuts * (_large ? 120 : 44) + aud * 42 + (n - cuts - aud) * 27) ~/ 1024;
+    // 장당 KB = 서버 파일 150개씩 잰 평균(2026-12-25): 컷 584 39.5 · 1168 131.5, 단어 그림 19.7, 음성 남 26.4 · 여 30.9
+    final mb = (cuts * (_large ? 131.5 : 39.5) + aud * (_female ? 30.9 : 26.4) + (n - cuts - aud) * 19.7) ~/ 1024;
     return (n, mb);
   }
 }

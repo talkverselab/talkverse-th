@@ -21,8 +21,9 @@ class SyncScreen extends StatefulWidget {
 
 class _SyncScreenState extends State<SyncScreen> {
   bool _left = false;
-  late bool _started = ContentSync.instance.progress.value.running; // 설정에서 다시 열었을 때 받는 중이면 진행률부터
+  late bool _started = ContentSync.instance.active; // 설정에서 다시 열었을 때 받는 중이면 진행률부터
   int _failed = 0;
+  int _run = 0; // 앞선 받기가 늦게 끝나도 지금 받기의 화면을 바꾸지 않게
   final (int, int) _size = ContentSync.instance.estimate;
 
   @override
@@ -40,8 +41,9 @@ class _SyncScreenState extends State<SyncScreen> {
   }
 
   void _wait() {
+    final run = ++_run;
     ContentSync.instance.download().then((_) {
-      if (!mounted || _left) return;
+      if (!mounted || _left || run != _run) return;
       final left = ContentSync.instance.missing;
       if (left > 0) {
         setState(() => _failed = left);
@@ -53,7 +55,7 @@ class _SyncScreenState extends State<SyncScreen> {
 
   /// 「나중에」 = 정말 멈춘다.
   void _later() {
-    ContentSync.instance.cancel();
+    ContentSync.instance.later().ignore();
     _go();
   }
 
@@ -76,7 +78,7 @@ class _SyncScreenState extends State<SyncScreen> {
   @override
   Widget build(BuildContext context) {
     final first = widget.next != null;
-    final size = trf('그림 {0}장 · 약 {1}MB', [_size.$1, _size.$2]);
+    final size = trf('그림·음성 {0}개 · 약 {1}MB', [_size.$1, _size.$2]);
     const note = TextStyle(fontSize: 13, color: AppColors.khramLight, height: 1.5);
     final filled = FilledButton.styleFrom(backgroundColor: AppColors.kluayMaiDeep, foregroundColor: Colors.white, minimumSize: const Size.fromHeight(50), shape: const StadiumBorder());
     final outlined = OutlinedButton.styleFrom(foregroundColor: AppColors.khram, side: const BorderSide(color: AppColors.thong), minimumSize: const Size.fromHeight(46), shape: const StadiumBorder());
@@ -95,7 +97,7 @@ class _SyncScreenState extends State<SyncScreen> {
                   Text(tr('태국어유니버스'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: AppColors.kluayMaiDeep)),
                   const SizedBox(height: 28),
                 ],
-                Text(_started && _failed == 0 ? tr('그림을 내려받는 중') : tr('그림 내려받기'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.khram)),
+                Text(_started && _failed == 0 ? tr('그림·음성을 내려받는 중') : tr('그림·음성 내려받기'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.khram)),
                 const SizedBox(height: 8),
                 if (!_started) ...[
                   if (first) Text(tr('처음 한 번만 그림을 내려받습니다. 다음부터는 바로 열립니다.'), textAlign: TextAlign.center, style: note),

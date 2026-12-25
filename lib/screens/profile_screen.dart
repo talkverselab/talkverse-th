@@ -57,14 +57,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (mounted) setState(() {});
   }
 
-  /// 「그림 내려받기」 줄의 지금 상태.
+  /// 「그림·음성 내려받기」 줄의 지금 상태.
   String _syncState() {
     final c = ContentSync.instance, p = c.progress.value;
-    if (p.phase == 'download' && p.running) return '${tr('그림을 내려받는 중')} · ${p.done} / ${p.total}';
+    if (c.active) return '${tr('그림·음성을 내려받는 중')} · ${p.done} / ${p.total}';
     if (!c.listed) return tr('와이파이에서 받기를 권해요.');
     if (c.missing == 0) return tr('모두 받았어요');
     final (n, mb) = c.estimate;
-    return trf('그림 {0}장 · 약 {1}MB', [n, mb]);
+    return trf('그림·음성 {0}개 · 약 {1}MB', [n, mb]);
   }
 
   /// 「나중에」로 미룬 그림을 이어 받는다 — 여기서도 누르기 전에는 받지 않는다.
@@ -202,7 +202,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 title: tr('언어 / Language'),
                 subtitle: UiLang.nameOf(UiLang.code),
                 onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const UiLangSelectScreen()))),
-            _SettingItem(icon: Icons.download_outlined, title: tr('그림 내려받기'), subtitle: _syncState(), onTap: _openSync),
+            _SettingItem(icon: Icons.download_outlined, title: tr('그림·음성 내려받기'), subtitle: _syncState(), onTap: _openSync),
           ])),
           const SizedBox(height: 16),
           Text(tr('정보'),

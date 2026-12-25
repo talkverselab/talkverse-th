@@ -15,16 +15,24 @@ class _Server {
   late HttpServer s;
   final files = <String>[];
   Duration slow = Duration.zero;
+  int ver = 1;
   Future<void> start() async {
     s = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     s.listen((r) async {
       final p = r.uri.path;
-      if (p.endsWith('/scene/manifest') || p.endsWith('/audio/manifest')) {
+      if (p.endsWith('/scene/manifest')) {
         r.response.write(json.encode({'items': []}));
+      } else if (p.endsWith('/audio/manifest')) {
+        r.response.write(json.encode({
+          'items': [
+            if (ver > 1)
+              for (final v in ['m', 'f']) {'episode': 'x', 'turn': 1, 'voice': v, 'key': 'audio/th/x/1_$v.mp4?v=1'},
+          ],
+        }));
       } else if (p.endsWith('/manifest')) {
         r.response.write(json.encode({
           'items': [
-            for (var i = 0; i < 20; i++) {'key_512': 'th/512/$i.webp?v=1'},
+            for (var i = 0; i < 20; i++) {'key_512': 'th/512/$i.webp?v=$ver'},
           ],
         }));
       } else {
@@ -81,6 +89,45 @@ void main() {
     await again;
     expect(c.missing, 0);
     expect(srv.files.length, 20, reason: '이미 받은 것은 다시 받지 않는다');
+  });
+
+  test('받기·멈춤을 빨리 번갈아 눌러도 마지막이 멈춤이면 더 받지 않는다. 「나중에」 뒤에는 성별을 바꿔도 다시 묻지 않는다', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    SharedPreferences.setMockInitialValues({});
+    final dir = Directory.systemTemp.createTempSync('th_sync2');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(const MethodChannel('plugins.flutter.io/path_provider'), (_) async => dir.path);
+    final srv = _Server()
+      ..ver = 2
+      ..slow = const Duration(milliseconds: 60);
+    await srv.start();
+    final old = HttpOverrides.current;
+    HttpOverrides.global = _Route(srv.s.port);
+    addTearDown(() async {
+      HttpOverrides.global = old;
+      await srv.s.close(force: true);
+      dir.deleteSync(recursive: true);
+    });
+    final c = ContentSync.instance;
+    expect(await c.init(), isTrue);
+    final runs = [c.download()];
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    c.cancel();
+    runs.add(c.download());
+    expect(c.active, isFalse);
+    await c.later();
+    await Future.wait(runs);
+    final n = srv.files.length;
+    expect(n, lessThan(20));
+    await Future<void>.delayed(const Duration(milliseconds: 250));
+    expect(srv.files.length, n, reason: '멈춘 뒤에는 받지 않는다');
+    expect(c.active, isFalse);
+
+    expect(await c.init(), isFalse, reason: '「나중에」를 고른 그림은 켤 때 다시 묻지 않는다');
+    expect(await c.init(female: true), isFalse, reason: '성별을 바꿔도 묻지 않는다');
+    expect(c.missing, greaterThan(0)); // 설정에서 이어 받을 것은 남아 있다
+    srv.ver = 3;
+    expect(await c.init(), isTrue, reason: '그림이 새로 나오면 한 번 묻는다');
   });
 
   testWidgets('첫 화면은 묻는다 — 「나중에」를 누르면 받지 않고 앱을 연다', (t) async {

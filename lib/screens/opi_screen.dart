@@ -21,9 +21,17 @@ import '../services/usage.dart';
 /// 답안 틀은 남자판(ผม·ครับ)으로 쓰고, 여자 학습자에게는 [OpiPractice.voice] 가 ฉัน·ค่ะ 로 바꿔 보인다.
 class OpiPractice {
   static Future<List<Map<String, dynamic>>>? _f;
-  static Future<List<Map<String, dynamic>>> load() => _f ??= ScriptSync.instance
-      .load('opi/practice_th.json')
-      .then((raw) => ((jsonDecode(raw) as Map<String, dynamic>)['topics'] as List).cast<Map<String, dynamic>>());
+  static Future<List<Map<String, dynamic>>> load() async {
+    await ScriptSync.instance.init();
+    final rev = ScriptSync.instance.shownRev; // 서버 원고가 늦게 와도 다시 읽는다
+    if (_rev != rev) _f = null;
+    _rev = rev;
+    return _f ??= ScriptSync.instance
+        .load('opi/practice_th.json')
+        .then((raw) => ((jsonDecode(raw) as Map<String, dynamic>)['topics'] as List).cast<Map<String, dynamic>>());
+  }
+
+  static int _rev = -1;
   static void clear() => _f = null;
 
   static final _ref = RegExp(r'\{(\w+)(?::([^}\]]+))?\}(?:\[([^\]]+)\])?');
