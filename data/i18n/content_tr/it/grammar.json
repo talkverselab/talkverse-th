@@ -878,5 +878,11 @@
 "화제 전환 \"~는요?\"": "Cambio di argomento «e quanto a ~?»",
 "\"~인지 아닌지\"": "«oppure no?»",
 "권유 \"~하자/해라\"": "Invito «facciamo ~ / fai ~»",
-"\"~도, 같이\"": "«anche, insieme»"
+"\"~도, 같이\"": "«anche, insieme»",
+"저는 외국인이에요.": "Sono straniero.",
+"태국 분 맞죠?": "Lei è thailandese, vero?",
+"물 한 병": "Una bottiglia d'acqua",
+"퇴근 후에 밥 먹으러 가요.": "Dopo il lavoro andiamo a mangiare.",
+"양쪽이 모두 명사여야 한다. '그는 태국이다'(เขาเป็นประเทศไทย)는 안 되고 '그는 태국 사람이다'(เขาเป็นคนไทย).": "Entrambi i lati devono essere nomi. Non si dice «Lui è Thailandia» (เขาเป็นประเทศไทย), ma «Lui è thailandese» (เขาเป็นคนไทย).",
+"이어서 더 갈래요?": "Continuiamo la serata?"
 }

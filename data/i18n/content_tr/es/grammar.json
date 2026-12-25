@@ -878,5 +878,11 @@
 "화제 전환 \"~는요?\"": "Cambio de tema «¿y ~?»",
 "\"~인지 아닌지\"": "«¿sí o no?»",
 "권유 \"~하자/해라\"": "Invitación «vamos a ~ / hazlo»",
-"\"~도, 같이\"": "«también, juntos»"
+"\"~도, 같이\"": "«también, juntos»",
+"저는 외국인이에요.": "Soy extranjero.",
+"태국 분 맞죠?": "Eres de Tailandia, ¿verdad?",
+"물 한 병": "Una botella de agua",
+"퇴근 후에 밥 먹으러 가요.": "Vamos a comer después del trabajo.",
+"양쪽이 모두 명사여야 한다. '그는 태국이다'(เขาเป็นประเทศไทย)는 안 되고 '그는 태국 사람이다'(เขาเป็นคนไทย).": "Ambos lados deben ser sustantivos. No se dice “él es Tailandia” (เขาเป็นประเทศไทย), sino “él es tailandés” (เขาเป็นคนไทย).",
+"이어서 더 갈래요?": "¿Seguimos a otro lugar?"
 }

@@ -878,5 +878,11 @@
 "화제 전환 \"~는요?\"": "Topic shift \"what about ~?\"",
 "\"~인지 아닌지\"": "\"whether or not\"",
 "권유 \"~하자/해라\"": "Suggestion \"let's ~ / do ~\"",
-"\"~도, 같이\"": "\"also, together\""
+"\"~도, 같이\"": "\"also, together\"",
+"저는 외국인이에요.": "I'm a foreigner.",
+"태국 분 맞죠?": "You're Thai, right?",
+"물 한 병": "one bottle of water",
+"퇴근 후에 밥 먹으러 가요.": "Let's go eat after work.",
+"양쪽이 모두 명사여야 한다. '그는 태국이다'(เขาเป็นประเทศไทย)는 안 되고 '그는 태국 사람이다'(เขาเป็นคนไทย).": "Both sides must be nouns. 'He is Thailand' (เขาเป็นประเทศไทย) is wrong; 'He is a Thai person' (เขาเป็นคนไทย) is right.",
+"이어서 더 갈래요?": "Shall we keep going?"
 }
