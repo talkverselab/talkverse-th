@@ -11,6 +11,7 @@ import '../services/cliff_service.dart';
 import '../services/vocab_service.dart';
 import 'thai_decor.dart';
 import '../core/l10n.dart';
+import 'word_hint.dart';
 
 /// 단어에 들어있는 루트 단어 칩 — 탭하면 루트 가족 화면으로.
 class RootChips extends StatelessWidget {
@@ -204,6 +205,7 @@ class VocabDetail extends StatelessWidget {
                 color: AppColors.khram,
               ),
             ),
+            WordHint(e.th),
             const SizedBox(height: 10),
             RootChips(th: e.th, fontSize: 12, showLabel: true),
             const SizedBox(height: 12),

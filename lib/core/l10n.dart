@@ -34,6 +34,9 @@ final _hangul = RegExp('[가-힣]');
 final _lead = RegExp(r'^([^가-힣ㄱ-ㅎA-Za-z0-9\u0E00-\u0E7F]+)(.+)$', dotAll: true);
 final _readingOnly = RegExp(r'''^[가-힣ㄱ-ㅎㅏ-ㅣ\s\d.,!?~…"'“”‘’()\-·/:]+$''');
 
+/// 앞에 붙인 그림 글자(「💡 」「💬 」) — 이것만 먼저 뗀다. [_lead] 는 「-c→ㄱ 종성」「…」처럼 글 자체의 앞 기호까지 떼어 버린다.
+final _mark = RegExp(r'^([^가-힣ㄱ-ㅎA-Za-z0-9\u0E00-\u0E7F\s]+\s+)(.+)$', dotAll: true);
+
 /// 화면에 그릴 글([Text] 가 부른다, core/tr_text.dart) — 화면 문구 → 학습 자료 뜻풀이 묶음 차례로 옮긴다.
 /// 번역 언어에서 한글만으로 된 글(한글 독음처럼 번역이 없는 것)은 그리지 않는다.
 /// 뜻풀이 묶음을 받기 전에는 숨기지 않는다(빈 화면이 되지 않게).
@@ -44,8 +47,9 @@ String showText(String s) {
   final c = UiLang.content(s);
   if (c != null) return c;
   // 이모지·기호를 앞에 붙인 글(「🌹 제목」「💡 메모」)은 앞 기호를 떼고 찾는다
-  final lead = _lead.firstMatch(s);
-  if (lead != null) {
+  for (final re in [_mark, _lead]) {
+    final lead = re.firstMatch(s);
+    if (lead == null) continue;
     final rest = lead[2]!;
     final r = _find(rest);
     if (r != rest) return '${lead[1]}$r';
@@ -54,6 +58,12 @@ String showText(String s) {
   }
   if (UiLang.hasContent && _readingOnly.hasMatch(s)) return '';
   return s;
+}
+
+/// 뜻으로 찾기 — 한국어 뜻이나 화면에 보이는(옮긴) 뜻에 찾는 말이 들어 있는가. 대소문자는 가리지 않는다.
+bool meaningHas(String ko, String query) {
+  final q = query.trim().toLowerCase();
+  return ko.toLowerCase().contains(q) || !UiLang.isKo && showText(ko).toLowerCase().contains(q);
 }
 
 /// 뜻이 여럿인 풀이의 첫 뜻 — 전체를 옮긴 뒤 자른다. 먼저 자르면 조각은 번역 묶음에 없거나 다른 낱말의 뜻과 글자가 같아

@@ -337,14 +337,13 @@ class VocabService {
       return pool
           .where(
             (e) =>
-                e.ko.contains(q) ||
+                meaningHas(e.ko, q) ||
                 e.reading.contains(q) ||
                 e.reading.replaceAll(' ', '').contains(compact),
           )
           .toList();
     }
-    final lq = q.toLowerCase();
-    return pool.where((e) => e.ko.toLowerCase().contains(lq)).toList();
+    return pool.where((e) => meaningHas(e.ko, q)).toList();
   }
 
   /// 청크(단어)가 단어장에 있으면 첫 항목의 뜻/독음.

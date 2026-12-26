@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart' show debugPrint, visibleForTesting;
 import 'content_sync.dart';
 import 'learner_prefs.dart';
 import '../core/prefs.dart';
+import '../data/pair_cut_episodes.dart';
 
 /// 단어 그림·회화 장면 컷(talkverse.uk 공용 그림 저장소) — 일본어앱 art_service.dart 이식(2026-11-02).
 ///
@@ -66,16 +67,25 @@ class ArtService {
     return MapEntry(best, _base.endsWith('/') ? '$_base$key' : '$_base/$key');
   }
 
-  /// 편의 장면 컷 URL(턴 번호 1부터 → 컷 (num+1)~/2). 없으면 null. 편당 한 번만 받아 둔다(실패해도 조용히 null).
-  Future<String?> sceneCut(String episodeId, int turnNum, {bool large = false}) async {
-    final n = (turnNum + 1) ~/ 2;
+  /// 편의 장면 컷 URL(턴 번호 1부터). [total] 줄을 컷 수로 고르게 나눈다 — 두 줄에 한 컷씩 넘기면 9줄이 넘는 편은 그림이 대사보다 앞서간다(2026-12-26). 없으면 null. 편당 한 번만 받아 둔다(실패해도 조용히 null).
+  Future<String?> sceneCut(String episodeId, int turnNum, {required int total, bool large = false}) async {
+    if (kPairCutEpisodes.contains(episodeId)) total = 0; // 두 줄에 한 컷으로 그린 편
     // 학습자가 여자로 설정돼 있으면 여자판 컷(편id + '_f', 2026-11-04)을 먼저 — 없으면 기본 컷
     if (LearnerPrefs.gender.value == 'female') {
       final f = await _sceneCuts('${episodeId}_f', large: large);
-      if (f[n] != null) return f[n];
+      if (f.isNotEmpty) return pickCut(f, turnNum, total);
     }
     final cuts = await _sceneCuts(episodeId, large: large);
+    return pickCut(cuts, turnNum, total);
+  }
+
+  /// 줄 → 컷 번호. 컷 수 = 그 편의 가장 큰 컷 번호.
+  static int cutNo(int turnNum, int total, int cuts) => total <= 0 ? (turnNum + 1) ~/ 2 : ((turnNum - 1) * cuts ~/ total + 1).clamp(1, cuts);
+
+  /// 빠진 컷은 가장 가까운 컷으로.
+  static String? pickCut(Map<int, String> cuts, int turnNum, int total) {
     if (cuts.isEmpty) return null;
+    final n = cutNo(turnNum, total, cuts.keys.reduce((a, b) => a > b ? a : b));
     return cuts[n] ?? cuts[cuts.keys.reduce((a, b) => (a - n).abs() <= (b - n).abs() ? a : b)];
   }
 

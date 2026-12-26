@@ -9,7 +9,7 @@ import 'dialogue_audio.dart';
 import 'learner_prefs.dart';
 import '../core/embed_env.dart';
 import '../core/prefs.dart';
-import '../core/ui_lang.dart';
+import '../core/l10n.dart';
 
 /// 새 회화(R0~R4, 주제별 JSON) 로더 — 2026-11-03 (일본어앱 이식).
 ///
@@ -171,7 +171,16 @@ class Dialogue {
   }
 
   /// 화면에 보일 장면 설명 — 원고의 「A」(학습자)를 이름(없으면 「나」)으로(일본어앱 111, 사용자 지시 2026-11-17).
-  String get sceneShown => scene.replaceAllMapped(RegExp(r'(?<![A-Za-z])A(?![A-Za-z]) ?(?=[가-힣])'), (_) => speakerName('A'));
+  /// 번역 화면에서는 먼저 옮기고 나서 바꾼다 — 이름을 먼저 넣으면 번역 묶음의 열쇠와 달라 한국어로 남는다. 영어 관사 A 와 섞이지 않게 마지막 A 만.
+  String get sceneShown {
+    final re = RegExp(r'(?<![A-Za-z])A(?![A-Za-z]) ?(?=[가-힣])');
+    if (!re.hasMatch(scene)) return scene;
+    if (UiLang.isKo) return scene.replaceAllMapped(re, (_) => speakerName('A'));
+    final s = showText(scene);
+    final name = LearnerPrefs.name.value;
+    final at = s.lastIndexOf(RegExp(r'(?<![A-Za-z])A(?![A-Za-z])'));
+    return s == scene || name.isEmpty || at < 0 ? s : s.replaceRange(at, at + 1, name);
+  }
 
   String speakerName(String sp) {
     final raw = speakers[sp] ?? sp;

@@ -125,7 +125,7 @@ class _LoanwordScreenState extends State<LoanwordScreen> {
       pool = pool.where((w) =>
           w.th.contains(q) ||
           w.en.toLowerCase().contains(q) ||
-          w.ko.contains(q) ||
+          meaningHas(w.ko, q) ||
           w.reading.replaceAll(' ', '').contains(q.replaceAll(' ', '')));
     }
     return pool.toList();

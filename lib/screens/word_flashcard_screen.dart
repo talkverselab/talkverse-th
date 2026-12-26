@@ -8,6 +8,7 @@ import '../services/tts_service.dart';
 import '../services/vocab_service.dart';
 import '../widgets/thai_decor.dart';
 import '../widgets/vocab_sheet.dart';
+import '../widgets/word_hint.dart';
 import '../core/l10n.dart';
 import '../core/platform.dart';
 
@@ -176,6 +177,7 @@ class _WordFlashcardScreenState extends State<WordFlashcardScreen> {
                               color: AppColors.khramLight,
                             ),
                           ),
+                          if (_flipped) WordHint(e.th, textAlign: TextAlign.center),
                         ] else
                           Padding(
                             padding: EdgeInsets.only(top: 14),

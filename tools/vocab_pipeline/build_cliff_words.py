@@ -22,7 +22,7 @@ import cliff_analysis as ca  # noqa: E402
 OUT_CONV = {'ร์อลาร์ม'}  # 잘못 잘린 조각
 OUT = {'นิ', 'รี', 'เห', 'เดอะ', 'โรคจิต', 'ฉิบหาย', 'แดก', 'เสือก', 'ยัย', 'ตีน', 'เมา', 'สารเสพติด'}
 # 2026-12-26 단어표 고침 — 다시 만든 뒤 tools/vocab_pipeline/fix_readings.py 도 돌린다(읽기)
-RENAME = {'แอ': 'แอป', 'นคะ': 'นะคะ'}
+RENAME = {'แอ': 'แอป', 'นคะ': 'นะคะ', 'วาว': 'ว้าว'}  # วาว 는 「반짝이다」 — 감탄사는 ว้าว
 GLOSS = {'มิ': '~않다(문어 부정)', 'รา': '곰팡이', 'โค': '소(문어)'}
 NAMES = {'ฟ้า', 'ต้น', 'สุภา', 'วดี', 'ภรณ์'}
 VP = ROOT / 'tools/vocab_pipeline'
@@ -54,7 +54,7 @@ def main():
     words = []
     for x in rows:
         w, r = RENAME.get(x['word'], x['word']), int(x['rank'])
-        if w in drop:
+        if w in drop or any(x['w'] == w for x in words):  # 바꾼 철자가 이미 있으면 앞 순위만
             continue
         m = M.get(w) or {'ko': gloss.get(w, {}).get('ko', ''), 'rd': ''}
         if not m['ko'] or m['ko'] in ('(이름)', '(조각)'):  # 사람 이름·낱말 조각은 학습 낱말이 아니다(2026-12-26)

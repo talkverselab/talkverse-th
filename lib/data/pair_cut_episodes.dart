@@ -1,0 +1,26 @@
+/// 그림 네 장을 「1~2줄 · 3~4줄 · 5~6줄 · 7줄부터 끝까지」로 주문해 그린 편(요청문 data/review/<편id>_scene_prompt.md, 2026-11).
+/// 고르게 나누면 오히려 대사와 어긋나므로 두 줄에 한 컷을 유지한다(2026-12-26). 다른 식으로 다시 그리면 여기서 뺀다.
+const kPairCutEpisodes = <String>{
+  'r2_culture_b1', 'r2_culture_b2', 'r2_culture_b3', 'r2_culture_b4', 'r2_culture_b5',
+  'r2_friends_b1', 'r2_friends_b2', 'r2_friends_b3', 'r2_friends_b4', 'r2_friends_b5',
+  'r2_life_b1', 'r2_life_b2', 'r2_life_b3', 'r2_life_b4', 'r2_life_b5',
+  'r2_love_b1', 'r2_love_b10', 'r2_love_b11', 'r2_love_b12', 'r2_love_b2', 'r2_love_b3', 'r2_love_b4', 'r2_love_b5', 'r2_love_b6', 'r2_love_b7', 'r2_love_b8', 'r2_love_b9',
+  'r2_study_b1', 'r2_study_b2', 'r2_study_b3',
+  'r2_survival_b1',
+  'r2_travel_b1', 'r2_travel_b2', 'r2_travel_b3', 'r2_travel_b4',
+  'r2_work_b1', 'r2_work_b2', 'r2_work_b3', 'r2_work_b4',
+  'r3_culture_b1', 'r3_culture_b2', 'r3_culture_b3', 'r3_culture_c1',
+  'r3_friends_b1', 'r3_friends_b3', 'r3_friends_c1',
+  'r3_life_b1', 'r3_life_b2', 'r3_life_c1',
+  'r3_love_b1', 'r3_love_b2', 'r3_love_b3', 'r3_love_b4', 'r3_love_b5', 'r3_love_b6', 'r3_love_b7', 'r3_love_b8', 'r3_love_c1',
+  'r3_study_b1', 'r3_study_b2', 'r3_study_b3', 'r3_study_c1',
+  'r3_travel_b1', 'r3_travel_b2',
+  'r3_work_b1', 'r3_work_b2', 'r3_work_b3', 'r3_work_b4', 'r3_work_c1',
+  'r4_culture_b1', 'r4_culture_b2', 'r4_culture_b3', 'r4_culture_c1',
+  'r4_friends_b1', 'r4_friends_b2', 'r4_friends_b3', 'r4_friends_b4', 'r4_friends_b5', 'r4_friends_c1',
+  'r4_life_b1', 'r4_life_b2', 'r4_life_b3',
+  'r4_love_b1', 'r4_love_b2', 'r4_love_b3', 'r4_love_b4', 'r4_love_b5', 'r4_love_b6', 'r4_love_b7',
+  'r4_study_b1', 'r4_study_b2', 'r4_study_c1',
+  'r4_travel_b1', 'r4_travel_b2',
+  'r4_work_b1', 'r4_work_b2', 'r4_work_b3', 'r4_work_b4', 'r4_work_c1',
+};

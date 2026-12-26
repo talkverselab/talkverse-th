@@ -52,7 +52,7 @@ class _ExtraEduWordsScreenState extends State<ExtraEduWordsScreen> {
     if (q.isNotEmpty) {
       pool = pool.where((w) =>
           w.th.contains(q) ||
-          w.ko.contains(q) ||
+          meaningHas(w.ko, q) ||
           w.reading.replaceAll(' ', '').contains(q.replaceAll(' ', '')));
     }
     return pool.toList();

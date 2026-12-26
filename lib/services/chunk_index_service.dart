@@ -200,11 +200,10 @@ class ChunkIndexService {
     } else {
       // 로마자: 문장 roman 부분일치
       final nq = q.toLowerCase().replaceAll(RegExp(r'[^a-z]'), '');
-      if (nq.isEmpty) return [];
       for (var si = 0; si < _sentences.length; si++) {
         final s = _sentences[si];
         final roman = s.roman?.toLowerCase().replaceAll(RegExp(r'[^a-z]'), '');
-        if (roman == null || !roman.contains(nq)) continue;
+        if (!(roman != null && nq.isNotEmpty && roman.contains(nq)) && !meaningHas(s.ko ?? '', q)) continue;
         for (final t in s.tokens) {
           if (t['compound'] == true) matches.add(t['text'] as String);
         }
@@ -227,7 +226,7 @@ class ChunkIndexService {
     if (q.isEmpty) return [];
     return _sentences
         .where((s) =>
-            (s.ko?.contains(q) ?? false) || (s.roman?.contains(q) ?? false))
+            meaningHas(s.ko ?? '', q) || (s.roman?.contains(q) ?? false))
         .toList(growable: false);
   }
 }

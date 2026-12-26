@@ -63,7 +63,7 @@ class _ThaiRootsScreenState extends State<ThaiRootsScreen> {
     final q = _query.trim();
     return _roots
         .where((r) => _filter == 'ALL' || _regionOf(r) == _filter)
-        .where((r) => q.isEmpty || r.th.contains(q) || r.reading.contains(q) || r.ko.contains(q))
+        .where((r) => q.isEmpty || r.th.contains(q) || r.reading.contains(q) || meaningHas(r.ko, q))
         .toList();
   }
 
