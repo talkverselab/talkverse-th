@@ -87,6 +87,10 @@ def analyze(syl):
     s = _strip(syl)
     if not s or not re.search(r'[ก-ฮ]', s):
         return None
+    if re.match('^ห[่้๊๋]?ว[กงดนบมย]$', s):  # ห่วง·หวย: ว 는 첫소리가 아니라 모음 「우아」 (สวง 과 같은 꼴)
+        out = analyze('ส' + s[1:])
+        out.init = 'h'
+        return out
     out = Syl()
     # 성조 부호
     for m, name in TONE_MARKS.items():
@@ -350,6 +354,9 @@ def to_hangul(o, tone=True):
     elif init == 'w' and v in W_VOWEL and v not in ('u', 'o'):
         blocks.append(compose('ㅇ', W_VOWEL[v]))
         rest = KO_VOWEL[v][1:]
+    elif init == 'w' and v == 'o' and not o.long:  # วง 웡 · วน 원 (「옹」이면 w 가 사라진다)
+        blocks.append('워')
+        rest = []
     else:
         vs = ['ㅡ'] if v == 'er' and o.final else KO_VOWEL.get(v, ['ㅏ'])  # เดิน 든 · เธอ 터
         blocks.append(compose(base, vs[0]))

@@ -16,13 +16,13 @@ void main() {
     final cliff = {for (final w in _j('assets/data/wordsets/th_cliff_words.json')['words'] as List) (w as Map)['w']: w};
     final vocab = {for (final w in _j('assets/data/vocab/th_vocab.json')['entries'] as List) (w as Map)['th']: w};
     final tones = _j('assets/data/vocab/th_tones.json')['entries'] as Map<String, dynamic>;
-    for (final (w, rd) in [('แก้ว', '깨우'), ('โทร', '토'), ('ธรรมดา', '탐마다'), ('เหตุผล', '헷폰'), ('ละคร', '라컨'), ('ขโมย', '카모이')]) {
+    for (final (w, rd) in [('แก้ว', '깨우'), ('โทร', '토'), ('ธรรมดา', '탐마다'), ('เหตุผล', '헷폰'), ('ละคร', '라컨'), ('ขโมย', '카모이'), ('กล้องวงจรปิด', '끌렁웡쩐삣')]) {
       expect(cliff[w]!['rd'], rd);
       expect((tones[w]['ko'] as String).replaceAll(RegExp('[ˋˆˊˇ ]'), ''), rd);
     }
     expect(cliff['ถูก']!['ko'], contains('맞다'));
     expect(vocab['คืน']!['ko'], contains('밤'));
-    for (final w in ['นิ', 'รี', 'เห', 'เดอะ', 'โรคจิต', 'แอ', 'นคะ']) {
+    for (final w in ['นิ', 'รี', 'เห', 'เดอะ', 'โรคจิต', 'ทางเพศ', 'แอ', 'นคะ']) {
       expect(cliff.containsKey(w) || vocab.containsKey(w), isFalse, reason: w);
     }
   });
