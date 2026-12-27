@@ -9,7 +9,10 @@ import 'data/db/app_database.dart';
 import 'data/db/seed_loader.dart';
 import 'data/entitlement.dart';
 import 'data/purchase.dart';
+import 'core/lang.dart';
+import 'core/startup_extra.dart';
 import 'screens/main_screen.dart';
+import 'screens/start_screen.dart';
 import 'screens/sync_screen.dart';
 import 'screens/ui_lang_select_screen.dart';
 import 'services/auth_service.dart';
@@ -21,7 +24,6 @@ import 'services/ko_reading.dart';
 import 'services/learner_prefs.dart';
 import 'core/display_feature_inset.dart';
 import 'services/update_service.dart';
-import 'services/tone_recorder.dart';
 import 'services/tts_service.dart';
 import 'services/dialogue_audio.dart';
 import 'services/audio_service.dart';
@@ -40,7 +42,7 @@ bool _inited = false;
 /// 켤 때 할 일(낱말 채우기·서버 원고·그림 목록)의 결과 — null 이면 하는 중(시작 화면), 끝나면 내려받기 화면을 띄울지(2026-12-25).
 final ValueNotifier<bool?> _startup = ValueNotifier(null);
 
-/// 그림 목록을 기다리는 한도 — 넘으면 앱을 먼저 연다(그림은 주소로 바로 보이고, 내려받기는 다음에 켤 때 묻는다).
+/// 그림 목록을 기다리는 한도(처음 켤 때) — 넘으면 앱을 먼저 연다(그림은 주소로 바로 보이고, 내려받기는 다음에 켤 때 묻는다).
 const artWait = Duration(seconds: 5);
 
 /// 「다른 언어 배우기」 — 통합 앱이 넘긴 콜백(없으면 메뉴를 안 보인다).
@@ -53,66 +55,56 @@ Future<void> embedInit({bool standalone = false}) async {
   embedded = !standalone;
   WidgetsFlutterBinding.ensureInitialized();
   appDb = AppDatabase();
-  try {
-    await _prepare(standalone);
-  } finally {
-    // 준비가 실패해도 시작 화면에 머물지 않게 반드시 시작한다. 기다리지 않는다 — 첫 화면이 먼저다.
-    _startupWork().then((v) => _startup.value = v, onError: (Object _) => _startup.value = false);
-  }
-}
-
-/// 기기 안 설정 읽기 — 네트워크를 기다리지 않는다.
-Future<void> _prepare(bool standalone) async {
-  await KoReadingPrefs.load();
-  await AppLangPrefs.load();
-  await LearnerPrefs.load();
-  await ThaiFontPrefs.load();
-  CliffService.instance.ensureLoaded(); // 절벽구간 배지 — 기다리지 않음
-  await DevNotes.instance.load();
-  await AuthService.instance.init(); // 실패해도 앱은 뜬다(오프라인)
+  // 여기서는 기기 안 설정만 읽는다. 하나가 실패해도 나머지는 이어서 한다(시작 화면에 멈추지 않게).
+  await _safe('독음', KoReadingPrefs.load);
+  await _safe('화면 언어', AppLangPrefs.load);
+  await _safe('학습자', LearnerPrefs.load);
+  await _safe('글꼴', ThaiFontPrefs.load);
+  await _safe('메모', DevNotes.instance.load);
+  await _safe('로그인', AuthService.instance.init); // 실패해도 앱은 뜬다(오프라인)
+  CliffService.instance.ensureLoaded().ignore(); // 절벽구간 배지 — 기다리지 않음
   Usage.init(); // 화면 열람 기록(기다리지 않음)
   UsagePause.add(() => AudioService.instance.stop());
   UsagePause.add(() => DialogueAudio.instance.stop());
   UsagePause.add(() => TtsService.instance.stop());
-  UsagePause.add(() => ToneRecorder.instance.cancel());
+  startupExtra(); // 이 언어에만 있는 준비
   Purchase.ownStream = standalone; // 통합 앱이면 결제 스트림은 공용 결제가 넘겨준다
   Entitlement.configure(); // 스토어 상품(기다리지 않음) — 가격표 ~/talkverse/PRICING.md
   if (standalone) UpdateService.instance.loadCurrent(); // 앱 버전 표시(단독 앱만)
+  _startupWork().then((v) => _startup.value = v, onError: (Object _) => _startup.value = false); // 기다리지 않는다 — 첫 화면이 먼저다
 }
 
-/// 시간이 걸리는 시작 일 셋을 함께 한다. 하나가 실패하거나 늦어도 앱은 열린다.
-Future<bool> _startupWork() async {
-  Future<void> seed() async {
-    try {
-      await SeedLoader(appDb).seedIfNeeded();
-    } catch (e) {
-      debugPrint('SeedLoader: $e');
-    }
+Future<void> _safe(String what, Future<void> Function() f) async {
+  try {
+    await f();
+  } catch (e) {
+    debugPrint('embedInit: $what $e');
   }
+}
 
+/// 시간이 걸리는 시작 일을 함께 한다. 하나가 실패하거나 늦어도 앱은 열린다. 돌려주는 값 = 내려받기 화면을 띄울지.
+Future<bool> _startupWork() async {
   // 회화 원고는 켤 때마다 무조건 서버 판을 확인해 받는다 — 그림·음성 내려받기(선택·「나중에」)와 따로(2026-11-18, 일본어앱 114 와 같게).
   // 느린 망에서는 startupWait 까지만 기다리고 앱을 연다(받기는 뒤에서 이어지고, 끝나면 회화 목록을 다시 읽는다).
-  Future<void> script() async {
-    try {
-      final got = ScriptSync.instance.refresh().then((changed) async {
+  Future<void> script() => ScriptSync.instance.refresh().then((changed) async {
         if (changed) await UiLang.reload(); // 새로 받은 화면 문구·이름표도 이번 실행부터
-      });
-      await got.timeout(ScriptSync.startupWait);
-    } catch (_) {}
-  }
+      }).timeout(ScriptSync.startupWait);
 
   // 그림(장면 컷·단어 그림)·회화 음성 기기 내려받기: 버전이 다르면 로딩 화면에서 받고 시작
-  Future<bool> art() async {
-    try {
-      return await ContentSync.instance.init(large: _isTablet(), female: LearnerPrefs.isFemale).timeout(artWait);
-    } catch (_) {
-      return false;
-    }
+  // 목록만 받는다 — 파일은 내려받기 화면에서 「지금 받기」를 눌러야 받는다. 한 번 물어본 뒤로는 원고와 같은 시간까지만 기다린다.
+  var sync = false;
+  Future<void> art() async {
+    final wait = await ContentSync.instance.askedBefore() ? ScriptSync.startupWait : artWait;
+    sync = await ContentSync.instance.init(large: _isTablet(), female: LearnerPrefs.isFemale).timeout(wait);
   }
 
-  final (_, _, syncFirst) = await (seed(), script(), art()).wait;
+  await Future.wait([
+    _safe('자료 표', () => SeedLoader(appDb).seedIfNeeded()),
+    _safe('서버 원고', script),
+    _safe('그림 목록', art),
+  ]);
   DevNotes.instance.flushQueue().ignore();
-  return syncFirst;
+  return sync;
 }
 
 /// 짧은 변 600 이상(태블릿·폴드 펼침)이면 큰 장면 컷(1168)을 받는다.
@@ -148,11 +140,11 @@ class ThaiUniverseApp extends StatelessWidget {
     return ValueListenableBuilder<String>(
       valueListenable: UiLang.notifier,
       builder: (context, lang, _) => ValueListenableBuilder<String>(
-        // 태국어 글꼴이 바뀌면 테마만 바뀐다(화면 위치는 그대로)
+        // 글꼴이 바뀌면 테마만 바뀐다(화면 위치는 그대로)
         valueListenable: ThaiFontPrefs.id,
         builder: (context, _, _) => MaterialApp(
           key: ValueKey(lang),
-          title: tr('태국어유니버스'),
+          title: Lang.appName,
           debugShowCheckedModeBanner: false,
           navigatorKey: DevNotes.instance.navigatorKey,
           navigatorObservers: [DevNotes.instance.observer],
@@ -172,32 +164,12 @@ class ThaiUniverseApp extends StatelessWidget {
               ? _open(false)
               : ValueListenableBuilder<bool?>(
                   valueListenable: startup!,
-                  builder: (_, sync, _) => sync == null ? const BootScreen() : _open(sync),
+                  builder: (_, sync, _) => sync == null ? const StartScreen() : _open(sync),
                 ),
         ),
       ),
     );
   }
-}
-
-/// 준비하는 동안 바로 보이는 시작 화면. 화면 언어를 아직 모르므로 글자는 언어 이름(태국어)만.
-class BootScreen extends StatelessWidget {
-  const BootScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) => const Directionality(
-        textDirection: TextDirection.ltr,
-        child: ColoredBox(
-          color: AppColors.cream,
-          child: Center(
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Text('ภาษาไทย', style: TextStyle(fontSize: 38, fontWeight: FontWeight.w800, color: AppColors.khram, decoration: TextDecoration.none)),
-              SizedBox(height: 24),
-              SizedBox(width: 28, height: 28, child: CircularProgressIndicator(strokeWidth: 3, color: AppColors.thongDeep)),
-            ]),
-          ),
-        ),
-      );
 }
 
 /// 처음 켰을 때 화면 언어를 한 번 묻는다(사용자 지시 2026-12-03). 고른 뒤에는 그대로 [child].

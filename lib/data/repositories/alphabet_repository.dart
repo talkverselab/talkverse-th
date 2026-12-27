@@ -1,3 +1,4 @@
+import '../../core/lang.dart';
 import 'dart:convert';
 
 
@@ -9,7 +10,7 @@ class AlphabetRepository {
   static final AlphabetRepository instance = AlphabetRepository._();
   AlphabetRepository._();
 
-  static const _assetPath = 'assets/data/alphabet/th_alphabet.json';
+  static const _assetPath = 'assets/data/alphabet/${Lang.code}_alphabet.json';
 
   AlphabetData? _cache;
   Future<AlphabetData>? _inflight;

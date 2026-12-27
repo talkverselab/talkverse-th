@@ -1,3 +1,4 @@
+import '../core/lang.dart';
 import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 
@@ -72,7 +73,12 @@ class _PaywallScreenState extends State<PaywallScreen> {
 
   String _terms(Plan p) => p.lifetime
       ? tr('한 번 결제 · 자동 갱신 없음')
-      : trf('{0}마다 자동 갱신 · 언제든 해지', [p.months == 12 ? tr('1년') : trf('{0}개월', [p.months])]);
+      // 1개월·1년은 「매월·매년」(영어 every month / every year — 「every 1 months」 방지, uk 리뷰 12-10, kk 와 같게)
+      : p.months == 1
+          ? tr('매월 자동 갱신 · 언제든 해지')
+          : p.months == 12
+              ? tr('매년 자동 갱신 · 언제든 해지')
+              : trf('{0}마다 자동 갱신 · 언제든 해지', [trf('{0}개월', [p.months])]);
 
   @override
   Widget build(BuildContext context) {
@@ -90,22 +96,22 @@ class _PaywallScreenState extends State<PaywallScreen> {
           builder: (c, _, _) {
             final sel = _sel == null ? null : Purchase.plan(_sel!);
             final selPrice = sel == null ? null : Purchase.price(sel.id);
+            final anyPrice = Purchase.plans.any((x) => Purchase.price(x.id) != null);
             return SafeArea(
               top: false,
               child: Stack(children: [
               SingleChildScrollView(
                 padding: EdgeInsets.fromLTRB(20, 0, 20, 16 + bottomInset(context)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Padding(padding: const EdgeInsets.only(right: 40), child: Text(tr('태국어유니버스'), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.kluayMai))),
+                  Padding(padding: const EdgeInsets.only(right: 40), child: Text(Lang.appName, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.kluayMai))),
                   Text(tr('이용권 선택'), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.khram)),
                   const SizedBox(height: 10),
                   // 혜택 = PAYWALL_SPEC §2 유료 목록 그대로
                   _row(Icons.check_circle, tr('토크버스 커리큘럼 2단계 이상')),
-                  _row(Icons.check_circle, tr('회화 2단계 이상 전 편')),
-                  _row(Icons.check_circle, tr('문법 3단계부터 · 언어감각 6과부터')),
+                  for (final x in Lang.paidItems) _row(Icons.check_circle, x),
                   if (kCustomScriptLive) _row(Icons.check_circle, tr('맞춤 회화 만들기')),
                   _row(Icons.check_circle, isIOS ? tr('로그인하면 아이폰·아이패드 어디서나') : tr('로그인하면 휴대폰·태블릿 어디서나')),
-                  _row(Icons.check_circle_outline, tr('자주 쓰는 문장 전부, 회화 1단계 절반, 회화 2~4단계 다섯 편씩, 글자·발음·단어 기본, 문법 1~2단계, 언어감각 1~5과는 무료'), muted: true),
+                  _row(Icons.check_circle_outline, Lang.freeItems, muted: true),
                   if (_loadFailed)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 10),
@@ -120,7 +126,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                       ]),
                     ),
                   const SizedBox(height: 10),
-                  Text(tr('태국어'), style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: AppColors.khramLight)),
+                  Text(Lang.langName, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: AppColors.khramLight)),
                   const SizedBox(height: 6),
                   for (final p in Purchase.plans.where((x) => !x.bundle && !x.exam)) _planTile(p, busy),
                   if (Purchase.plans.any((x) => x.exam)) ...[
@@ -148,7 +154,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                         style: const TextStyle(fontSize: 12, color: AppColors.khram, height: 1.45, fontWeight: FontWeight.w600),
                       ),
                     ),
-                  FilledButton(
+                  if (anyPrice) FilledButton(
                     style: FilledButton.styleFrom(backgroundColor: AppColors.kluayMai, foregroundColor: Colors.white, minimumSize: const Size.fromHeight(54), textStyle: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w900), shape: const StadiumBorder()),
                     onPressed: busy || sel == null || selPrice == null ? null : () => Purchase.buy(sel.id),
                     child: busy

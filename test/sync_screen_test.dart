@@ -88,7 +88,9 @@ void main() {
     expect(atStop, lessThan(20));
     await again;
     expect(c.missing, 0);
-    expect(srv.files.length, 20, reason: '이미 받은 것은 다시 받지 않는다');
+    // 멈출 때 받던 것(한 번에 여섯까지)은 바로 끊고 다시 받는다 — 그 밖에는 두 번 받지 않는다
+    expect(srv.files.toSet().length, 20);
+    expect(srv.files.length, lessThanOrEqualTo(26), reason: '이미 받은 것은 다시 받지 않는다');
   });
 
   test('받기·멈춤을 빨리 번갈아 눌러도 마지막이 멈춤이면 더 받지 않는다. 「나중에」 뒤에는 성별을 바꿔도 다시 묻지 않는다', () async {

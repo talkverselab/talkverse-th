@@ -1,3 +1,4 @@
+import '../core/lang.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show Platform;
@@ -38,7 +39,7 @@ class Plan {
 class Purchase {
   Purchase._();
 
-  static String lang = 'th';
+  static String lang = Lang.code;
   static List<Plan> plans = const [];
   /// 상품 ID → 만료 시각(ms, 평생이면 0)
   static final owned = ValueNotifier<Map<String, int>>(const {});
@@ -52,7 +53,7 @@ class Purchase {
   /// 통합 앱의 공용 결제가 스트림 하나를 듣고 [onPurchaseUpdates] 로 넘기며, completePurchase 도 통합 앱이 한다. 단독 앱은 true.
   static bool ownStream = true;
   /// 옛 평생 상품 ID(2026-11-02 첫 판) — 복원·영수증에 오면 `lang_<코드>_life` 로 친다.
-  static const _legacy = {'com.talkverse.thaiUniverse.lifetime': 'lang_th_life', 'lang_th': 'lang_th_life'};
+  static const _legacy = Lang.legacyProducts;
 
   static Plan? plan(String id) => plans.where((p) => p.id == id).firstOrNull;
 
@@ -189,7 +190,7 @@ class Purchase {
     return plan(id) != null || id.startsWith('lang_') || id.startsWith('all_') ? id : null;
   }
 
-  /// 구매 갱신 처리. 단독 앱은 스토어 스트림이 직접 부르고, 통합 앱은 공용 결제가 이 언어 상품(lang_th_*·all_*)만 골라 부른다.
+  /// 구매 갱신 처리. 단독 앱은 스토어 스트림이 직접 부르고, 통합 앱은 공용 결제가 이 언어 상품(lang_<언어>_*·all_*)만 골라 부른다.
   static Future<void> onPurchaseUpdates(List<PurchaseDetails> list) async {
     for (final pd in list) {
       final id = _known(pd.productID);

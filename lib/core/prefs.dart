@@ -2,8 +2,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'embed_env.dart';
 
-/// SharedPreferences 를 이 언어 접두(`th_`)로 감싼 것 — 통합 앱에서 다른 언어 패키지와 키가 겹치지 않게(2026-11-09).
-/// API 는 SharedPreferences 와 같은 이름만 둔다. 단독 앱의 옛 키(접두 없음)는 처음 한 번 `th_` 로 옮긴다.
+/// SharedPreferences 를 이 언어 접두(언어 코드_)로 감싼 것 — 통합 앱에서 다른 언어 패키지와 키가 겹치지 않게(2026-11-09).
+/// API 는 SharedPreferences 와 같은 이름만 둔다. 단독 앱의 옛 키(접두 없음)는 처음 한 번 그 접두로 옮긴다.
 class Prefs {
   Prefs._(this._p);
   final SharedPreferences _p;

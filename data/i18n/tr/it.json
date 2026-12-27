@@ -1021,6 +1021,19 @@
 "🔥 {0}일 연속": "🔥 {0} giorni di fila",
 "🔥 {0}일 연속 · 공부한 날 {1}일": "🔥 {0} giorni di fila · {1} giorni di studio",
 "🗣 이렇게 낸다": "🗣 Si pronuncia così",
-"이 문장에서: {0}": "In questa frase: {0}"
+"이 문장에서: {0}": "In questa frase: {0}",
+"매년 자동 갱신 · 언제든 해지": "Si rinnova automaticamente ogni anno · Annulli quando vuoi",
+"매월 자동 갱신 · 언제든 해지": "Si rinnova automaticamente ogni mese · Annulli quando vuoi",
+"파일 {0}개 · 약 {1}MB": "{0} file · circa {1} MB",
+"그만 받기": "Interrompi il download",
+"그만두기": "Esci",
+"학습 자료 내려받기": "Scarica i file di studio",
+"계속 풀기": "Continua",
+"회화 음성 같은 학습 파일이에요. 받아 두면 인터넷이 없어도 들을 수 있어요.": "Sono file di studio, come l'audio delle conversazioni. Una volta scaricati, puoi ascoltarli senza internet.",
+"풀던 문제를 그만둘까요? 지금까지 푼 것은 결과에 들어가지 않아요.": "Interrompere il quiz? Le risposte date finora non verranno contate.",
+"처음이면 1단계부터 권해요.": "Se è la prima volta, consigliamo di partire dalla fase 1.",
+"파일 {0}개를 받지 못했어요.": "Impossibile scaricare {0} file.",
+"내려받는 중": "Download in corso",
+"나중에 프로필의 「학습 자료 내려받기」에서 받을 수 있어요.": "Puoi scaricarli più tardi dal Profilo, in \"Scarica i file di studio\"."
 }
 }

@@ -1,11 +1,14 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui' show Locale;
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
 import '../services/script_sync.dart';
+import 'embed_env.dart';
+import 'lang.dart';
 import 'prefs.dart';
 
 /// 화면 언어(설명 언어) — 출시국에서 쓰는 말 가운데 고른다(사용자 지시 2026-12-03, 모든 언어앱 공통).
@@ -78,8 +81,8 @@ class UiLang {
   }
 
   /// 기기 언어에서 짐작한 첫 제안.
-  static String guess() {
-    final l = PlatformDispatcher.instance.locale.languageCode;
+  static String guess([Locale? device]) {
+    final l = (device ?? PlatformDispatcher.instance.locale).languageCode;
     if (l == 'zh') return 'zh-Hant';
     if (l == 'tl') return 'fil';
     return has(l) ? l : 'en';
@@ -151,7 +154,7 @@ class UiLang {
   static bool get hasContent => _content;
 
   static Future<File> _contentFile(String c) async =>
-      File('${(await getApplicationSupportDirectory()).path}/th_i18n_content_$c.json');
+      File(adoptLegacy((await getApplicationSupportDirectory()).path, '${Lang.legacyStore}_i18n_content_$c.json', '${storePrefix}i18n_content_$c.json'));
 
   static Future<void> _loadContent({required bool fetch}) async {
     final c = <String, String>{};
@@ -203,11 +206,11 @@ class UiLang {
   static Future<void> _fetchContent(String c) async {
     try {
       final p = await Prefs.getInstance();
-      final tagKey = 'th_i18n_content_etag_$c';
+      final tagKey = '${Lang.contentTagKey}$c';
       final f = await _contentFile(c);
       final tag0 = p.getString(tagKey);
       final r = await http.get(
-        Uri.parse('https://auth.talkverse.uk/art/script/th/i18n_content/$c.json'),
+        Uri.parse('https://auth.talkverse.uk/art/script/${Lang.code}/i18n_content/$c.json'),
         headers: {if (f.existsSync() && tag0 != null) 'If-None-Match': tag0},
       ).timeout(const Duration(seconds: 40));
       if (r.statusCode != 200) return;

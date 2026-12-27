@@ -8,7 +8,7 @@ import 'package:flutter/foundation.dart';
 import '../core/embed_env.dart';
 import '../core/prefs.dart';
 import 'dialogue_service.dart';
-import 'thai_dict_service.dart';
+import '../core/lang.dart';
 
 /// 토크버스 커리큘럼 — 전 언어 공통 기준(`~/talkverse/CURRICULUM_SPEC.md`, 2026-11-22).
 ///
@@ -242,12 +242,12 @@ List<CurQuestion> buildQuestions(Dialogue d, {required int limit, List<Dialogue>
   for (final t in turns) {
     if (out.length >= limit) break;
     final th = t.th.replaceAll(RegExp(r'\{[a-z_]+\}'), '○○');
-    final lem = t.lemmas.where((l) => l.surface.length >= 2 && ThaiDictService.instance.wordIndex(th, l.surface) >= 0).toList();
+    final lem = t.lemmas.where((l) => l.surface.length >= 2 && Lang.wordIndex(th, l.surface) >= 0).toList();
     if (out.length.isOdd && lem.isNotEmpty && words.length >= 4) {
       final l = lem[rnd.nextInt(lem.length)];
       final wrong = (words.toList()..remove(l.surface)..shuffle(rnd)).take(3).toList();
       final ch = [l.surface, ...wrong]..shuffle(rnd);
-      out.add(CurQuestion(d.id, t.num, 'blank', th.replaceFirst(l.surface, '＿＿', ThaiDictService.instance.wordIndex(th, l.surface)), t.ko, ch, ch.indexOf(l.surface)));
+      out.add(CurQuestion(d.id, t.num, 'blank', th.replaceFirst(l.surface, '＿＿', Lang.wordIndex(th, l.surface)), t.ko, ch, ch.indexOf(l.surface)));
       continue;
     }
     final right = t.ko.trim();
@@ -299,7 +299,7 @@ String? stageKey(Object? v) {
   return int.tryParse(s) != null ? s : null;
 }
 
-/// 커리큘럼 단계 하나 — 단계 목록·편 목록은 데이터(서버 → 묶음 `assets/curriculum_th.json` → 회화 레벨 대응)에서.
+/// 커리큘럼 단계 하나 — 단계 목록·편 목록은 데이터(서버 → 묶음 `assets/curriculum_<언어>.json` → 회화 레벨 대응)에서.
 class CurStage {
   final int n;
   final String title, desc;
@@ -360,8 +360,8 @@ class CurriculumService {
   DateTime Function() now = DateTime.now;
   String get today => ymd(now());
 
-  static const planAsset = 'assets/curriculum_th.json';
-  static const planUrl = 'https://talkverse.uk/api/curriculum/th';
+  static const planAsset = 'assets/curriculum_${Lang.code}.json';
+  static const planUrl = 'https://talkverse.uk/api/curriculum/${Lang.code}';
   static const _kPlan = 'curriculum_plan';
 
   /// 테스트에서 서버 확인을 끄거나 바꿔 끼울 때.
@@ -423,7 +423,7 @@ class CurriculumService {
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 8);
     try {
       final req = await client.getUrl(Uri.parse(url));
-      req.headers.set(HttpHeaders.userAgentHeader, 'talkverse-th/0.1');
+      req.headers.set(HttpHeaders.userAgentHeader, 'talkverse-${Lang.code}/0.1');
       final res = await req.close().timeout(const Duration(seconds: 12));
       if (res.statusCode != 200) return null;
       return await res.transform(utf8.decoder).join();
@@ -468,7 +468,7 @@ class CurriculumService {
 
   Future<void> ensureLoaded() async {
     if (_loaded) return;
-    await ThaiDictService.instance.ensureLoaded(); // 빈칸 문제에서 낱말 자리를 찾는다
+    await Lang.loadWords(); // 빈칸 문제에서 낱말 자리를 찾는다
     await DialogueService.instance.ensureLoaded();
     await _loadPlan();
     if (remote) refreshPlan();

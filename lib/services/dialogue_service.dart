@@ -113,6 +113,9 @@ class Dialogue {
   final String? art; // 편 대표 장면 그림 URL(나중에 채움)
   /// 묶음 태그(편 파일의 `series`, 예: 「토크버스 필수 회화」) — 서버 원고에서 오며, 값이 있는 편은 회화 목록 맨 위 줄에 「★ 필수」와 함께 보인다. 편 id 는 코드에 없다(2026-12-14).
   final String series;
+
+  /// 상대 이름의 한국어 표기(편 파일의 `speakersKo`).
+  final Map<String, String> speakersKo;
   bool get essential => series.isNotEmpty;
   const Dialogue({
     required this.id,
@@ -131,6 +134,7 @@ class Dialogue {
     this.free = false,
     this.art,
     this.series = '',
+    this.speakersKo = const {},
   });
   factory Dialogue.fromJson(Map<String, dynamic> j) => Dialogue(
         id: j['id'] as String,
@@ -149,6 +153,7 @@ class Dialogue {
         free: j['free'] == true,
         art: j['art'] as String?,
         series: (j['series'] as String? ?? '').trim(),
+        speakersKo: {for (final e in (j['speakersKo'] as Map? ?? const {}).entries) '${e.key}': '${e.value}'},
       );
   bool get isChat => kind == 'chat';
 
@@ -184,6 +189,12 @@ class Dialogue {
 
   String speakerName(String sp) {
     final raw = speakers[sp] ?? sp;
+    // 한국어 이름이 원고에 있으면 화면 언어로 옮겨 보인다. 옮긴 것이 없으면 이름표([UiLang.speaker])나 원래 글자
+    final ko = speakersKo[sp] ?? '';
+    if (ko.isNotEmpty) {
+      final shown = showText(ko);
+      if (shown.isNotEmpty && (UiLang.isKo || shown != ko)) return shown;
+    }
     if (raw.contains('{name}')) return LearnerPrefs.name.value.isNotEmpty ? LearnerPrefs.name.value : '나';
     return UiLang.speaker(raw.replaceAll(RegExp(r'[{}]'), ''));
   }
@@ -288,7 +299,7 @@ class DialogueService {
     await sync.init();
     final manifest = await AssetManifest.loadFromAssetBundle(tvBundle);
     final pat = RegExp(r'^assets/data/dialogues/R[0-4]/[^/]+/[^/]+\.json$');
-    // 매니페스트 키는 통합 앱이면 packages/thai_universe/ 가 붙어 있다 — 접두를 떼고 견준다
+    // 매니페스트 키는 통합 앱이면 packages/<패키지>/ 가 붙어 있다 — 접두를 떼고 견준다
     final rels = <String>{
       for (final p in manifest.listAssets().map(stripAssetPrefix).where(pat.hasMatch)) p.substring('assets/data/'.length),
       ...sync.added.where((p) => pat.hasMatch('assets/data/$p')),

@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:thai_universe/core/ui_lang.dart';
 import 'package:thai_universe/embed.dart';
+import 'package:thai_universe/screens/start_screen.dart';
 import 'package:thai_universe/screens/ui_lang_select_screen.dart';
 import 'package:thai_universe/services/script_sync.dart';
 
@@ -36,12 +37,12 @@ void main() {
     expect(find.byType(UiLangSelectScreen), findsNothing);
     st.value = false;
     await t.pump();
-    expect(find.byType(BootScreen), findsNothing);
+    expect(find.byType(StartScreen), findsNothing);
     expect(find.byType(UiLangSelectScreen), findsOneWidget);
   });
 
   testWidgets('main 이 먼저 그리는 시작 화면은 앱 틀 없이도 그려진다', (t) async {
-    await t.pumpWidget(const BootScreen());
+    await t.pumpWidget(const StartScreen());
     expect(find.text('ภาษาไทย'), findsOneWidget);
     expect(t.takeException(), isNull);
   });

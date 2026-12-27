@@ -1,3 +1,4 @@
+import '../core/lang.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
@@ -95,7 +96,7 @@ class CustomScriptService {
   CustomScriptService._();
   static final CustomScriptService instance = CustomScriptService._();
 
-  static const baseUrl = 'https://talkverse.uk/api/script/th';
+  static const baseUrl = 'https://talkverse.uk/api/script/${Lang.code}';
   static const _prefItems = 'custom_scripts_v1';
   static const _prefDevice = 'device_id';
   static const levels = ['R0', 'R1', 'R2', 'R3'];
@@ -225,7 +226,7 @@ class CustomScriptService {
     try {
       final req = await client.openUrl(method, Uri.parse(url));
       req.headers.contentType = ContentType.json;
-      req.headers.set('User-Agent', 'talkverse-th-app/1.0');
+      req.headers.set('User-Agent', 'talkverse-${Lang.code}-app/1.0');
       // 로그인돼 있으면 Talkverse ID 토큰 — Worker 가 이용권(lang th)을 확인해 2편째부터의 402 를 풀 수 있다(uk 세션에 요청, 2026-11-02)
       final at = Account.signedIn ? await Account.accessToken() : null;
       if (at != null) req.headers.set('Authorization', 'Bearer $at');

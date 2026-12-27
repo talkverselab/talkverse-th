@@ -1,3 +1,4 @@
+import '../core/lang.dart';
 import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -9,7 +10,7 @@ import '../core/theme.dart';
 class Legal {
   Legal._();
   static const terms = 'https://talkverse.uk/terms/';
-  static const privacy = 'https://talkverse.uk/talkverse/th/privacy/';
+  static const privacy = Lang.privacy;
   static Future<void> open(String url) => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
 }
 

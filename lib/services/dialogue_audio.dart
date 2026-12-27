@@ -1,3 +1,4 @@
+import '../core/lang.dart';
 import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
@@ -76,23 +77,16 @@ class DialogueAudio {
   }
 }
 
-/// 녹음 글이 원고 줄과 같은 말인가. 이름 자리({name})는 아무 글이나, 남녀 끝말(ครับ·ค่ะ)과 「나」(ผม·ฉัน)의 차이,
-/// 웃음(555)·문장부호·띄어쓰기·괄호 속 지문은 보지 않는다.
+/// 녹음 글이 원고 줄과 같은 말인가. 이름 자리({name})는 아무 글이나, 괄호 속 지문은 보지 않는다. 그 밖에 무엇을 안 볼지는 언어마다([Lang.audioNorm]).
 bool audioFitsScript(String audio, String script) {
-  String norm(String s) => s
-      .toLowerCase()
-      .replaceAll(RegExp(r'[（(][^)）]*[)）]'), '')
-      .replaceAll(RegExp(r'5{3,}|ฮ่า+ๆ*|ฮ่ะ'), '')
-      .replaceAll(RegExp(r'ครับผม|ครับ|ค่ะ|คะ|คับ|ค้าบ|จ้ะ|จ๊ะ'), '')
-      .replaceAll(RegExp(r'กระผม|ผม|ดิฉัน|ฉัน'), 'I')
-      .replaceAll(RegExp(r'[^\u0E00-\u0E7FIa-z0-9]|ๆ'), '');
+  String norm(String s) => Lang.audioNorm(s.toLowerCase().replaceAll(RegExp(r'[（(][^)）]*[)）]'), ''));
   final parts = script.split(RegExp(r'\{[a-z_]+\}')).map((p) => RegExp.escape(norm(p)));
   return RegExp('^${parts.join('.*?')}\$').hasMatch(norm(audio));
 }
 
-/// TTS 에 넘길 태국어 — 이름 자리 채우고 555 → 웃음, 말줄임 → 쉼.
+/// TTS 에 넘길 글 — 이름 자리 채우고 555 → 웃음, 말줄임 → 쉼.
 String ttsTextOf(DialogueTurn t) =>
-    LearnerPrefs.fill(t.th).replaceAll(RegExp(r'5{3,}'), 'ฮ่าๆ').replaceAll(RegExp(r'[…~]+'), ' ').replaceAll(RegExp(r'\{[a-z_]+\}'), '').trim();
+    LearnerPrefs.fill(t.th).replaceAll(RegExp(r'5{3,}'), Lang.laugh).replaceAll(RegExp(r'[…~]+'), ' ').replaceAll(RegExp(r'\{[a-z_]+\}'), '').trim();
 
 /// 턴 하나 읽기: 생성 음성이 있으면 그것, 없으면 기기 음성. 끝날 때까지 기다린다.
 Future<void> speakTurn(Dialogue d, DialogueTurn t, {double rate = 1.0}) async {

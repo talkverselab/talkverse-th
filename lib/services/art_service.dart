@@ -1,3 +1,4 @@
+import '../core/lang.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -20,10 +21,10 @@ class ArtService {
   ArtService._();
   static final ArtService instance = ArtService._();
 
-  static const manifestUrl = 'https://auth.talkverse.uk/art/th/manifest';
+  static const manifestUrl = 'https://auth.talkverse.uk/art/${Lang.code}/manifest';
   /// 회화 장면 컷: `GET …/art/th/scene/manifest?episode=<편id>` → items[{episode,cut,key_1168,key_584,w,h}], 그림 = base+key.
   /// 컷 번호 N = A·B 대화 한 쌍(턴 2개)당 1장(N 은 1부터). 그림에는 말풍선·글자가 없고 앱이 얹는다. (회화 작성 시작 뒤 채움)
-  static const sceneManifestUrl = 'https://auth.talkverse.uk/art/th/scene/manifest';
+  static const sceneManifestUrl = 'https://auth.talkverse.uk/art/${Lang.code}/scene/manifest';
   final Map<String, Map<int, String>> _scene = {}; // 편id → {컷번호 → URL(584폭)}
   final Map<String, Future<void>> _sceneLoading = {};
   static const _prefKey = 'art_manifest_th_v1';
@@ -36,7 +37,7 @@ class ArtService {
   bool get isLoaded => _byWord.isNotEmpty;
 
   /// 단어(표제어)로 512px 그림 주소 — 낱말이 정확히 같을 때만. 없으면 null.
-  /// 순위로는 찾지 않는다 — 그림 목록의 순위가 단어표와 달라 엉뚱한 그림이 붙는다(ไข่ → พระ, 2026-12-26).
+  /// 순위로는 찾지 않는다 — 그림 목록의 순위가 단어표와 달라 엉뚱한 그림이 붙는다(「달걀」에 스님 그림, 2026-12-26).
   Future<String?> urlFor(String word) async {
     await _ensure();
     return urlForSync(word);
@@ -50,7 +51,7 @@ class ArtService {
   }
 
   /// 문장의 낱말([words] = 쪼갠 낱말 차례대로) 중 그림이 있는 가장 긴 것 — 새 단어·핵심 표현에 그림이 없을 때의 보조.
-  /// 낱말 하나이거나 이어진 낱말을 붙인 꼴(อ่าน+หนังสือ)만 — 글자만 겹친 것(พรุ่งนี้ 속의 นี้)은 쓰지 않는다.
+  /// 낱말 하나이거나 이어진 낱말을 붙인 꼴(「읽다」+「책」)만 — 글자만 겹친 것(「내일」 속의 「이」)은 쓰지 않는다.
   Future<MapEntry<String, String>?> urlInWords(List<String> words) async {
     await _ensure();
     if (_base.isEmpty) return null;
@@ -103,7 +104,7 @@ class ArtService {
       try {
         final client = HttpClient()..connectionTimeout = const Duration(seconds: 8);
         final req = await client.getUrl(Uri.parse('$sceneManifestUrl?episode=${Uri.encodeQueryComponent(episodeId)}'));
-        req.headers.set(HttpHeaders.userAgentHeader, 'talkverse-th/0.2');
+        req.headers.set(HttpHeaders.userAgentHeader, 'talkverse-${Lang.code}/0.2');
         final res = await req.close().timeout(const Duration(seconds: 12));
         if (res.statusCode == 200) {
           final j = json.decode(await res.transform(utf8.decoder).join()) as Map<String, dynamic>;
@@ -135,7 +136,7 @@ class ArtService {
     try {
       final client = HttpClient()..connectionTimeout = const Duration(seconds: 8);
       final req = await client.getUrl(Uri.parse(manifestUrl));
-      req.headers.set(HttpHeaders.userAgentHeader, 'talkverse-th/0.2');
+      req.headers.set(HttpHeaders.userAgentHeader, 'talkverse-${Lang.code}/0.2');
       final res = await req.close().timeout(const Duration(seconds: 12));
       if (res.statusCode == 200) {
         final body = await res.transform(utf8.decoder).join();

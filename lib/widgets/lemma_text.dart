@@ -4,7 +4,7 @@ import '../core/tr_text.dart';
 
 import '../core/theme.dart';
 import '../services/dialogue_service.dart';
-import '../services/thai_dict_service.dart';
+import '../core/lang.dart';
 import '../services/vocab_service.dart';
 import 'vocab_sheet.dart';
 
@@ -28,7 +28,7 @@ class _LemmaTextState extends State<LemmaText> {
   @override
   void initState() {
     super.initState();
-    Future.wait([VocabService.instance.ensureLoaded(), ThaiDictService.instance.ensureLoaded()]).then((_) {
+    Future.wait([VocabService.instance.ensureLoaded(), Lang.loadWords()]).then((_) {
       if (mounted) setState(() => _ready = true);
     });
   }
@@ -55,7 +55,7 @@ class _LemmaTextState extends State<LemmaText> {
     final spans = <InlineSpan>[];
     var at = 0;
     for (final l in widget.turn.lemmas) {
-      final i = ThaiDictService.instance.wordIndex(text, l.surface, at); // หมา 속의 มา 는 건너뛴다
+      final i = Lang.wordIndex(text, l.surface, at); // 다른 낱말의 일부(「개」 속의 「오다」)는 건너뛴다
       if (i < 0) continue;
       final e = VocabService.instance.byLemma(l.base);
       if (e == null) continue;

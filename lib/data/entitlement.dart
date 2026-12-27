@@ -1,3 +1,4 @@
+import '../core/lang.dart';
 import 'package:flutter/material.dart';
 
 import '../core/backend.dart';
@@ -7,7 +8,7 @@ import '../services/dialogue_service.dart';
 import 'account.dart';
 import 'purchase.dart';
 
-/// 이용권 — Talkverse 계정 이용권(lang 'th') OR 스토어 구매(언어 `lang_th_*` · 종합 `all_*`, 구독은 기한 안). 일본어앱 방식(2026-11-09 가격표).
+/// 이용권 — Talkverse 계정 이용권(이 앱의 언어) OR 스토어 구매(언어 `lang_<언어>_*` · 종합 `all_*`, 구독은 기한 안). 일본어앱 방식(2026-11-09 가격표).
 /// 범위 = `~/talkverse/PAYWALL_SPEC.md`(11/23 사용자 「1 2 모두 진행」, 범위는 uk 의 정함):
 /// 무료 = 커리큘럼 1단계·회화 L1 절반과 L2~L4 다섯 편씩(편 파일 free, 2026-12-03)·글자/발음/단어 기본·문법 1~2스텝·언어감각 S1~S5. 유료 = 그 밖. 단계 free·freeSteps·freeSenseLevels 는 서버 커리큘럼 판(rev 2~).
 class Entitlement {
@@ -23,13 +24,13 @@ class Entitlement {
 
   /// 가격 = ~/talkverse/PRICING.md 앱 할인가(정가). 실제 가격은 스토어 등록값이 우선.
   static Future<void> configure() => Purchase.configure(Backend.appLang, const [
-        Plan('lang_th_1m', 1, 3900, listKrw: 5500),
-        Plan('lang_th_3m', 3, 9000, listKrw: 12900),
-        Plan('lang_th_1y', 12, 19900, listKrw: 28500),
-        Plan('lang_th_life', 0, 65000, listKrw: 92900),
-        Plan('lang_th_exam_1m', 1, 5900, exam: true),
-        Plan('lang_th_exam_3m', 3, 13500, exam: true),
-        Plan('lang_th_exam_1y', 12, 29900, exam: true),
+        Plan('lang_${Lang.code}_1m', 1, 3900, listKrw: 5500),
+        Plan('lang_${Lang.code}_3m', 3, 9000, listKrw: 12900),
+        Plan('lang_${Lang.code}_1y', 12, 19900, listKrw: 28500),
+        Plan('lang_${Lang.code}_life', 0, 65000, listKrw: 92900),
+        Plan('lang_${Lang.code}_exam_1m', 1, 5900, exam: true),
+        Plan('lang_${Lang.code}_exam_3m', 3, 13500, exam: true),
+        Plan('lang_${Lang.code}_exam_1y', 12, 29900, exam: true),
         Plan('all_1y', 12, 79000, listKrw: 112900, bundle: true),
         Plan('all_life', 0, 329000, listKrw: 469000, bundle: true),
       ]);

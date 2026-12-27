@@ -1,3 +1,4 @@
+import '../core/lang.dart';
 import 'dart:convert';
 import 'dart:io' show Platform;
 import 'dart:math';
@@ -19,8 +20,8 @@ class Account {
   Account._();
   static const base = 'https://auth.talkverse.uk';
   /// 통합 앱(Talkverse)이면 'talkverse', 단독 앱이면 'th'(2026-11-09 EMBED_GUIDE §4). 콜백 스킴은 그대로.
-  static String get clientId => embedded ? 'talkverse' : 'th';
-  static const scheme = 'talkverse.th';
+  static String get clientId => embedded ? 'talkverse' : Lang.code;
+  static const scheme = Lang.scheme;
   static const _redirect = '$scheme://auth';
 
   static const _store = FlutterSecureStorage();
@@ -190,7 +191,7 @@ class Account {
     }
   }
 
-  static String get _device => 'th ${kIsWeb ? 'web' : Platform.operatingSystem}';
+  static String get _device => '${Lang.code} ${kIsWeb ? 'web' : Platform.operatingSystem}';
   static String _random(int n) {
     final r = Random.secure();
     return base64Url.encode(List<int>.generate(n, (_) => r.nextInt(256))).replaceAll('=', '');

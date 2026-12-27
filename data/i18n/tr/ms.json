@@ -1021,6 +1021,19 @@
 "🔥 {0}일 연속": "🔥 {0} hari berturut-turut",
 "🔥 {0}일 연속 · 공부한 날 {1}일": "🔥 {0} hari berturut-turut · {1} hari belajar",
 "🗣 이렇게 낸다": "🗣 Begini cara menyebutnya",
-"이 문장에서: {0}": "Dalam ayat ini: {0}"
+"이 문장에서: {0}": "Dalam ayat ini: {0}",
+"매년 자동 갱신 · 언제든 해지": "Diperbaharui secara automatik setiap tahun · Batal bila-bila masa",
+"매월 자동 갱신 · 언제든 해지": "Diperbaharui secara automatik setiap bulan · Batal bila-bila masa",
+"파일 {0}개 · 약 {1}MB": "{0} fail · kira-kira {1}MB",
+"그만 받기": "Hentikan muat turun",
+"그만두기": "Berhenti",
+"학습 자료 내려받기": "Muat turun bahan pembelajaran",
+"계속 풀기": "Teruskan",
+"회화 음성 같은 학습 파일이에요. 받아 두면 인터넷이 없어도 들을 수 있어요.": "Ini fail pembelajaran seperti audio perbualan. Selepas dimuat turun, anda boleh mendengarnya tanpa internet.",
+"풀던 문제를 그만둘까요? 지금까지 푼 것은 결과에 들어가지 않아요.": "Berhenti kuiz ini? Jawapan setakat ini tidak akan dikira.",
+"처음이면 1단계부터 권해요.": "Jika baru bermula, kami syorkan peringkat 1.",
+"파일 {0}개를 받지 못했어요.": "{0} fail tidak dapat dimuat turun.",
+"내려받는 중": "Sedang memuat turun",
+"나중에 프로필의 「학습 자료 내려받기」에서 받을 수 있어요.": "Anda boleh memuat turunnya kemudian melalui \"Muat turun bahan pembelajaran\" di Profil."
 }
 }

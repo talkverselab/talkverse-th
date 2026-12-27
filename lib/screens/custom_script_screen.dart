@@ -1,3 +1,4 @@
+import '../core/lang.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart' hide Text;
@@ -196,7 +197,7 @@ class _Form extends StatelessWidget {
         maxLines: 2,
         style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.khram),
         decoration: InputDecoration(
-          hintText: tr('예: 방콕 호텔에 늦게 도착해서 체크인'),
+          hintText: Lang.scriptHint,
           hintStyle: const TextStyle(color: AppColors.khramLight, fontWeight: FontWeight.w500),
           filled: true,
           fillColor: Colors.white,

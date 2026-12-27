@@ -1,3 +1,4 @@
+import '../core/lang.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart' hide Text;
@@ -38,7 +39,6 @@ class EpisodeGrammarIntro extends StatefulWidget {
   static const max = 5;
   static List<GrammarPoint>? _points;
   static int _rev = -1;
-  static final _thai = RegExp(r'[฀-๿]+');
 
   static Future<List<GrammarPoint>> points() async {
     await ScriptSync.instance.init();
@@ -59,7 +59,7 @@ class EpisodeGrammarIntro extends StatefulWidget {
         final form = it['form'] as String? ?? '';
         // 「…」로 끊긴 틀·여러 낱말 나열은 그대로 찾을 수 없다 — 「A / B」 꼴의 낱말 하나짜리만 쓴다
         if (form.contains('…') || form.contains('+')) continue;
-        final words = [for (final p in form.split('/')) p.trim()].where((w) => _thai.stringMatch(w) == w && w.length >= 2).toList();
+        final words = [for (final p in form.split('/')) p.trim()].where((w) => Lang.letters.stringMatch(w) == w && w.length >= 2).toList();
         if (words.isEmpty || !seen.add(words.first)) continue;
         out.add(GrammarPoint(form, it['nameKo'] as String? ?? '', it['desc'] as String? ?? '', words));
       }

@@ -68,3 +68,6 @@ data/review/**/*.att
 data/review/**/*.body.txt
 data/review/parity_commit.txt
 data/review/r24_*.txt
+
+# 이 기계의 세션 설정
+.claude/settings.local.json*

@@ -129,7 +129,7 @@ class TodayCut extends StatelessWidget {
     final info = Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
       Text(tr(last == null ? '오늘의 컷' : '이어서 읽기'), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: AppColors.kluayMai, letterSpacing: 1)),
       const SizedBox(height: 4),
-      Text('${d.emoji} ${d.title}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.khram)),
+      Text('${d.emoji} ${showText(d.title)}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.khram)),
       const SizedBox(height: 2),
       Text('${DialogueService.levelLabel(d.region)} · ${tr(DialogueService.islandKo[d.island] ?? d.island)} · ${trf('{0}턴', [d.turns.length])}', style: const TextStyle(fontSize: 11, color: AppColors.thongDeep)),
       const SizedBox(height: 6),
@@ -343,7 +343,7 @@ class _DialogueScreenState extends State<DialogueScreen> {
         foregroundColor: AppColors.khram,
         elevation: 0,
         title: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text('${d.emoji} ${d.title}', style: const TextStyle(color: AppColors.khram, fontWeight: FontWeight.w800, fontSize: 15)),
+          Text('${d.emoji} ${showText(d.title)}', style: const TextStyle(color: AppColors.khram, fontWeight: FontWeight.w800, fontSize: 15)),
           const SizedBox(height: 2),
           Text('${DialogueService.levelLabel(d.region)} · ${tr(DialogueService.islandKo[d.island] ?? d.island)} · ${trf('{0}턴', [d.turns.length])}',
               style: const TextStyle(color: AppColors.thongDeep, fontSize: 10, letterSpacing: 1)),
@@ -436,7 +436,7 @@ class _PlayFull extends StatelessWidget {
           backgroundColor: AppColors.cream,
           foregroundColor: AppColors.khram,
           elevation: 0,
-          title: Text('${dialogue.emoji} ${dialogue.title}', style: const TextStyle(color: AppColors.khram, fontWeight: FontWeight.w800, fontSize: 15)),
+          title: Text('${dialogue.emoji} ${showText(dialogue.title)}', style: const TextStyle(color: AppColors.khram, fontWeight: FontWeight.w800, fontSize: 15)),
           actions: const [KoReadingToggleAction(), ThaiFontAction()],
         ),
         body: ValueListenableBuilder<String>(
@@ -494,10 +494,10 @@ class _Bubble extends StatelessWidget {
                 LemmaText(turn: t, text: LearnerPrefs.fill(t.th), style: thStyle(fontSize: 18, color: me ? AppColors.bubbleAText : AppColors.bubbleBText, height: 1.4)),
                 if (t.rd.isNotEmpty && !silent) KoReadingText(LearnerPrefs.fill(t.rd, ko: true), th: t.th, style: const TextStyle(fontSize: 12, color: AppColors.thongDeep)),
                 const SizedBox(height: 3),
-                Text(LearnerPrefs.fill(t.ko, ko: true), style: const TextStyle(fontSize: 13, color: AppColors.khramLight, height: 1.35)),
+                Text(LearnerPrefs.fill(showText(t.ko), ko: true), style: const TextStyle(fontSize: 13, color: AppColors.khramLight, height: 1.35)),
                 if (t.note.isNotEmpty) ...[
                   const SizedBox(height: 4),
-                  Text('💡 ${t.note}', style: const TextStyle(fontSize: 11, color: AppColors.kluayMaiDeep, height: 1.35)),
+                  Text('💡 ${showNote(t.note)}', style: const TextStyle(fontSize: 11, color: AppColors.kluayMaiDeep, height: 1.35)),
                 ],
                 if (t.stamp != null) Text(t.stamp!, style: const TextStyle(fontSize: 28)),
               ]),

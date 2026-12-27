@@ -81,6 +81,6 @@ class AppDatabase extends _$AppDatabase {
   int get schemaVersion => 1;
 
   static QueryExecutor _openConnection() {
-    return driftDatabase(name: embedded ? '${storePrefix}thai_universe' : 'thai_universe'); // 통합 앱에서는 th_ 접두
+    return driftDatabase(name: embedded ? '${storePrefix}thai_universe' : 'thai_universe'); // 통합 앱에서는 언어 접두. 라오어도 이름이 thai_universe 다 — 바꾸면 깔린 앱의 기록이 사라진다
   }
 }
