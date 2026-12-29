@@ -2,7 +2,8 @@
 """토크버스 필수 회화 원고(data/review/tv/tv_th_draft.json) → 앱 편 파일(assets/data/dialogues/R1/<주제>/tv_0N.json).
   ~/.venvs/th/bin/python tools/newdlg/tv_to_app.py
 · 태그 "series": "토크버스 필수 회화" — 앱은 이 값이 있는 편을 회화 목록 맨 위 줄에 「★ 필수」와 함께 보인다(편 id 는 코드에 없다). 서버 원고에서 값을 빼면 주제 목록으로 내려간다.
-· 학습자(อเล็กซ์) = A({name}). 여자판은 A 줄만 ผม→ฉัน · ครับ→ค่ะ/คะ (상대 남자 인물의 ครับ 은 그대로)."""
+· 학습자(อเล็กซ์) = A({name}). 여자판은 A 줄만 ผม→ฉัน · ครับ→ค่ะ/คะ (상대 남자 인물의 ครับ 은 그대로).
+· ⚠ 이미 앱에 있는 편에 다시 돌리지 말 것 — 12-26 에 편 파일에서 직접 고친 낱말 뜻(lemmas)·읽기(rd)가 옛것으로 돌아간다. 풀이·뜻만 바꿀 때는 편 파일의 note·ko 만 고친다(12-29)."""
 import json, re, sys
 from pathlib import Path
 R = Path(__file__).resolve().parents[2]
