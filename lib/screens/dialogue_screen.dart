@@ -117,12 +117,21 @@ class TodayCut extends StatelessWidget {
   final String level;
   const TodayCut({super.key, required this.level});
 
+  /// 이어서 읽을 편 — 이용권이 끝나 잠긴 편이면 없음.
+  static Dialogue? lastOpen(DialogueService svc) {
+    final d = svc.lastOpenedId == null ? null : svc.byId(svc.lastOpenedId!);
+    return d != null && Entitlement.dialogueOpen(d) ? d : null;
+  }
+
+  /// 여기에 보일 편 — 첫 대사가 그대로 보이므로 열린 편만 고른다(2026-12-29).
+  static Dialogue? pick(DialogueService svc, String level) =>
+      lastOpen(svc) ?? svc.list(region: level).where(Entitlement.dialogueOpen).firstOrNull ?? svc.all.where(Entitlement.dialogueOpen).firstOrNull;
+
   @override
   Widget build(BuildContext context) {
     final svc = DialogueService.instance;
-    final last = svc.lastOpenedId != null ? svc.byId(svc.lastOpenedId!) : null;
-    final firsts = svc.list(region: level);
-    final d = last ?? (firsts.isNotEmpty ? firsts.first : (svc.all.isNotEmpty ? svc.all.first : null));
+    final last = lastOpen(svc);
+    final d = pick(svc, level);
     if (d == null) return const SizedBox.shrink();
     final wide = isWide(context);
     final t = d.turns.first;

@@ -13,6 +13,9 @@ import '../services/dialogue_service.dart';
 import '../services/learner_prefs.dart';
 import '../widgets/thai_decor.dart';
 
+/// 확인 문제의 틀린 보기를 뽑을 편 — 잠긴 편의 뜻·낱말이 보기로 새지 않게 열린 편만(2026-12-29).
+List<Dialogue> openPool(String region) => DialogueService.instance.list(region: region).where(Entitlement.dialogueOpen).toList();
+
 /// 토크버스 커리큘럼 — 전 언어 공통 기준(`~/talkverse/CURRICULUM_SPEC.md`, 2026-11-22). 일본어앱이 기준 구현.
 /// 레벨 고르기 → 다이얼로그 고르기(3·5·10) → 편마다 듣기·확인 문제 → 코스 시험(80% 이상 통과) → 다음 코스. 하루 분량·복습.
 class CurriculumScreen extends StatefulWidget {
@@ -119,7 +122,7 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
     for (final r in due) {
       final d = DialogueService.instance.byId(r.dialogueId);
       if (d == null || !Entitlement.dialogueOpen(d)) continue;
-      qs.addAll(buildQuestions(d, limit: 1, pool: DialogueService.instance.list(region: d.region), seed: seed, onlyTurns: {r.turn}));
+      qs.addAll(buildQuestions(d, limit: 1, pool: openPool(d.region), seed: seed, onlyTurns: {r.turn}));
     }
     if (qs.isEmpty) {
       // 원고가 바뀌어 줄이 없어진 항목은 대기열에서 뺀다
@@ -502,7 +505,7 @@ class _CurriculumPracticeScreenState extends State<CurriculumPracticeScreen> {
     _stop = true;
     await DialogueAudio.instance.stop();
     final svc = CurriculumService.instance;
-    final qs = buildQuestions(d, limit: 10, pool: DialogueService.instance.list(region: d.region), seed: DateTime.now().millisecondsSinceEpoch);
+    final qs = buildQuestions(d, limit: 10, pool: openPool(d.region), seed: DateTime.now().millisecondsSinceEpoch);
     if (!mounted) return;
     final res = await openFull<QuizResult>(context, (_) => CurriculumQuizScreen(title: d.title, questions: qs, mode: QuizMode.practice));
     if (res == null || !mounted) return;
